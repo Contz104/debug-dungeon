@@ -123,10 +123,16 @@ function renderRoadmap() {
     title.textContent = `PHASE ${phase.id} — ${phase.name}`;
 
     const badge = document.createElement('span');
-    badge.className = phase.status === 'in_progress'
-      ? 'pixel-badge pixel-badge--gold'
-      : 'pixel-badge';
-    badge.textContent = phase.status === 'in_progress' ? 'ACTIVE' : 'QUEUED';
+    if (phase.status === 'done') {
+      badge.className = 'pixel-badge pixel-badge--emerald';
+      badge.textContent = 'COMPLETE';
+    } else if (phase.status === 'in_progress') {
+      badge.className = 'pixel-badge pixel-badge--gold';
+      badge.textContent = 'ACTIVE';
+    } else {
+      badge.className = 'pixel-badge';
+      badge.textContent = 'QUEUED';
+    }
 
     head.append(title, badge);
 

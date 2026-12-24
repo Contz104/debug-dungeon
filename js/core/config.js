@@ -64,8 +64,8 @@ export const BREAKPOINTS = Object.freeze([
 ]);
 
 export const ROADMAP_PHASES = Object.freeze([
-  { id: '01', name: 'Project Foundation', status: 'in_progress', summary: 'Website shell, modular architecture, Dark Fantasy Pixel design system, responsive foundation & docs.' },
-  { id: '02', name: 'Starless Sprite Forge Foundation', status: 'pending', summary: 'Original pixel-art import, metadata format, animation preview, sprite-sheet assembly & export.' },
+  { id: '01', name: 'Project Foundation', status: 'done', summary: 'Website shell, modular architecture, Dark Fantasy Pixel design system, responsive foundation & docs.' },
+  { id: '02', name: 'Starless Sprite Forge Foundation', status: 'done', summary: 'Original pixel-art import, metadata format, animation preview, sprite-sheet assembly & export.' },
   { id: '03', name: 'Main Menu & Character System', status: 'pending', summary: 'Main menu, base adventurer character stats, and Apprentice vs Veteran coding mode selection.' },
   { id: '04', name: 'Combat Engine', status: 'pending', summary: 'Turn-based combat loop, HP/Attack/Defense resolution, monster turns, combat log, victory & defeat.' },
   { id: '05', name: 'Programming Engine & Veteran Mode', status: 'pending', summary: 'Custom restricted Python-style parser, safe interpreter, code editor & test-case validator.' },

@@ -2,11 +2,17 @@
 
 Default project policy for **DEBUG DUNGEON** and **STARLESS SPRITE FORGE** (Starless Studio / CONTZ104) is **original code and original artwork**.
 
-No external JavaScript frameworks, game engines, sprite repositories, or third-party artwork are bundled in this repository.
+No external JavaScript frameworks, game engines, sprite repositories, AI generation libraries, or third-party artwork are bundled in this repository.
+
+## STARLESS SPRITE FORGE Originality Notice (Phase 02)
+
+- All source code under `tools/sprite-forge/` and `js/sprite-forge/` is 100% original Starless Studio code built using native HTML5 Canvas 2D, IndexedDB, CSS3, and ES Modules.
+- All placeholder test sprites (Dungeon Adventurer, Syntax Slime, and Debug Dungeon Crest pixel matrices) are original Starless Studio artwork.
+- External community workflows (such as `comfy-sprite-lab`) were referenced solely for high-level pipeline concepts; zero source code, artwork, UI templates, prompts, or proprietary workflows were copied.
 
 ## Optional Typography (External Stylesheet with Offline Fallbacks)
 
-`index.html` optionally references two open-source fonts hosted via Google Fonts, paired with local monospace/system fallbacks so the application remains fully functional offline:
+`index.html` and `tools/sprite-forge/index.html` optionally reference two open-source fonts hosted via Google Fonts, paired with local monospace/system fallbacks so all pages remain fully functional offline:
 
 1. **Press Start 2P**
    - Author: CodeMan38 (Cody Boisclair)

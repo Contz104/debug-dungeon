@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070b" />
+  <title>STARLESS SPRITE FORGE — DEBUG DUNGEON Asset Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Reuse Phase 01 Starless Studio Design Tokens & Responsive Rules -->
+  <link rel="stylesheet" href="../../css/main.css" />
+  <link rel="stylesheet" href="../../css/sprite-forge.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <!-- Sprite Forge Developer Tool Layout -->
+  <link rel="stylesheet" href="./css/forge.css" />
+</head>
+<body>
+  <div class="sf-shell">
+    <header class="sf-topbar" role="banner">
+      <div class="sf-topbar__inner">
+        <div class="sf-brand">
+          <div class="dd-brand__emblem" aria-hidden="true">
+            <canvas id="sf-emblem-canvas" class="pixel-canvas" width="32" height="32"></canvas>
+          </div>
+          <div>
+            <h1 class="sf-brand__title">STARLESS SPRITE FORGE</h1>
+            <p class="sf-brand__sub">DEBUG DUNGEON · Original Pixel-Art Asset Pipeline · Phase 02</p>
+          </div>
+        </div>
+
+        <div class="sf-topbar__actions">
+          <span id="sf-storage-badge" class="pixel-badge pixel-badge--emerald">INDEXEDDB READY</span>
+          <button type="button" class="pixel-btn pixel-btn--purple" id="sf-btn-load-samples">
+            Load Sample Sprites
+          </button>
+          <a href="../../index.html" class="pixel-btn pixel-btn--ghost">Back to Foundation</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="sf-body">
+      <aside class="sf-sidebar" aria-label="Sprite Forge Navigation">
+        <nav class="sf-nav">
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="dashboard">1. Dashboard</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="assets">2. Asset Library</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="characters">3. Characters</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="animations">4. Animations</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="preview">5. Preview Studio</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="palettes">6. Palettes</button>
+          <button type="button" class="pixel-btn sf-nav__btn" data-sf-nav="exports">7. Export Manager</button>
+        </nav>
+      </aside>
+
+      <main class="sf-main" role="main">
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section id="sf-view-dashboard" class="sf-section" aria-labelledby="sf-h-dash">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-dash" class="dd-section-title">Dashboard Overview</h2>
+              <span class="pixel-badge pixel-badge--gold">STARLESS STUDIO · v0.2.0</span>
+            </div>
+            <div class="sf-grid-4">
+              <div class="sf-stat-card">
+                <span class="sf-stat-card__label">Total Assets</span>
+                <span id="sf-stat-assets" class="sf-stat-card__value">0</span>
+              </div>
+              <div class="sf-stat-card">
+                <span class="sf-stat-card__label">Total Characters</span>
+                <span id="sf-stat-characters" class="sf-stat-card__value">0</span>
+              </div>
+              <div class="sf-stat-card">
+                <span class="sf-stat-card__label">Total Animations</span>
+                <span id="sf-stat-animations" class="sf-stat-card__value">0</span>
+              </div>
+              <div class="sf-stat-card">
+                <span class="sf-stat-card__label">Total Sprite Sheets</span>
+                <span id="sf-stat-sheets" class="sf-stat-card__value">0</span>
+              </div>
+            </div>
+            <p id="sf-stat-storage-meta" class="font-mono text-muted" style="font-size: var(--dd-text-xs); margin-top: var(--dd-space-3);">
+              IndexedDB deduplicated image store ready.
+            </p>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Recently Imported Assets</h3>
+              <button type="button" class="pixel-btn pixel-btn--gold" data-sf-jump="assets">Open Asset Library</button>
+            </div>
+            <div id="sf-recent-assets" class="sf-asset-grid"></div>
+          </article>
+        </section>
+
+        <!-- 2. ASSET LIBRARY & IMAGE PROCESSING -->
+        <section id="sf-view-assets" class="sf-section" aria-labelledby="sf-h-assets" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-assets" class="dd-section-title">Asset Library</h2>
+              <span id="sf-asset-count-badge" class="pixel-badge pixel-badge--gold">0 ASSETS</span>
+            </div>
+
+            <div class="sf-toolbar">
+              <label class="sf-file-label">
+                + Import PNG(s)
+                <input type="file" id="sf-asset-import-input" accept="image/png,.png" multiple />
+              </label>
+              <select id="sf-asset-import-category" class="pixel-select" style="max-width: 220px;" aria-label="Import category"></select>
+              <input type="search" id="sf-asset-search" class="pixel-input" style="max-width: 240px;" placeholder="Search name, ID, category..." aria-label="Search assets" />
+              <select id="sf-asset-filter" class="pixel-select" style="max-width: 220px;" aria-label="Filter by category"></select>
+            </div>
+          </article>
+
+          <div class="sf-grid-2">
+            <article class="pixel-panel">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Imported Sprites</h3>
+              </div>
+              <div id="sf-asset-grid" class="sf-asset-grid"></div>
+            </article>
+
+            <article class="pixel-panel pixel-panel--purple">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Asset Inspector &amp; Image Processor</h3>
+                <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-proc-toggle-align">Toggle Alignment Grid</button>
+              </div>
+
+              <div id="sf-inspector-empty" class="sf-empty">Select an asset card to inspect details or run non-destructive pixel processing.</div>
+
+              <div id="sf-inspector-body" class="hidden" style="display: flex; flex-direction: column; gap: var(--dd-space-4);">
+                <div id="sf-inspector-meta" class="font-mono text-secondary" style="font-size: var(--dd-text-xs);"></div>
+
+                <div class="sf-form-grid">
+                  <div class="sf-field">
+                    <label for="sf-edit-asset-name">Asset Name</label>
+                    <input type="text" id="sf-edit-asset-name" class="pixel-input" />
+                  </div>
+                  <div class="sf-field">
+                    <label for="sf-edit-asset-category">Category</label>
+                    <select id="sf-edit-asset-category" class="pixel-select"></select>
+                  </div>
+                </div>
+                <div class="sf-toolbar">
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-save-asset-meta">Save Metadata</button>
+                </div>
+
+                <!-- Non-Destructive Image Processing Before / After -->
+                <div style="border-top: 1px solid var(--dd-grey-700); padding-top: var(--dd-space-3);">
+                  <p class="font-mono text-gold" style="font-size: var(--dd-text-xs); margin-bottom: var(--dd-space-2);">
+                    NON-DESTRUCTIVE PIXEL PROCESSING (PREVIEW FIRST)
+                  </p>
+                  <div class="sf-compare-grid">
+                    <div>
+                      <p class="sf-asset-meta" style="margin-bottom: 4px;">BEFORE (Original)</p>
+                      <div class="dd-pixel-viewport dd-pixel-viewport--checker" style="min-height: 140px;">
+                        <canvas id="sf-proc-before-canvas" class="pixel-canvas"></canvas>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="sf-asset-meta" style="margin-bottom: 4px;">AFTER (Preview)</p>
+                      <div class="dd-pixel-viewport dd-pixel-viewport--checker" style="min-height: 140px;">
+                        <canvas id="sf-proc-after-canvas" class="pixel-canvas"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                  <p id="sf-proc-after-info" class="sf-asset-meta" style="margin-top: 8px;"></p>
+
+                  <div class="sf-form-grid" style="margin-top: var(--dd-space-3);">
+                    <div class="sf-field">
+                      <label for="sf-proc-width">Resize Width (px)</label>
+                      <input type="number" id="sf-proc-width" class="pixel-input" min="8" max="512" value="32" />
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-proc-height">Resize Height (px)</label>
+                      <input type="number" id="sf-proc-height" class="pixel-input" min="8" max="512" value="32" />
+                    </div>
+                  </div>
+                  <div class="sf-toolbar" style="margin-top: var(--dd-space-2);">
+                    <button type="button" class="pixel-btn pixel-btn--purple" id="sf-proc-preview-resize">Preview Nearest Resize</button>
+                    <input type="number" id="sf-proc-padding" class="pixel-input" style="max-width: 96px;" min="1" max="64" value="4" aria-label="Padding pixels" />
+                    <button type="button" class="pixel-btn" id="sf-proc-preview-pad">Preview +Pad (px)</button>
+                  </div>
+
+                  <div id="sf-proc-apply-row" class="sf-toolbar hidden" style="margin-top: var(--dd-space-3);">
+                    <button type="button" class="pixel-btn pixel-btn--gold" id="sf-proc-save-copy">Save As New Asset</button>
+                    <button type="button" class="pixel-btn pixel-btn--purple" id="sf-proc-apply-replace">Replace Original</button>
+                    <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-proc-discard">Discard Preview</button>
+                  </div>
+                </div>
+
+                <div id="sf-delete-asset-area" style="border-top: 1px solid var(--dd-grey-700); padding-top: var(--dd-space-3);"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. CHARACTER WORKSPACE -->
+        <section id="sf-view-characters" class="sf-section" aria-labelledby="sf-h-chars" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-chars" class="dd-section-title">Character Workspace</h2>
+              <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-new-character">+ New Character</button>
+            </div>
+            <div class="sf-grid-2">
+              <div>
+                <h3 class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">SAVED CHARACTERS</h3>
+                <div id="sf-char-list" class="sf-list"></div>
+              </div>
+
+              <div>
+                <div id="sf-char-editor-empty" class="sf-empty">Create or select a character to edit metadata, directions, palette, and animations.</div>
+                <div id="sf-char-editor-body" class="hidden" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+                  <div class="sf-form-grid">
+                    <div class="sf-field">
+                      <label for="sf-char-id">Character ID</label>
+                      <input type="text" id="sf-char-id" class="pixel-input" readonly />
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-char-name">Character Name</label>
+                      <input type="text" id="sf-char-name" class="pixel-input" />
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-char-category">Category</label>
+                      <select id="sf-char-category" class="pixel-select"></select>
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-char-palette">Color Palette</label>
+                      <select id="sf-char-palette" class="pixel-select"></select>
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-char-width">Sprite Width (px)</label>
+                      <input type="number" id="sf-char-width" class="pixel-input" min="8" max="512" />
+                    </div>
+                    <div class="sf-field">
+                      <label for="sf-char-height">Sprite Height (px)</label>
+                      <input type="number" id="sf-char-height" class="pixel-input" min="8" max="512" />
+                    </div>
+                  </div>
+
+                  <div class="sf-field">
+                    <label for="sf-char-desc">Description</label>
+                    <textarea id="sf-char-desc" class="sf-textarea"></textarea>
+                  </div>
+
+                  <div class="sf-toolbar">
+                    <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-save-character">Save Character Metadata</button>
+                  </div>
+
+                  <div>
+                    <h3 class="font-mono text-gold" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">
+                      DIRECTIONAL SPRITES (FRONT / BACK / LEFT / RIGHT + FUTURE DIAGONALS)
+                    </h3>
+                    <div id="sf-char-directions" class="sf-direction-grid"></div>
+                  </div>
+
+                  <div>
+                    <h3 class="font-mono text-purple" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">ANIMATION COLLECTION</h3>
+                    <div id="sf-char-animations" class="sf-list"></div>
+                  </div>
+
+                  <div id="sf-char-delete-area"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. ANIMATION EDITOR -->
+        <section id="sf-view-animations" class="sf-section" aria-labelledby="sf-h-anims" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-anims" class="dd-section-title">Animation Editor</h2>
+            </div>
+            <div class="sf-toolbar">
+              <input type="text" id="sf-anim-new-name" class="pixel-input" style="max-width: 240px;" placeholder="New animation name..." aria-label="New animation name" />
+              <select id="sf-anim-new-type" class="pixel-select" style="max-width: 170px;" aria-label="Animation type"></select>
+              <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-add-anim">+ Add Animation</button>
+            </div>
+          </article>
+
+          <div class="sf-grid-2">
+            <article class="pixel-panel">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Saved Animations</h3>
+              </div>
+              <div id="sf-anim-list" class="sf-list"></div>
+            </article>
+
+            <article class="pixel-panel pixel-panel--purple">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Timeline &amp; Playback</h3>
+                <span id="sf-anim-frame-counter" class="pixel-badge pixel-badge--purple">Frame 0 / 0</span>
+              </div>
+
+              <div id="sf-anim-editor-empty" class="sf-empty">Create or select an animation to import frames and preview playback.</div>
+
+              <div id="sf-anim-editor-body" class="hidden" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+                <div class="dd-pixel-viewport dd-pixel-viewport--checker">
+                  <canvas id="sf-anim-canvas" class="pixel-canvas" width="160" height="160"></canvas>
+                </div>
+
+                <div class="sf-toolbar">
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-anim-play">Play</button>
+                  <button type="button" class="pixel-btn" id="sf-anim-pause">Pause</button>
+                  <button type="button" class="pixel-btn" id="sf-anim-stop">Stop</button>
+                  <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-anim-prev">◀ Prev</button>
+                  <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-anim-next">Next ▶</button>
+                </div>
+
+                <div class="sf-form-grid">
+                  <div class="sf-field">
+                    <label for="sf-anim-edit-name">Animation Name</label>
+                    <input type="text" id="sf-anim-edit-name" class="pixel-input" />
+                  </div>
+                  <div class="sf-field">
+                    <label for="sf-anim-edit-type">Animation Type</label>
+                    <select id="sf-anim-edit-type" class="pixel-select"></select>
+                  </div>
+                  <div class="sf-field">
+                    <label for="sf-anim-edit-direction">Direction</label>
+                    <select id="sf-anim-edit-direction" class="pixel-select"></select>
+                  </div>
+                  <div class="sf-field">
+                    <label for="sf-anim-loop-select">Playback Mode</label>
+                    <select id="sf-anim-loop-select" class="pixel-select">
+                      <option value="true">Loop</option>
+                      <option value="false">One-Shot</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="sf-field">
+                  <label for="sf-anim-fps-input">Frame Rate: <strong id="sf-anim-fps-label" class="text-gold">8 FPS</strong></label>
+                  <input type="range" id="sf-anim-fps-input" min="1" max="30" value="8" />
+                </div>
+
+                <div class="sf-toolbar">
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-save-anim-meta">Save Settings</button>
+                  <label class="sf-file-label">
+                    + Import PNG Frames
+                    <input type="file" id="sf-anim-import-frames" accept="image/png,.png" multiple />
+                  </label>
+                </div>
+
+                <div class="sf-toolbar">
+                  <select id="sf-anim-lib-pick" class="pixel-select" style="max-width: 240px;" aria-label="Add frame from library"></select>
+                  <button type="button" class="pixel-btn pixel-btn--purple" id="sf-btn-add-frame-from-lib">+ Add Frame from Library</button>
+                </div>
+
+                <div>
+                  <p class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: 6px;">FRAMES (CLICK TO INSPECT · REORDER OR DELETE)</p>
+                  <div id="sf-anim-frame-strip" class="sf-frame-strip"></div>
+                </div>
+
+                <div id="sf-anim-delete-area"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. SPRITE PREVIEW STUDIO -->
+        <section id="sf-view-preview" class="sf-section" aria-labelledby="sf-h-preview" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h2 id="sf-h-preview" class="dd-section-title">Sprite Preview Studio</h2>
+              <span id="sf-prev-zoom-label" class="pixel-badge pixel-badge--purple">6x NEAREST</span>
+            </div>
+
+            <div class="sf-toolbar">
+              <select id="sf-prev-mode" class="pixel-select" style="max-width: 180px;" aria-label="Preview mode">
+                <option value="animation">Animation Preview</option>
+                <option value="sprite">Single Sprite</option>
+              </select>
+              <select id="sf-prev-source" class="pixel-select" style="max-width: 260px;" aria-label="Preview source"></select>
+              <select id="sf-prev-speed" class="pixel-select" style="max-width: 140px;" aria-label="Playback speed">
+                <option value="0.25">0.25x Speed</option>
+                <option value="0.5">0.5x Speed</option>
+                <option value="1" selected>1.0x Speed</option>
+                <option value="1.5">1.5x Speed</option>
+                <option value="2">2.0x Speed</option>
+              </select>
+            </div>
+
+            <div class="sf-toolbar" style="margin-top: var(--dd-space-2);">
+              <button type="button" class="pixel-btn" data-prev-bg="checker">Transparent</button>
+              <button type="button" class="pixel-btn" data-prev-bg="dark">Dark</button>
+              <button type="button" class="pixel-btn" data-prev-bg="light">Light</button>
+              <button type="button" class="pixel-btn" data-prev-zoom="2">2x</button>
+              <button type="button" class="pixel-btn" data-prev-zoom="4">4x</button>
+              <button type="button" class="pixel-btn" data-prev-zoom="6">6x</button>
+              <button type="button" class="pixel-btn" data-prev-zoom="8">8x</button>
+              <button type="button" class="pixel-btn" data-prev-zoom="12">12x</button>
+            </div>
+
+            <div id="sf-prev-stage" class="dd-pixel-viewport dd-pixel-viewport--checker" style="min-height: 240px; margin-top: var(--dd-space-3);">
+              <canvas id="sf-prev-canvas" class="pixel-canvas"></canvas>
+            </div>
+
+            <div class="sf-toolbar" style="margin-top: var(--dd-space-3);">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="sf-prev-play">Play</button>
+              <button type="button" class="pixel-btn" id="sf-prev-pause">Pause</button>
+              <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-prev-prev-frame">◀ Frame</button>
+              <button type="button" class="pixel-btn pixel-btn--ghost" id="sf-prev-next-frame">Frame ▶</button>
+              <input type="range" id="sf-prev-scrubber" min="0" max="0" value="0" style="flex: 1; min-width: 140px;" aria-label="Frame scrubber" />
+              <span id="sf-prev-frame-info" class="font-mono text-gold" style="font-size: var(--dd-text-xs);">--</span>
+            </div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Sprite Sheet Grid Preview</h3>
+              <div class="sf-toolbar">
+                <label for="sf-prev-grid-cols" class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">Columns:</label>
+                <input type="number" id="sf-prev-grid-cols" class="pixel-input" style="width: 84px;" min="1" max="12" value="4" />
+              </div>
+            </div>
+            <div id="sf-prev-sheet-stage" class="dd-pixel-viewport dd-pixel-viewport--checker" style="min-height: 160px;">
+              <canvas id="sf-prev-sheet-canvas" class="pixel-canvas"></canvas>
+            </div>
+            <p id="sf-prev-sheet-info" class="sf-asset-meta" style="margin-top: 8px;"></p>
+          </article>
+        </section>
+
+        <!-- 6. PALETTE MANAGER -->
+        <section id="sf-view-palettes" class="sf-section" aria-labelledby="sf-h-palettes" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-palettes" class="dd-section-title">Palette Manager</h2>
+            </div>
+            <div class="sf-toolbar">
+              <select id="sf-pal-extract-source" class="pixel-select" style="max-width: 240px;" aria-label="Sprite for palette extraction"></select>
+              <button type="button" class="pixel-btn pixel-btn--purple" id="sf-btn-extract-palette">Extract Palette from Sprite</button>
+              <input type="text" id="sf-pal-new-name" class="pixel-input" style="max-width: 220px;" placeholder="Custom palette name..." aria-label="New palette name" />
+              <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-create-palette">+ New Palette</button>
+            </div>
+          </article>
+
+          <div class="sf-grid-2">
+            <article class="pixel-panel">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Saved Palettes</h3>
+              </div>
+              <div id="sf-palette-list" class="sf-list"></div>
+            </article>
+
+            <article class="pixel-panel pixel-panel--purple">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Palette Editor &amp; Asset Binding</h3>
+              </div>
+
+              <div id="sf-pal-detail-empty" class="sf-empty">Select a palette to inspect HEX swatches, copy values, edit colors, or bind to an asset.</div>
+
+              <div id="sf-pal-detail-body" class="hidden" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+                <div class="sf-toolbar">
+                  <input type="text" id="sf-pal-rename-input" class="pixel-input" style="max-width: 240px;" aria-label="Rename palette" />
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-rename-palette">Rename</button>
+                </div>
+
+                <div id="sf-pal-swatches" class="sf-palette-swatches"></div>
+
+                <div class="sf-toolbar">
+                  <input type="color" id="sf-pal-color-picker" value="#c8a45d" style="width: 56px; height: 44px; background: none; border: 2px solid var(--dd-grey-600);" aria-label="Pick new swatch color" />
+                  <button type="button" class="pixel-btn" id="sf-btn-add-color">+ Add Swatch</button>
+                </div>
+
+                <div class="sf-toolbar" style="border-top: 1px solid var(--dd-grey-700); padding-top: var(--dd-space-3);">
+                  <select id="sf-pal-bind-asset" class="pixel-select" style="max-width: 240px;" aria-label="Associate palette with asset"></select>
+                  <button type="button" class="pixel-btn pixel-btn--purple" id="sf-btn-bind-palette-asset">Associate with Asset</button>
+                </div>
+                <p id="sf-pal-linked-assets" class="sf-asset-meta"></p>
+                <div id="sf-pal-delete-area"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. EXPORT MANAGER -->
+        <section id="sf-view-exports" class="sf-section" aria-labelledby="sf-h-exports" aria-hidden="true">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h2 id="sf-h-exports" class="dd-section-title">Export Manager</h2>
+              <span class="pixel-badge pixel-badge--emerald">REAL PNG &amp; JSON DOWNLOADS</span>
+            </div>
+
+            <div class="sf-grid-2">
+              <div style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+                <h3 class="font-mono text-gold" style="font-size: var(--dd-text-xs);">INDIVIDUAL &amp; LIBRARY PNG EXPORTS</h3>
+                <div class="sf-field">
+                  <label for="sf-exp-asset-select">Single Frame Source (Asset Library)</label>
+                  <select id="sf-exp-asset-select" class="pixel-select"></select>
+                </div>
+                <div class="sf-toolbar">
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-exp-single-png">Download PNG Frame</button>
+                  <button type="button" class="pixel-btn" id="sf-btn-exp-library-sheet">Download Library Grid Sheet</button>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+                <h3 class="font-mono text-purple" style="font-size: var(--dd-text-xs);">ANIMATION SHEET &amp; JSON METADATA EXPORTS</h3>
+                <div class="sf-form-grid">
+                  <div class="sf-field">
+                    <label for="sf-exp-anim-select">Animation Source</label>
+                    <select id="sf-exp-anim-select" class="pixel-select"></select>
+                  </div>
+                  <div class="sf-field">
+                    <label for="sf-exp-columns">Grid Sheet Columns</label>
+                    <input type="number" id="sf-exp-columns" class="pixel-input" min="1" max="16" value="4" />
+                  </div>
+                </div>
+                <div class="sf-toolbar">
+                  <button type="button" class="pixel-btn pixel-btn--purple" id="sf-btn-exp-anim-strip">Download Anim Strip PNG</button>
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-exp-grid-sheet">Download Grid Sheet PNG</button>
+                  <button type="button" class="pixel-btn" id="sf-btn-exp-anim-frames">Download All Frames PNG</button>
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="sf-btn-exp-json">Download JSON Metadata</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="sf-grid-2">
+            <article class="pixel-panel">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">Export Sprite Sheet Preview</h3>
+              </div>
+              <div class="dd-pixel-viewport dd-pixel-viewport--checker" style="min-height: 180px;">
+                <canvas id="sf-exp-sheet-preview" class="pixel-canvas"></canvas>
+              </div>
+            </article>
+
+            <article class="pixel-panel">
+              <div class="dd-section-header">
+                <h3 class="dd-section-title">JSON Animation Metadata Preview</h3>
+              </div>
+              <pre id="sf-exp-json-preview" class="sf-code-preview"></pre>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="dd-toast-stack" class="dd-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/sprite-forge.js"></script>
+</body>
+</html>

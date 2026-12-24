@@ -1,0 +1,77 @@
+{
+  "tool": {
+    "name": "STARLESS SPRITE FORGE",
+    "version": "0.2.0",
+    "studio": "Starless Studio",
+    "developer": "CONTZ104"
+  },
+  "assetCategories": [
+    { "id": "player-characters", "label": "Player Characters" },
+    { "id": "npcs", "label": "NPCs" },
+    { "id": "normal-monsters", "label": "Normal Monsters" },
+    { "id": "elite-monsters", "label": "Elite Monsters" },
+    { "id": "bosses", "label": "Bosses" },
+    { "id": "items", "label": "Items" },
+    { "id": "weapons", "label": "Weapons" },
+    { "id": "armor", "label": "Armor" },
+    { "id": "visual-effects", "label": "Visual Effects" },
+    { "id": "environment", "label": "Environment" }
+  ],
+  "animationTypes": [
+    { "id": "idle", "label": "Idle", "defaultFps": 6, "defaultLoop": true },
+    { "id": "walk", "label": "Walk", "defaultFps": 8, "defaultLoop": true },
+    { "id": "run", "label": "Run", "defaultFps": 12, "defaultLoop": true },
+    { "id": "attack", "label": "Attack", "defaultFps": 12, "defaultLoop": false },
+    { "id": "hurt", "label": "Hurt", "defaultFps": 10, "defaultLoop": false },
+    { "id": "defend", "label": "Defend", "defaultFps": 6, "defaultLoop": true },
+    { "id": "death", "label": "Death", "defaultFps": 8, "defaultLoop": false },
+    { "id": "cast", "label": "Cast", "defaultFps": 10, "defaultLoop": false },
+    { "id": "special", "label": "Special", "defaultFps": 12, "defaultLoop": false }
+  ],
+  "directions": {
+    "primary": [
+      { "id": "front", "label": "Front" },
+      { "id": "back", "label": "Back" },
+      { "id": "left", "label": "Left" },
+      { "id": "right", "label": "Right" }
+    ],
+    "futureDiagonals": [
+      { "id": "front-left", "label": "Front-Left" },
+      { "id": "front-right", "label": "Front-Right" },
+      { "id": "back-left", "label": "Back-Left" },
+      { "id": "back-right", "label": "Back-Right" }
+    ]
+  },
+  "defaultPalettes": [
+    {
+      "id": "pal-starless-obsidian-gold",
+      "name": "Starless Obsidian & Gold",
+      "colors": [
+        "#07070b",
+        "#14141f",
+        "#262638",
+        "#5c5c78",
+        "#8c6b2d",
+        "#c8a45d",
+        "#f2dda4",
+        "#5933ad",
+        "#7c4ee3",
+        "#a27bf7"
+      ]
+    },
+    {
+      "id": "pal-dungeon-slime",
+      "name": "Syntax Slime Emerald",
+      "colors": [
+        "#07070b",
+        "#13261d",
+        "#1e4d36",
+        "#248052",
+        "#3db87a",
+        "#66d99e",
+        "#c7f7db",
+        "#d94854"
+      ]
+    }
+  ]
+}
