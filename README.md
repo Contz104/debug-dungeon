@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs tests/phase11.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs tests/phase11.test.mjs tests/phase12.test.mjs
 ```
 
 ---
@@ -191,8 +191,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 08 — Endless Dungeon Generation & Progression:** Complete.
 - **Phase 09 — Permanent Progression & Player Profile:** Complete.
 - **Phase 10 — Inventory, Equipment & Item Management:** Complete.
-- **Phase 11 — Skills, Abilities & Build System:** Complete (v0.11.0 — 12 active skills, 12 passive skills, 4 utility skills, 4-branch × 4-tier skill trees with prerequisites, dedicated Skill Point manager, Skill Energy & cooldown managers, single-pass Equipment/Relic/Passive Synergy engine, multi-preset Build Manager with in-combat lock, full Combat & Boss integration preserving Phase 04 coding challenges, and responsive Skills & Builds UI), awaiting developer confirmation before starting Phase 12.
-- **Phase 12 — Next Phase:** Queued.
+- **Phase 11 — Skills, Abilities & Build System:** Complete.
+- **Phase 12 — Apprentice & Veteran Coding Interface:** Complete (v0.12.0 — Original 8-category Apprentice Visual Block Editor with drag-and-drop snapping, nested containers, zoom, validation & IR compiler + enhanced Veteran Python-style editor with line numbers, rainbow syntax highlighting, error-line highlighting, indent/outdent/clear controls, Execution Output Console, and 100% shared Phase 04 engine parity), awaiting developer confirmation before starting Phase 13.
+- **Phase 13 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

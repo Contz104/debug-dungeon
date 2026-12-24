@@ -8,8 +8,8 @@ export const APP_META = Object.freeze({
   studio: 'Starless Studio',
   developer: 'CONTZ104',
   tagline: 'Every Error Has a Source. Every Source Has a Solution.',
-  version: '0.11.0',
-  phase: 'PHASE 11 — SKILLS, ABILITIES & BUILD SYSTEM',
+  version: '0.12.0',
+  phase: 'PHASE 12 — APPRENTICE & VETERAN CODING INTERFACE',
   saveSchemaVersion: 2,
 });
 

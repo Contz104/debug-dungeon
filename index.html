@@ -39,7 +39,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.11.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.12.0</p>
             </div>
           </div>
           <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
@@ -558,14 +558,46 @@
               <strong id="dd-combat-ch-meta" class="text-gold">--</strong>
             </div>
 
+            <p id="dd-combat-ch-desc" class="text-secondary" style="font-size: var(--dd-text-xs);"></p>
             <p id="dd-combat-ch-instructions" style="font-size: var(--dd-text-sm);"></p>
+            <p id="dd-combat-ch-io" class="font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
             <p class="font-mono text-muted" style="font-size: var(--dd-text-xs);">
               Allowed functions: <strong id="dd-combat-ch-allowed" class="text-purple">--</strong>
             </p>
 
             <div id="dd-combat-error-box" class="dd-combat-error hidden"></div>
 
-            <div class="dd-code-editor" aria-label="Python Code Editor">
+            <!-- APPRENTICE MODE — VISUAL BLOCK EDITOR (PHASE 12) -->
+            <div id="dd-apprentice-editor-panel" class="dd-ve-shell hidden" aria-label="Apprentice Visual Block Editor">
+              <div class="dd-screen-bar">
+                <span class="font-mono text-gold" style="font-size: var(--dd-text-xs); font-weight: 700;">
+                  APPRENTICE BLOCK WORKSPACE (DRAG OR TAP TO SNAP)
+                </span>
+                <div class="dd-scale-controls">
+                  <button type="button" class="pixel-btn" id="dd-ve-zoom-out" aria-label="Zoom out workspace">-</button>
+                  <span id="dd-ve-zoom-label" class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">100%</span>
+                  <button type="button" class="pixel-btn" id="dd-ve-zoom-in" aria-label="Zoom in workspace">+</button>
+                  <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-ve-zoom-reset">1:1</button>
+                </div>
+              </div>
+              <div class="dd-ve-cats" role="tablist" aria-label="Block Categories">
+                <button type="button" class="pixel-btn" data-ve-cat="events">Events</button>
+                <button type="button" class="pixel-btn" data-ve-cat="variables">Variables</button>
+                <button type="button" class="pixel-btn" data-ve-cat="operators">Operators</button>
+                <button type="button" class="pixel-btn" data-ve-cat="conditions">Conditions</button>
+                <button type="button" class="pixel-btn" data-ve-cat="loops">Loops</button>
+                <button type="button" class="pixel-btn" data-ve-cat="functions">Functions</button>
+                <button type="button" class="pixel-btn pixel-btn--active" data-ve-cat="combat">Combat</button>
+                <button type="button" class="pixel-btn" data-ve-cat="queries">Queries</button>
+              </div>
+              <div class="dd-ve-split">
+                <div id="dd-ve-toolbox-list" class="dd-ve-toolbox" aria-label="Block Toolbox"></div>
+                <div id="dd-ve-workspace-canvas" class="dd-ve-workspace" aria-label="Visual Block Workspace"></div>
+              </div>
+            </div>
+
+            <!-- VETERAN MODE — PYTHON-STYLE CODE EDITOR (PHASE 12) -->
+            <div id="dd-veteran-editor-panel" class="dd-code-editor" aria-label="Veteran Python Code Editor">
               <div class="dd-ce-header">
                 <span class="dd-ce-tab">
                   <span class="dd-ce-dots" aria-hidden="true">
@@ -575,7 +607,11 @@
                   </span>
                   solution.py
                 </span>
-                <span>Python (Sandboxed)</span>
+                <div class="dd-scale-controls">
+                  <button type="button" class="pixel-btn" style="min-height: 30px; padding: 2px 8px; font-size: 0.7rem;" id="dd-btn-combat-indent">+Indent</button>
+                  <button type="button" class="pixel-btn" style="min-height: 30px; padding: 2px 8px; font-size: 0.7rem;" id="dd-btn-combat-outdent">-Outdent</button>
+                  <span>Python (Sandboxed)</span>
+                </div>
               </div>
               <div class="dd-ce-body">
                 <div id="dd-combat-code-gutter" class="dd-ce-gutter" aria-hidden="true"></div>
@@ -591,8 +627,9 @@
             </div>
 
             <div class="dd-scale-controls">
-              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-combat-submit">Execute Solution</button>
-              <button type="button" class="pixel-btn" id="dd-btn-combat-reset-code">Reset Code</button>
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-combat-submit">Run Code</button>
+              <button type="button" class="pixel-btn" id="dd-btn-combat-reset-code">Reset Editor</button>
+              <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-combat-clear">Clear</button>
               <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-btn-combat-hint">Hint</button>
               <select id="dd-combat-stance" class="pixel-select" style="max-width: 190px;" aria-label="Default stance for non-action challenges">
                 <option value="attack">Stance: Attack</option>
@@ -601,6 +638,10 @@
               </select>
             </div>
             <p id="dd-combat-hint-text" class="hidden font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">EXECUTION OUTPUT &amp; VALIDATION CONSOLE</span>
+              <pre id="dd-combat-output-console" class="dd-console-output">Ready — solve the challenge and click Run Code.</pre>
+            </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
               <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs);">
                 <span class="text-secondary">ACTIVE SKILLS (SOLVE CHALLENGE TO CAST)</span>

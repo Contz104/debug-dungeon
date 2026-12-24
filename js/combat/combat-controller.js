@@ -19,6 +19,7 @@ import {
   getEnemyEffectiveDefense,
 } from '../monsters/index.js';
 import { calculatePlayerStats } from '../inventory/stat-calculator.js';
+import { VisualEditorController } from '../visual-editor/index.js';
 
 export class CombatController {
   constructor({
@@ -60,6 +61,9 @@ export class CombatController {
     this.selectedMonsterId = TEST_MONSTERS[0].id;
     this.intendedAction = 'attack';
     this.codeEditor = null;
+    this.visualEditor = null;
+    this.isExecuting = false;
+    this.lastBlockErrors = null;
   }
 
   async init() {
@@ -76,6 +80,10 @@ export class CombatController {
       highlightEl: document.getElementById('dd-combat-code-highlight'),
       cursorEl: document.getElementById('dd-combat-code-cursor'),
     });
+    this.visualEditor = new VisualEditorController({
+      rootEl: document.getElementById('dd-apprentice-editor-panel'),
+    });
+    this.visualEditor.init();
     this.bindEvents();
 
     this.eventBus.on('screen:changed', ({ to }) => {
@@ -162,10 +170,36 @@ export class CombatController {
     });
 
     document.getElementById('dd-btn-combat-reset-code')?.addEventListener('click', () => {
+      if (this.isExecuting) return;
       const snap = this.combatManager.getSnapshot();
-      if (snap.currentChallenge) {
+      this.lastBlockErrors = null;
+      if (snap.codingMode === 'apprentice') {
+        this.visualEditor?.resetStarter();
+      } else if (snap.currentChallenge) {
         this._setEditorCode(snap.currentChallenge.starterCode);
       }
+      this._setConsoleOutput('Editor reset for current challenge.');
+    });
+
+    document.getElementById('dd-btn-combat-clear')?.addEventListener('click', () => {
+      if (this.isExecuting) return;
+      const snap = this.combatManager.getSnapshot();
+      this.lastBlockErrors = null;
+      if (snap.codingMode === 'apprentice') {
+        this.visualEditor?.clearWorkspace();
+        this._setConsoleOutput('Apprentice block workspace cleared.');
+      } else {
+        this.codeEditor?.clear();
+        this._setConsoleOutput('Veteran code editor cleared.');
+      }
+    });
+
+    document.getElementById('dd-btn-combat-indent')?.addEventListener('click', () => {
+      if (!this.isExecuting) this.codeEditor?.indent();
+    });
+
+    document.getElementById('dd-btn-combat-outdent')?.addEventListener('click', () => {
+      if (!this.isExecuting) this.codeEditor?.outdent();
     });
 
     document.getElementById('dd-btn-combat-hint')?.addEventListener('click', () => {
@@ -362,35 +396,113 @@ export class CombatController {
     this.render(snap);
   }
 
+  _setConsoleOutput(text) {
+    const outEl = document.getElementById('dd-combat-output-console');
+    if (outEl) outEl.textContent = text;
+  }
+
+  _setExecutingLock(flag) {
+    this.isExecuting = Boolean(flag);
+    const submitBtn = document.getElementById('dd-btn-combat-submit');
+    const resetBtn = document.getElementById('dd-btn-combat-reset-code');
+    const clearBtn = document.getElementById('dd-btn-combat-clear');
+    if (submitBtn) submitBtn.disabled = this.isExecuting;
+    if (resetBtn) resetBtn.disabled = this.isExecuting;
+    if (clearBtn) clearBtn.disabled = this.isExecuting;
+    this.codeEditor?.setReadOnly(this.isExecuting);
+    this.visualEditor?.setReadOnly(this.isExecuting);
+  }
+
   handleSubmitSolution() {
-    const code = document.getElementById('dd-combat-code')?.value ?? '';
-    const beforeChallengeId = this.combatManager.getSnapshot().currentChallenge?.id;
+    if (this.isExecuting) return;
+    this._setExecutingLock(true);
+    this.lastBlockErrors = null;
+    this.codeEditor?.clearErrorLine();
 
-    const outcome = this.combatManager.submitSolution({
-      code,
-      intendedAction: this.intendedAction,
-      selectedSkillId: this.selectedSkillId,
-    });
+    try {
+      const snap = this.combatManager.getSnapshot();
+      const beforeChallengeId = snap.currentChallenge?.id;
+      let outcome;
 
-    if (outcome.accepted) {
-      this.selectedSkillId = null;
-    } else if (outcome.reason && !outcome.validation) {
-      showToast(outcome.reason);
-    }
+      if (snap.codingMode === 'apprentice' && this.visualEditor) {
+        const compiled = this.visualEditor.compileCurrentProgram();
+        if (!compiled.ok) {
+          this.lastBlockErrors = compiled.errors;
+          const first = compiled.errors[0];
+          this._setConsoleOutput(
+            `[INVALID BLOCK STRUCTURE]\n${first.message}\nHint: ${first.hint}`
+          );
+          this.render(snap);
+          return;
+        }
+        outcome = this.combatManager.submitSolution({
+          blocks: compiled.compilerBlocks,
+          intendedAction: this.intendedAction,
+          selectedSkillId: this.selectedSkillId,
+        });
+      } else {
+        const code = document.getElementById('dd-combat-code')?.value ?? '';
+        outcome = this.combatManager.submitSolution({
+          code,
+          intendedAction: this.intendedAction,
+          selectedSkillId: this.selectedSkillId,
+        });
+      }
 
-    const afterSnap = outcome.snapshot;
-    if (outcome.accepted && afterSnap.currentChallenge && afterSnap.currentChallenge.id !== beforeChallengeId) {
-      this._setEditorCode(afterSnap.currentChallenge.starterCode);
-      document.getElementById('dd-combat-hint-text')?.classList.add('hidden');
+      if (outcome.accepted) {
+        this.selectedSkillId = null;
+      } else if (outcome.reason && !outcome.validation) {
+        showToast(outcome.reason);
+      }
+
+      const afterSnap = outcome.snapshot;
+      if (outcome.validation) {
+        const v = outcome.validation;
+        const lines = [];
+        lines.push(`Status: ${v.success ? 'PASSED' : (v.feedback?.category || v.executionStatus).toUpperCase()} (${v.passed}/${v.total} tests passed)`);
+        if (v.executionResults?.outputs?.length) {
+          lines.push(`Output:\n  ${v.executionResults.outputs.join('\n  ')}`);
+        }
+        if (!v.success && v.feedback) {
+          if (v.feedback.location?.line && afterSnap.codingMode === 'veteran') {
+            this.codeEditor?.setErrorLine(v.feedback.location.line);
+          }
+          lines.push(`Details: ${v.feedback.explanation || v.feedback.message}`);
+          if (v.feedback.hint) lines.push(`Hint: ${v.feedback.hint}`);
+        }
+        this._setConsoleOutput(lines.join('\n'));
+      }
+
+      if (outcome.accepted && afterSnap.currentChallenge && afterSnap.currentChallenge.id !== beforeChallengeId) {
+        if (afterSnap.codingMode === 'apprentice') {
+          this.visualEditor?.resetStarter();
+        } else {
+          this._setEditorCode(afterSnap.currentChallenge.starterCode);
+        }
+        document.getElementById('dd-combat-hint-text')?.classList.add('hidden');
+      }
+    } finally {
+      this._setExecutingLock(false);
+      // Preserve ended-battle disabled state
+      const curPhase = this.combatManager.getSnapshot().phase;
+      const submitBtn = document.getElementById('dd-btn-combat-submit');
+      if (submitBtn && (curPhase === COMBAT_PHASES.VICTORY || curPhase === COMBAT_PHASES.DEFEAT)) {
+        submitBtn.disabled = true;
+      }
     }
   }
 
   render(snap) {
     if (!snap || !snap.player || !snap.monster) return;
 
-    const modeLabel = snap.codingMode === 'veteran' ? 'VETERAN (PYTHON)' : 'APPRENTICE (SHARED ENGINE)';
+    const isApprentice = snap.codingMode === 'apprentice';
+    const modeLabel = isApprentice ? 'APPRENTICE (VISUAL BLOCKS)' : 'VETERAN (PYTHON EDITOR)';
     this._setText('dd-combat-mode-readout', modeLabel);
     this._setText('dd-combat-hp-readout', `${snap.player.hp} / ${snap.player.maxHp} HP`);
+
+    // Toggle Apprentice Visual Block Editor vs Veteran Python Code Editor cleanly
+    document.getElementById('dd-apprentice-editor-panel')?.classList.toggle('hidden', !isApprentice);
+    document.getElementById('dd-veteran-editor-panel')?.classList.toggle('hidden', isApprentice);
 
     // Turn indicator
     const turnBadge = document.getElementById('dd-combat-turn-badge');
@@ -517,22 +629,39 @@ export class CombatController {
       }
     }
 
-    // Challenge Panel
+    // Challenge Panel (never exposes hidden test answers or solutionReference)
     if (snap.currentChallenge) {
       const ch = snap.currentChallenge;
       this._setText('dd-combat-ch-name', ch.name);
+      this._setText('dd-combat-ch-desc', ch.description || '');
       this._setText('dd-combat-ch-meta', `${ch.concept} · ${ch.difficulty}`);
       const instrEl = document.getElementById('dd-combat-ch-instructions');
       if (instrEl) instrEl.innerHTML = formatInlineCodeHtml(ch.instructions);
+
+      const ioEl = document.getElementById('dd-combat-ch-io');
+      if (ioEl) {
+        const firstPublic = ch.testCases?.[0];
+        const inputsKeys = firstPublic?.inputs ? Object.keys(firstPublic.inputs) : [];
+        const inputStr = inputsKeys.length > 0 ? `Inputs: ${inputsKeys.join(', ')}` : 'Inputs: Live Combat State';
+        const expectedStr = ch.expectedOutput ? `Expected: ${ch.expectedOutput}` : `Validation: ${ch.testCases?.length || 1} test case(s)`;
+        ioEl.textContent = `${inputStr} · ${expectedStr}`;
+      }
+
       this._setText('dd-combat-ch-allowed', ch.allowedOperations.join(', ') || 'None');
       this._setText('dd-combat-hint-text', `Hint: ${ch.hint}`);
     }
 
-    // Challenge Validation Status
+    // Challenge Validation Status (including Apprentice Invalid Block Structure feedback)
     const statusEl = document.getElementById('dd-combat-validation-status');
     const feedbackBox = document.getElementById('dd-combat-error-box');
     if (statusEl && feedbackBox) {
-      if (!snap.lastValidation) {
+      if (this.lastBlockErrors && this.lastBlockErrors.length > 0) {
+        const first = this.lastBlockErrors[0];
+        statusEl.className = 'pixel-badge pixel-badge--crimson';
+        statusEl.textContent = 'INVALID BLOCK STRUCTURE';
+        feedbackBox.innerHTML = `<strong>[${first.category}]</strong> ${first.message}<br /><span class="text-gold">Hint: ${first.hint}</span>`;
+        feedbackBox.classList.remove('hidden');
+      } else if (!snap.lastValidation) {
         statusEl.className = 'pixel-badge';
         statusEl.textContent = 'AWAITING SOLUTION';
         feedbackBox.classList.add('hidden');

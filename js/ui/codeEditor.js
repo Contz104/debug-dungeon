@@ -145,8 +145,56 @@ export function highlightPythonCode(source) {
 }
 
 /**
+ * Pure indentation helpers for Veteran Code Editor toolbar & keyboard controls.
+ */
+export function indentCodeSelection(value, selectionStart = 0, selectionEnd = 0, spaces = 4) {
+  const text = String(value ?? '');
+  const pad = ' '.repeat(spaces);
+  const lineStart = text.lastIndexOf('\n', Math.max(0, selectionStart - 1)) + 1;
+  const lineEndIdx = text.indexOf('\n', selectionEnd);
+  const blockEnd = lineEndIdx === -1 ? text.length : lineEndIdx;
+  const segment = text.slice(lineStart, blockEnd);
+  const indented = segment
+    .split('\n')
+    .map((line) => `${pad}${line}`)
+    .join('\n');
+  const linesAffected = segment.split('\n').length;
+  return {
+    value: `${text.slice(0, lineStart)}${indented}${text.slice(blockEnd)}`,
+    selectionStart: selectionStart + spaces,
+    selectionEnd: selectionEnd + spaces * linesAffected,
+  };
+}
+
+export function outdentCodeSelection(value, selectionStart = 0, selectionEnd = 0, spaces = 4) {
+  const text = String(value ?? '');
+  const lineStart = text.lastIndexOf('\n', Math.max(0, selectionStart - 1)) + 1;
+  const lineEndIdx = text.indexOf('\n', selectionEnd);
+  const blockEnd = lineEndIdx === -1 ? text.length : lineEndIdx;
+  const segment = text.slice(lineStart, blockEnd);
+  let removedTotal = 0;
+  let removedFirst = 0;
+  const outdented = segment
+    .split('\n')
+    .map((line, idx) => {
+      const m = line.match(new RegExp(`^ {1,${spaces}}`));
+      const cut = m ? m[0].length : 0;
+      if (idx === 0) removedFirst = cut;
+      removedTotal += cut;
+      return line.slice(cut);
+    })
+    .join('\n');
+  return {
+    value: `${text.slice(0, lineStart)}${outdented}${text.slice(blockEnd)}`,
+    selectionStart: Math.max(lineStart, selectionStart - removedFirst),
+    selectionEnd: Math.max(lineStart, selectionEnd - removedTotal),
+  };
+}
+
+/**
  * Enhances an existing <textarea> inside a .dd-code-editor shell with synced
- * line numbers, syntax highlighting, active-line indicator, Tab->4 spaces, and auto-indent.
+ * line numbers, syntax highlighting, error line highlighting, Tab->4 spaces,
+ * auto-indent, and programmatic Indent/Outdent/Clear controls.
  */
 export function attachCodeEditor({
   textarea,
@@ -155,6 +203,7 @@ export function attachCodeEditor({
   cursorEl = null,
 }) {
   if (!textarea || !gutterEl || !highlightEl) return null;
+  let errorLine = null;
 
   const getCursorPosition = () => {
     const pos = textarea.selectionStart || 0;
@@ -174,16 +223,20 @@ export function attachCodeEditor({
     // Update highlighted code layer
     highlightEl.innerHTML = highlightPythonCode(value);
 
-    // Update line number gutter with active line highlight
+    // Update line number gutter with active line & error line highlights
     let gutterHtml = '';
     for (let ln = 1; ln <= lineCount; ln += 1) {
-      const cls = ln === cursor.line ? 'dd-ce-ln dd-ce-ln--active' : 'dd-ce-ln';
-      gutterHtml += `<span class="${cls}">${ln}</span>`;
+      const classes = ['dd-ce-ln'];
+      if (ln === cursor.line) classes.push('dd-ce-ln--active');
+      if (errorLine && ln === errorLine) classes.push('dd-ce-ln--error');
+      gutterHtml += `<span class="${classes.join(' ')}">${ln}</span>`;
     }
     gutterEl.innerHTML = gutterHtml;
 
     if (cursorEl) {
-      cursorEl.textContent = `Ln ${cursor.line}, Col ${cursor.col}`;
+      cursorEl.textContent = errorLine
+        ? `Ln ${cursor.line}, Col ${cursor.col} · Error on Ln ${errorLine}`
+        : `Ln ${cursor.line}, Col ${cursor.col}`;
     }
 
     syncScroll();
@@ -195,7 +248,28 @@ export function attachCodeEditor({
     gutterEl.scrollTop = textarea.scrollTop;
   };
 
-  textarea.addEventListener('input', render);
+  const applyIndent = () => {
+    const res = indentCodeSelection(textarea.value, textarea.selectionStart, textarea.selectionEnd, 4);
+    textarea.value = res.value;
+    textarea.selectionStart = res.selectionStart;
+    textarea.selectionEnd = res.selectionEnd;
+    errorLine = null;
+    render();
+  };
+
+  const applyOutdent = () => {
+    const res = outdentCodeSelection(textarea.value, textarea.selectionStart, textarea.selectionEnd, 4);
+    textarea.value = res.value;
+    textarea.selectionStart = res.selectionStart;
+    textarea.selectionEnd = res.selectionEnd;
+    errorLine = null;
+    render();
+  };
+
+  textarea.addEventListener('input', () => {
+    errorLine = null;
+    render();
+  });
   textarea.addEventListener('scroll', syncScroll);
   textarea.addEventListener('click', render);
   textarea.addEventListener('keyup', render);
@@ -204,11 +278,11 @@ export function attachCodeEditor({
   textarea.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
       e.preventDefault();
-      const start = textarea.selectionStart;
-      const end = textarea.selectionEnd;
-      textarea.value = `${textarea.value.slice(0, start)}    ${textarea.value.slice(end)}`;
-      textarea.selectionStart = textarea.selectionEnd = start + 4;
-      render();
+      if (e.shiftKey) {
+        applyOutdent();
+      } else {
+        applyIndent();
+      }
       return;
     }
 
@@ -224,6 +298,7 @@ export function attachCodeEditor({
       const insertion = `\n${baseIndent}${extraIndent}`;
       textarea.value = `${before}${insertion}${after}`;
       textarea.selectionStart = textarea.selectionEnd = start + insertion.length;
+      errorLine = null;
       render();
     }
   });
@@ -234,10 +309,29 @@ export function attachCodeEditor({
     refresh: render,
     setValue(nextCode) {
       textarea.value = String(nextCode ?? '');
+      errorLine = null;
       render();
     },
     getValue() {
       return textarea.value;
+    },
+    clear() {
+      textarea.value = '';
+      errorLine = null;
+      render();
+    },
+    indent: applyIndent,
+    outdent: applyOutdent,
+    setErrorLine(ln) {
+      errorLine = Number.isFinite(Number(ln)) && Number(ln) >= 1 ? Math.floor(Number(ln)) : null;
+      render();
+    },
+    clearErrorLine() {
+      errorLine = null;
+      render();
+    },
+    setReadOnly(flag) {
+      textarea.readOnly = Boolean(flag);
     },
   };
 }

@@ -162,6 +162,12 @@
   font-weight: 700;
 }
 
+.dd-ce-ln--error {
+  color: #fff;
+  background: rgba(217, 72, 84, 0.72);
+  font-weight: 700;
+}
+
 .dd-ce-stage {
   position: relative;
   flex: 1;
@@ -233,3 +239,220 @@
 .dd-tok-br-0 { color: var(--dd-bracket-0); font-weight: 700; }
 .dd-tok-br-1 { color: var(--dd-bracket-1); font-weight: 700; }
 .dd-tok-br-2 { color: var(--dd-bracket-2); font-weight: 700; }
+
+/* ==========================================================================
+   PHASE 12 — APPRENTICE VISUAL BLOCK EDITOR (ORIGINAL DARK FANTASY PIXEL UI)
+   ========================================================================== */
+
+.dd-ve-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  background: #0b0b12;
+  border: 2px solid var(--dd-gold-600);
+  padding: var(--dd-space-2);
+}
+
+.dd-ve--locked {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.dd-ve-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dd-ve-cats .pixel-btn {
+  font-size: 0.7rem;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+
+.dd-ve-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-2);
+}
+
+@media (min-width: 768px) {
+  .dd-ve-split {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.dd-ve-toolbox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #10101a;
+  border: 1px solid var(--dd-grey-700);
+}
+
+.dd-ve-palette-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  background: #161624;
+  border: 2px solid var(--dd-grey-600);
+  border-left-width: 6px;
+  color: var(--dd-ink-primary);
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: grab;
+  min-height: 44px;
+}
+
+.dd-ve-palette-block span {
+  font-size: 0.66rem;
+  color: var(--dd-ink-muted);
+}
+
+.dd-ve-workspace {
+  min-height: 240px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 10px;
+  background:
+    radial-gradient(circle, rgba(200, 164, 93, 0.08) 1px, transparent 1px),
+    #08080e;
+  background-size: 18px 18px;
+  border: 2px solid var(--dd-grey-700);
+}
+
+.dd-ve-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 200px;
+  padding: 4px;
+}
+
+.dd-ve-drop--over {
+  outline: 2px dashed var(--dd-gold-400);
+  background: rgba(200, 164, 93, 0.09);
+}
+
+/* Original Pixel-Notched Block Node */
+.dd-vblock {
+  background: #151522;
+  border: 2px solid var(--dd-grey-600);
+  border-left-width: 6px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--dd-font-mono);
+  font-size: 0.76rem;
+  color: var(--dd-ink-primary);
+  cursor: grab;
+}
+
+.dd-vblock--hat {
+  border-top: 4px solid var(--dd-gold-400);
+  background: linear-gradient(90deg, rgba(200, 164, 93, 0.18), #151522 65%);
+}
+
+.dd-vblock--selected {
+  border-color: var(--dd-gold-300);
+  box-shadow: 0 0 0 1px var(--dd-gold-400);
+}
+
+.dd-vblock--error {
+  border-color: var(--dd-crimson-500);
+  box-shadow: 0 0 0 2px rgba(217, 72, 84, 0.45);
+}
+
+.dd-vblock__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dd-vblock__label {
+  font-weight: 700;
+  color: var(--dd-gold-300);
+  font-size: 0.72rem;
+}
+
+.dd-vblock__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+
+.dd-vblock__field-lbl {
+  color: var(--dd-ink-muted);
+  font-size: 0.7rem;
+}
+
+.dd-vblock__input {
+  background: #0a0a10;
+  border: 1px solid var(--dd-grey-500);
+  color: var(--dd-ink-primary);
+  font-family: var(--dd-font-mono);
+  font-size: 0.74rem;
+  padding: 3px 6px;
+  min-width: 56px;
+  max-width: 140px;
+}
+
+.dd-vblock__controls {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.dd-vblock__ctrl-btn {
+  min-width: 28px;
+  min-height: 28px;
+  background: #0d0d16;
+  border: 1px solid var(--dd-grey-600);
+  color: var(--dd-ink-secondary);
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.dd-vblock__nest {
+  margin-left: 14px;
+  padding: 6px;
+  min-height: 44px;
+  background: rgba(7, 7, 12, 0.72);
+  border: 1px dashed var(--dd-grey-500);
+  border-left: 3px solid var(--dd-purple-400);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dd-vblock__nest--else {
+  border-left-color: var(--dd-gold-500);
+}
+
+.dd-vblock__nest-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--dd-purple-400);
+  letter-spacing: 0.08em;
+}
+
+/* Block Category Accent Colors */
+.dd-ve-cat--events { border-left-color: var(--dd-gold-400); }
+.dd-ve-cat--variables { border-left-color: var(--dd-block-variables); }
+.dd-ve-cat--operators { border-left-color: var(--dd-block-operators); }
+.dd-ve-cat--conditions { border-left-color: var(--dd-block-conditions); }
+.dd-ve-cat--loops { border-left-color: var(--dd-block-loops); }
+.dd-ve-cat--functions { border-left-color: var(--dd-block-functions); }
+.dd-ve-cat--combat { border-left-color: var(--dd-block-combat); }
+.dd-ve-cat--queries { border-left-color: var(--dd-block-output); }
