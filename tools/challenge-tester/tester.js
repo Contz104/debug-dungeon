@@ -7,8 +7,10 @@ import {
   ChallengeManager,
   runChallenge,
 } from '../../js/coding-engine/index.js';
+import { attachCodeEditor, formatInlineCodeHtml } from '../../js/ui/codeEditor.js';
 
 const manager = new ChallengeManager();
+let codeEditor = null;
 
 function setText(id, val) {
   const el = document.getElementById(id);
@@ -57,15 +59,20 @@ function renderSelectedChallenge() {
   setText('ct-ch-concept', ch.concept.toUpperCase());
   setText('ct-diff-badge', ch.difficulty.toUpperCase());
   setText('ct-ch-desc', ch.description);
-  setText('ct-ch-instructions', ch.instructions);
+  const instrEl = document.getElementById('ct-ch-instructions');
+  if (instrEl) instrEl.innerHTML = formatInlineCodeHtml(ch.instructions);
   setText('ct-ch-id', ch.id);
   setText('ct-ch-allowed', ch.allowedOperations.join(', ') || 'None');
   setText('ct-ch-actions', ch.requiredGameActions.join(', ') || 'None');
   setText('ct-ch-hint', `Hint: ${ch.hint}`);
 
   document.getElementById('ct-ch-hint')?.classList.add('hidden');
-  const editor = document.getElementById('ct-code-input');
-  if (editor) editor.value = ch.starterCode;
+  if (codeEditor) {
+    codeEditor.setValue(ch.starterCode);
+  } else {
+    const editor = document.getElementById('ct-code-input');
+    if (editor) editor.value = ch.starterCode;
+  }
 
   clearResultDisplay();
 }
@@ -139,6 +146,13 @@ function executeCurrentCode() {
 }
 
 async function init() {
+  codeEditor = attachCodeEditor({
+    textarea: document.getElementById('ct-code-input'),
+    gutterEl: document.getElementById('ct-code-gutter'),
+    highlightEl: document.getElementById('ct-code-highlight'),
+    cursorEl: document.getElementById('ct-code-cursor'),
+  });
+
   try {
     const challenges = await loadChallengeDatabase({ baseUrl: '../../data/challenges' });
     manager.setChallenges(challenges);
@@ -162,23 +176,16 @@ async function init() {
   document.getElementById('ct-btn-reset')?.addEventListener('click', renderSelectedChallenge);
   document.getElementById('ct-btn-load-solution')?.addEventListener('click', () => {
     const ch = manager.getSelected();
-    const editor = document.getElementById('ct-code-input');
-    if (ch && editor) editor.value = ch.solutionReference;
+    if (ch) {
+      if (codeEditor) codeEditor.setValue(ch.solutionReference);
+      else {
+        const editor = document.getElementById('ct-code-input');
+        if (editor) editor.value = ch.solutionReference;
+      }
+    }
   });
   document.getElementById('ct-btn-hint')?.addEventListener('click', () => {
     document.getElementById('ct-ch-hint')?.classList.toggle('hidden');
-  });
-
-  // Tab inserts 4 spaces inside the test editor
-  document.getElementById('ct-code-input')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      const el = e.target;
-      const start = el.selectionStart;
-      const end = el.selectionEnd;
-      el.value = `${el.value.slice(0, start)}    ${el.value.slice(end)}`;
-      el.selectionStart = el.selectionEnd = start + 4;
-    }
   });
 }
 

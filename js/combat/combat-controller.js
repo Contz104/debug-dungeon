@@ -6,6 +6,7 @@
 import { loadChallengeDatabase } from '../coding-engine/challenge-loader.js';
 import { renderPortrait } from '../core/pixelPortraits.js';
 import { showToast } from '../ui/toast.js';
+import { attachCodeEditor, formatInlineCodeHtml } from '../ui/codeEditor.js';
 import { CombatManager } from './combat-manager.js';
 import { TEST_MONSTERS, renderMonsterSprite } from './monster-combat.js';
 import { COMBAT_PHASES } from './combat-state.js';
@@ -22,10 +23,17 @@ export class CombatController {
     this.loaded = false;
     this.selectedMonsterId = TEST_MONSTERS[0].id;
     this.intendedAction = 'attack';
+    this.codeEditor = null;
   }
 
   async init() {
     this.populateMonsterSelect();
+    this.codeEditor = attachCodeEditor({
+      textarea: document.getElementById('dd-combat-code'),
+      gutterEl: document.getElementById('dd-combat-code-gutter'),
+      highlightEl: document.getElementById('dd-combat-code-highlight'),
+      cursorEl: document.getElementById('dd-combat-code-cursor'),
+    });
     this.bindEvents();
 
     this.eventBus.on('screen:changed', ({ to }) => {
@@ -85,9 +93,8 @@ export class CombatController {
 
     document.getElementById('dd-btn-combat-reset-code')?.addEventListener('click', () => {
       const snap = this.combatManager.getSnapshot();
-      const editor = document.getElementById('dd-combat-code');
-      if (editor && snap.currentChallenge) {
-        editor.value = snap.currentChallenge.starterCode;
+      if (snap.currentChallenge) {
+        this._setEditorCode(snap.currentChallenge.starterCode);
       }
     });
 
@@ -98,18 +105,15 @@ export class CombatController {
     document.getElementById('dd-btn-combat-rematch')?.addEventListener('click', () => {
       this.startNewBattle();
     });
+  }
 
-    // Tab indentation inside combat code editor
-    document.getElementById('dd-combat-code')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const el = e.target;
-        const start = el.selectionStart;
-        const end = el.selectionEnd;
-        el.value = `${el.value.slice(0, start)}    ${el.value.slice(end)}`;
-        el.selectionStart = el.selectionEnd = start + 4;
-      }
-    });
+  _setEditorCode(code) {
+    if (this.codeEditor) {
+      this.codeEditor.setValue(code);
+    } else {
+      const editor = document.getElementById('dd-combat-code');
+      if (editor) editor.value = code;
+    }
   }
 
   async ensureChallengesLoaded() {
@@ -172,9 +176,8 @@ export class CombatController {
         : null,
     });
 
-    const editor = document.getElementById('dd-combat-code');
-    if (editor && snap.currentChallenge) {
-      editor.value = snap.currentChallenge.starterCode;
+    if (snap.currentChallenge) {
+      this._setEditorCode(snap.currentChallenge.starterCode);
     }
     this.render(snap);
   }
@@ -190,10 +193,7 @@ export class CombatController {
 
     const afterSnap = outcome.snapshot;
     if (outcome.accepted && afterSnap.currentChallenge && afterSnap.currentChallenge.id !== beforeChallengeId) {
-      const editor = document.getElementById('dd-combat-code');
-      if (editor) {
-        editor.value = afterSnap.currentChallenge.starterCode;
-      }
+      this._setEditorCode(afterSnap.currentChallenge.starterCode);
       document.getElementById('dd-combat-hint-text')?.classList.add('hidden');
     }
   }
@@ -290,7 +290,8 @@ export class CombatController {
       const ch = snap.currentChallenge;
       this._setText('dd-combat-ch-name', ch.name);
       this._setText('dd-combat-ch-meta', `${ch.concept} · ${ch.difficulty}`);
-      this._setText('dd-combat-ch-instructions', ch.instructions);
+      const instrEl = document.getElementById('dd-combat-ch-instructions');
+      if (instrEl) instrEl.innerHTML = formatInlineCodeHtml(ch.instructions);
       this._setText('dd-combat-ch-allowed', ch.allowedOperations.join(', ') || 'None');
       this._setText('dd-combat-hint-text', `Hint: ${ch.hint}`);
     }

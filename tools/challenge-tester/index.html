@@ -122,7 +122,30 @@
               <h2 class="dd-section-title">Restricted Python Test Input</h2>
               <span class="pixel-badge pixel-badge--crimson">SANDBOXED · NO EVAL</span>
             </div>
-            <textarea id="ct-code-input" class="ct-editor" spellcheck="false" aria-label="Test code input"></textarea>
+            <div class="dd-code-editor" aria-label="Python Test Code Editor">
+              <div class="dd-ce-header">
+                <span class="dd-ce-tab">
+                  <span class="dd-ce-dots" aria-hidden="true">
+                    <span class="dd-ce-dot dd-ce-dot--red"></span>
+                    <span class="dd-ce-dot dd-ce-dot--gold"></span>
+                    <span class="dd-ce-dot dd-ce-dot--green"></span>
+                  </span>
+                  test_solution.py
+                </span>
+                <span>Python (Sandboxed)</span>
+              </div>
+              <div class="dd-ce-body" style="height: 240px;">
+                <div id="ct-code-gutter" class="dd-ce-gutter" aria-hidden="true"></div>
+                <div class="dd-ce-stage">
+                  <pre id="ct-code-highlight" class="dd-ce-highlight" aria-hidden="true"></pre>
+                  <textarea id="ct-code-input" class="dd-ce-textarea" spellcheck="false" autocomplete="off" aria-label="Test code input"></textarea>
+                </div>
+              </div>
+              <div class="dd-ce-footer">
+                <span>Spaces: 4 · UTF-8</span>
+                <span id="ct-code-cursor">Ln 1, Col 1</span>
+              </div>
+            </div>
             <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
               <button type="button" class="pixel-btn pixel-btn--gold" id="ct-btn-run">Run &amp; Validate</button>
               <button type="button" class="pixel-btn" id="ct-btn-reset">Reset Starter Code</button>

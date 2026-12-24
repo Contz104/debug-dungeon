@@ -16,6 +16,7 @@ import {
   executeSharedProgram,
   runChallenge,
 } from '../js/coding-engine/index.js';
+import { highlightPythonCode, formatInlineCodeHtml } from '../js/ui/codeEditor.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHALLENGES_DIR = path.join(ROOT, 'data/challenges');
@@ -239,4 +240,18 @@ test('Zero eval()/new Function() in coding engine & developer tools stay isolate
 
   const playerHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.equal(/challenge-tester|sprite-forge/i.test(playerHtml), false, 'Developer tools must not be exposed in index.html');
+});
+
+test('VS Code-style Python syntax highlighter & inline code formatter produce safe token markup', () => {
+  const highlighted = highlightPythonCode('# comment\nif get_player_hp() < 40:\n    heal((25))');
+  assert.ok(highlighted.includes('dd-tok-comment'));
+  assert.ok(highlighted.includes('dd-tok-keyword'));
+  assert.ok(highlighted.includes('dd-tok-func'));
+  assert.ok(highlighted.includes('dd-tok-number'));
+  assert.ok(highlighted.includes('dd-tok-br-0'));
+  assert.ok(highlighted.includes('dd-tok-br-1'));
+
+  const formatted = formatInlineCodeHtml('Call `heal(25)` if <script>alert(1)</script>');
+  assert.ok(formatted.includes('<code class="dd-inline-code">heal(25)</code>'));
+  assert.equal(formatted.includes('<script>'), false, 'HTML must be safely escaped');
 });

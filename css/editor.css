@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DEBUG DUNGEON — CODING WORKSPACE FOUNDATION STYLES
-   Shared tokens for Phase 05 (Veteran Editor) & Phase 06 (Apprentice Blocks)
+   DEBUG DUNGEON — VS CODE-STYLE CODING WORKSPACE STYLES
+   Shared tokens for Veteran Code Editor & Apprentice Visual Blocks
    ========================================================================== */
 
 :root {
@@ -14,13 +14,21 @@
   --dd-block-output: #5c7be3;
   --dd-block-combat: #d94854;
 
-  /* Veteran Syntax Highlight Tokens */
-  --dd-syntax-keyword: #a27bf7;
-  --dd-syntax-string: #66d99e;
-  --dd-syntax-number: #dfc07b;
-  --dd-syntax-func: #7bc7ee;
-  --dd-syntax-comment: #7e7b8a;
+  /* VS Code Dark+ Inspired Syntax Highlight Tokens */
+  --dd-syntax-keyword: #c586c0;
+  --dd-syntax-const: #569cd6;
+  --dd-syntax-string: #ce9178;
+  --dd-syntax-number: #b5cea8;
+  --dd-syntax-func: #dcdcaa;
+  --dd-syntax-ident: #9cdcfe;
+  --dd-syntax-op: #d4d4d4;
+  --dd-syntax-comment: #6a9955;
   --dd-syntax-error: #f06e79;
+
+  /* Rainbow Bracket Pairs (VS Code Gold -> Orchid -> Sky Cyan) */
+  --dd-bracket-0: #ffd700;
+  --dd-bracket-1: #da70d6;
+  --dd-bracket-2: #179fff;
 }
 
 .dd-workspace-shell {
@@ -52,3 +60,176 @@
   max-height: 220px;
   overflow-y: auto;
 }
+
+/* Inline Code Chips inside Challenge Instructions */
+.dd-inline-code {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #141422;
+  border: 1px solid var(--dd-grey-600);
+  color: var(--dd-syntax-func);
+  font-family: var(--dd-font-mono);
+  font-size: 0.9em;
+}
+
+/* ==========================================================================
+   VS CODE-INSPIRED CODE EDITOR (LINE NUMBERS + RAINBOW SYNTAX OVERLAY)
+   ========================================================================== */
+
+.dd-code-editor {
+  display: flex;
+  flex-direction: column;
+  background: #0e0e14;
+  border: 2px solid var(--dd-grey-600);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.dd-code-editor:focus-within {
+  border-color: var(--dd-gold-500);
+  box-shadow: 0 0 0 1px rgba(200, 164, 93, 0.3);
+}
+
+.dd-ce-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+  padding: 6px 12px;
+  background: #151520;
+  border-bottom: 1px solid var(--dd-grey-700);
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  color: var(--dd-ink-muted);
+}
+
+.dd-ce-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dd-gold-300);
+  font-weight: 700;
+}
+
+.dd-ce-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dd-ce-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+.dd-ce-dot--red { background: #d94854; }
+.dd-ce-dot--gold { background: #c8a45d; }
+.dd-ce-dot--green { background: #3db87a; }
+
+.dd-ce-body {
+  display: flex;
+  position: relative;
+  min-height: 196px;
+  height: 220px;
+  background: #0d0d13;
+}
+
+.dd-ce-gutter {
+  width: 46px;
+  flex-shrink: 0;
+  padding: 12px 8px 12px 6px;
+  background: #11111a;
+  border-right: 1px solid #242436;
+  font-family: var(--dd-font-mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: right;
+  color: #5c5c78;
+  user-select: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dd-ce-ln {
+  display: block;
+  height: calc(0.9rem * 1.65);
+}
+
+.dd-ce-ln--active {
+  color: var(--dd-gold-300);
+  font-weight: 700;
+}
+
+.dd-ce-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dd-ce-highlight,
+.dd-ce-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 12px 14px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  font-family: var(--dd-font-mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  letter-spacing: 0px;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.dd-ce-highlight {
+  pointer-events: none;
+  color: var(--dd-ink-primary);
+  background: transparent;
+  z-index: 1;
+}
+
+.dd-ce-textarea {
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--dd-gold-300);
+  resize: none;
+  z-index: 2;
+}
+
+.dd-ce-textarea::selection {
+  background: rgba(124, 78, 227, 0.35);
+}
+
+.dd-ce-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  background: #13131d;
+  border-top: 1px solid #242436;
+  font-family: var(--dd-font-mono);
+  font-size: 0.7rem;
+  color: var(--dd-ink-muted);
+}
+
+/* Syntax Token Classes */
+.dd-tok-comment { color: var(--dd-syntax-comment); font-style: italic; }
+.dd-tok-keyword { color: var(--dd-syntax-keyword); font-weight: 700; }
+.dd-tok-const { color: var(--dd-syntax-const); font-weight: 700; }
+.dd-tok-string { color: var(--dd-syntax-string); }
+.dd-tok-number { color: var(--dd-syntax-number); }
+.dd-tok-func { color: var(--dd-syntax-func); }
+.dd-tok-ident { color: var(--dd-syntax-ident); }
+.dd-tok-op { color: var(--dd-syntax-op); }
+.dd-tok-br-0 { color: var(--dd-bracket-0); font-weight: 700; }
+.dd-tok-br-1 { color: var(--dd-bracket-1); font-weight: 700; }
+.dd-tok-br-2 { color: var(--dd-bracket-2); font-weight: 700; }
