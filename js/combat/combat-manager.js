@@ -39,6 +39,7 @@ export class CombatManager {
     this.challengePool = [];
     this.challengeCursor = 0;
     this.currentChallenge = null;
+    this.modifierProvider = null;
 
     this.lastValidation = null;
     this.lastPlayerFeedback = null;
@@ -60,8 +61,11 @@ export class CombatManager {
     codingMode = 'veteran',
     challenge = null,
     challengePool = [],
+    modifierProvider = null,
   } = {}) {
+    this.modifierProvider = typeof modifierProvider === 'function' ? modifierProvider : null;
     this.player = createPlayerCombatant(player);
+    this._syncDynamicModifiers();
     this.monster = createMonsterCombatant(monster);
     this.codingMode = codingMode;
     this.challengePool = Array.isArray(challengePool) ? challengePool.slice() : [];
@@ -97,6 +101,20 @@ export class CombatManager {
     this.currentChallenge = challenge;
     this.lastValidation = null;
     this._emit('combat:updated');
+  }
+
+  _syncDynamicModifiers() {
+    if (!this.modifierProvider || !this.player) return;
+    const mods = this.modifierProvider({
+      playerHp: this.player.hp,
+      maxHp: this.player.maxHp,
+    });
+    if (mods && typeof mods === 'object') {
+      this.player.modifiers = {
+        ...this.player.modifiers,
+        ...mods,
+      };
+    }
   }
 
   _pickNextChallenge() {
@@ -217,6 +235,9 @@ export class CombatManager {
       }
     }
 
+    // Refresh conditional relic/buff modifiers dynamically against live HP before resolving turn
+    this._syncDynamicModifiers();
+
     const action = selectPrimaryAction(effectiveActions, intendedAction);
     const playerOutcome = resolvePlayerCombatAction({
       player: this.player,
@@ -287,6 +308,7 @@ export class CombatManager {
     // Step 9: Monster Turn (strictly once per turn)
     this.stateMachine.transition(COMBAT_PHASES.MONSTER_TURN);
     this.stateMachine.markMonsterActed();
+    this._syncDynamicModifiers();
 
     const aiDecision = chooseMonsterAction(this.monster, this.player, turn);
     const monsterOutcome = resolveMonsterCombatAction({

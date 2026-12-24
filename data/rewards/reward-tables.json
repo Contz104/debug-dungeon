@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "tables": {
+    "normal": {
+      "choiceCount": 3,
+      "goldBase": [12, 22],
+      "goldPerFloor": 3,
+      "rarityShift": 0,
+      "categoryWeights": {
+        "gold": 24,
+        "relic": 26,
+        "healing_item": 18,
+        "temp_buff": 12,
+        "run_upgrade": 12,
+        "resource": 8
+      }
+    },
+    "elite": {
+      "choiceCount": 3,
+      "goldBase": [24, 40],
+      "goldPerFloor": 5,
+      "rarityShift": 1,
+      "categoryWeights": {
+        "gold": 16,
+        "relic": 36,
+        "healing_item": 14,
+        "temp_buff": 12,
+        "run_upgrade": 14,
+        "resource": 8
+      }
+    },
+    "boss": {
+      "choiceCount": 4,
+      "goldBase": [45, 75],
+      "goldPerFloor": 8,
+      "rarityShift": 2,
+      "categoryWeights": {
+        "gold": 12,
+        "relic": 42,
+        "healing_item": 10,
+        "temp_buff": 10,
+        "run_upgrade": 18,
+        "resource": 8
+      }
+    }
+  },
+  "monsterTypeBonuses": {
+    "Syntax": { "category": "relic", "weightBonus": 4 },
+    "Conditions": { "category": "temp_buff", "weightBonus": 6 },
+    "Loops": { "category": "run_upgrade", "weightBonus": 6 },
+    "Arrays": { "category": "gold", "weightBonus": 6 },
+    "Functions": { "category": "resource", "weightBonus": 6 }
+  },
+  "tempBuffTemplates": [
+    { "id": "buff-atk", "name": "Overclocked Edge", "stat": "attack", "baseValue": 3, "durationBattles": 2, "description": "Temporarily boosts Attack for 2 battles." },
+    { "id": "buff-def", "name": "Barrier Routine", "stat": "defense", "baseValue": 3, "durationBattles": 2, "description": "Temporarily boosts Defense for 2 battles." },
+    { "id": "buff-crit", "name": "Precision Thread", "stat": "critChance", "baseValue": 0.1, "durationBattles": 2, "description": "Temporarily boosts Critical Chance for 2 battles." }
+  ],
+  "runUpgradeTemplates": [
+    { "id": "upg-atk", "name": "Sharpened Compiler", "stat": "attack", "baseValue": 2, "description": "Permanently increases Attack for this run." },
+    { "id": "upg-hp", "name": "Expanded Heap", "stat": "maxHp", "baseValue": 12, "description": "Permanently increases Max HP and restores that amount for this run." },
+    { "id": "upg-def", "name": "Hardened Stack", "stat": "defense", "baseValue": 2, "description": "Permanently increases Defense for this run." },
+    { "id": "upg-crit", "name": "Optimized Branch", "stat": "critChance", "baseValue": 0.05, "description": "Permanently increases Critical Chance for this run." }
+  ]
+}

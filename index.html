@@ -291,6 +291,9 @@
             <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-dungeon-mode" class="text-purple">--</strong></div>
             <div class="dd-stat-row"><span>Player HP</span><strong id="dd-dungeon-hp" class="text-crimson">100 / 100 HP</strong></div>
             <div class="dd-stat-row"><span>Combat Baseline</span><strong id="dd-dungeon-stats" class="text-gold">--</strong></div>
+            <div class="dd-stat-row"><span>Gold &amp; Loot</span><strong id="dd-run-gold" class="text-gold">0 Gold</strong></div>
+            <div class="dd-stat-row"><span>Relics / Items</span><strong class="text-purple"><span id="dd-run-relics-count">0 Relic(s)</span> · <span id="dd-run-items-count">0 Item(s)</span></strong></div>
+            <div class="dd-stat-row"><span>Active Modifiers</span><strong id="dd-run-active-mods" class="text-emerald">+0 ATK · +0 DEF · +0 MaxHP · +0% CRIT</strong></div>
           </article>
 
           <article class="pixel-panel">
@@ -332,7 +335,8 @@
               <p id="dd-combat-result-summary" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-top: 6px;"></p>
             </div>
             <div class="dd-scale-controls">
-              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-combat-rematch">Fight Again</button>
+              <button type="button" class="pixel-btn pixel-btn--gold hidden" id="dd-btn-combat-claim-reward" data-navigate="reward">Claim Victory Reward</button>
+              <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-combat-rematch">Fight Again</button>
               <button type="button" class="pixel-btn" data-navigate="dungeon">Return to Dungeon</button>
             </div>
           </div>
@@ -429,15 +433,30 @@
         </div>
       </section>
 
-      <!-- 6. REWARD (DEVELOPMENT PLACEHOLDER) -->
+      <!-- 6. REWARD SELECTION (PHASE 06 — LOOT, RELICS & REWARDS) -->
       <section id="screen-reward" class="dd-screen" aria-labelledby="heading-reward" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-reward" class="dd-section-title">Roguelike Rewards</h2>
-          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+          <h2 id="heading-reward" class="dd-section-title">Victory Reward Selection</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="dungeon">Back to Dungeon</button>
         </div>
-        <div class="dd-placeholder-banner">
-          DEVELOPMENT PLACEHOLDER (PHASE 08): Post-victory selection of 3–4 unique randomized Weapons, Armor, Accessories, Consumables, Skills, and Relics across 5 rarity tiers will mount here.
+
+        <div id="dd-reward-status-banner" class="dd-terminal-bar" role="status">
+          Defeat a monster in the Combat Arena to unlock reward selection.
         </div>
+
+        <div id="dd-reward-choices-grid" class="dd-reward-grid"></div>
+
+        <article id="dd-reward-continue-bar" class="pixel-panel pixel-panel--gold hidden">
+          <div class="dd-screen-bar">
+            <span class="font-mono text-emerald" style="font-size: var(--dd-text-sm);">
+              Reward applied to your current run!
+            </span>
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="combat">Next Battle</button>
+              <button type="button" class="pixel-btn" data-navigate="dungeon">Return to Dungeon</button>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- 7. INVENTORY (DEVELOPMENT PLACEHOLDER WITH LIVE STATE) -->
@@ -454,6 +473,8 @@
           <div class="dd-stat-row"><span>Armor Slot</span><strong id="dd-inv-armor" class="text-muted">Empty Slot</strong></div>
           <div class="dd-stat-row"><span>Accessory Slot</span><strong id="dd-inv-accessory" class="text-muted">Empty Slot</strong></div>
           <div class="dd-stat-row"><span>Active Skills</span><strong id="dd-inv-skills" class="text-purple">Basic Attack</strong></div>
+          <div class="dd-stat-row"><span>Acquired Relics</span><strong id="dd-inv-relics-list" class="text-gold">None acquired yet</strong></div>
+          <div class="dd-stat-row"><span>Collected Items</span><strong id="dd-inv-items-list" class="text-emerald">None collected yet</strong></div>
         </article>
       </section>
 

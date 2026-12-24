@@ -18,6 +18,7 @@ import { PlayerProfileStore } from './progression/playerProfile.js';
 import { ScreenManager } from './ui/screenManager.js';
 import { GameController } from './ui/gameController.js';
 import { CombatController } from './combat/combat-controller.js';
+import { RewardManager, RewardSelectionController } from './rewards/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -39,8 +40,18 @@ const controller = new GameController({
   screenManager,
 });
 
+const rewardManager = new RewardManager({ eventBus });
+
 const combatController = new CombatController({
   eventBus,
+  gameState,
+  screenManager,
+  rewardManager,
+});
+
+const rewardController = new RewardSelectionController({
+  eventBus,
+  rewardManager,
   gameState,
   screenManager,
 });
@@ -56,6 +67,7 @@ function bootstrap() {
     renderPixelMatrix(menuCrest, DEBUG_DUNGEON_CREST_16X16, EMBLEM_PALETTE, 5);
   }
 
+  rewardController.init();
   combatController.init();
   controller.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
@@ -77,5 +89,7 @@ export {
   screenManager,
   controller,
   combatController,
+  rewardManager,
+  rewardController,
   bootstrap,
 };

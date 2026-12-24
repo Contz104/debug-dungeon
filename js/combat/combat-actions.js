@@ -73,7 +73,7 @@ export function resolvePlayerCombatAction({
       attackerAttack: effPlayer.attack,
       defenderDefense: monsterEffDef,
       defenderDefending: monster.defending,
-      actionMultiplier: action.multiplier || 1,
+      actionMultiplier: (action.multiplier || 1) * effPlayer.attackDamageMultiplier,
       allowCrit: true,
       critChance: effPlayer.critChance,
       critDamage: effPlayer.critDamage,
@@ -91,7 +91,8 @@ export function resolvePlayerCombatAction({
   }
 
   if (action.type === 'defend') {
-    const res = applyPlayerDefend(player);
+    const effPlayer = getEffectivePlayerStats(player);
+    const res = applyPlayerDefend(player, effPlayer.defendBonusExtra);
     return {
       type: 'defend',
       defenseBonus: res.defenseBonus,
@@ -102,11 +103,13 @@ export function resolvePlayerCombatAction({
   }
 
   if (action.type === 'heal') {
-    const cappedAmount = calculateHealAmount({
+    const effPlayer = getEffectivePlayerStats(player);
+    const baseCapped = calculateHealAmount({
       requestedAmount: action.requestedAmount,
       maxHp: player.maxHp,
     });
-    const res = applyPlayerHeal(player, cappedAmount);
+    const scaledHeal = Math.max(1, Math.round(baseCapped * effPlayer.healMultiplier));
+    const res = applyPlayerHeal(player, scaledHeal);
     return {
       type: 'heal',
       healed: res.healed,

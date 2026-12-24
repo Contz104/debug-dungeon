@@ -11,10 +11,11 @@ import { TEST_MONSTERS, renderMonsterSprite } from './monster-combat.js';
 import { COMBAT_PHASES } from './combat-state.js';
 
 export class CombatController {
-  constructor({ eventBus, gameState, screenManager }) {
+  constructor({ eventBus, gameState, screenManager, rewardManager = null }) {
     this.eventBus = eventBus;
     this.gameState = gameState;
     this.screenManager = screenManager;
+    this.rewardManager = rewardManager;
     this.combatManager = new CombatManager({ eventBus });
 
     this.challenges = [];
@@ -36,9 +37,21 @@ export class CombatController {
     this.eventBus.on('combat:started', (snap) => this.render(snap));
     this.eventBus.on('combat:updated', (snap) => this.render(snap));
     this.eventBus.on('combat:ended', (snap) => {
+      if (this.rewardManager) {
+        this.rewardManager.tickTemporaryBuffs();
+        if (snap.result?.victory) {
+          const gs = this.gameState.getState();
+          this.rewardManager.createOfferFromCombatResult(snap.result, {
+            floor: gs.currentFloor || 1,
+            monsterRarity: 'normal',
+          });
+        } else {
+          this.rewardManager.createOfferFromCombatResult(snap.result);
+        }
+      }
       this.render(snap);
       if (snap.result?.victory) {
-        showToast(`Victory! Defeated ${snap.monster.name} in ${snap.result.turnsTaken} turn(s).`);
+        showToast(`Victory! Defeated ${snap.monster.name} — choose a reward!`);
       } else if (snap.result) {
         showToast(`Defeat! ${snap.player.name} fell on Turn ${snap.result.turnsTaken}.`);
       }
@@ -138,19 +151,25 @@ export class CombatController {
     if (!ok) return;
 
     const gs = this.gameState.getState();
+    const baseMods = this.rewardManager ? this.rewardManager.getCombatModifiers() : null;
+    const effectiveMaxHp = gs.playerHp.max + (baseMods?.maxHpBonus || 0);
     const snap = this.combatManager.startCombat({
       player: {
         name: gs.player.name,
         portraitId: gs.player.portraitId,
-        hp: gs.playerHp.max,
-        maxHp: gs.playerHp.max,
+        hp: effectiveMaxHp,
+        maxHp: effectiveMaxHp,
         attack: gs.playerStats.attack,
         defense: gs.playerStats.defense,
         critChance: gs.playerStats.critChance,
+        modifiers: baseMods || undefined,
       },
       monster: this.selectedMonsterId,
       codingMode: gs.selectedCodingMode,
       challengePool: this.challenges,
+      modifierProvider: this.rewardManager
+        ? ({ playerHp, maxHp }) => this.rewardManager.getCombatModifiers({ playerHp, maxHp })
+        : null,
     });
 
     const editor = document.getElementById('dd-combat-code');
@@ -201,12 +220,15 @@ export class CombatController {
       }
     }
 
-    // Player Panel
+    // Player Panel (display effective modified stats while preserving base stats underneath)
+    const effAtk = snap.player.attack + (snap.player.modifiers?.attackBonus || 0);
+    const effDef = snap.player.defense + (snap.player.modifiers?.defenseBonus || 0);
+    const effCrit = Math.min(1, snap.player.critChance + (snap.player.modifiers?.critChanceBonus || 0));
     this._setText('dd-c-player-name', snap.player.name);
     this._setText('dd-c-player-hp-text', `${snap.player.hp} / ${snap.player.maxHp} HP`);
     this._setText(
       'dd-c-player-stats',
-      `ATK ${snap.player.attack} · DEF ${snap.player.defense}${snap.player.defending ? ` (+${snap.player.defenseBonus})` : ''} · CRIT ${Math.round(snap.player.critChance * 100)}%`
+      `ATK ${effAtk} · DEF ${effDef}${snap.player.defending ? ` (+${snap.player.defenseBonus})` : ''} · CRIT ${Math.round(effCrit * 100)}%`
     );
     const pFill = document.getElementById('dd-c-player-hp-fill');
     if (pFill) pFill.style.width = `${Math.round((snap.player.hp / snap.player.maxHp) * 100)}%`;
@@ -303,6 +325,7 @@ export class CombatController {
 
     // Combat Result Banner
     const resultPanel = document.getElementById('dd-combat-result-panel');
+    const claimRewardBtn = document.getElementById('dd-btn-combat-claim-reward');
     if (resultPanel) {
       if (snap.result) {
         resultPanel.classList.remove('hidden');
@@ -312,8 +335,11 @@ export class CombatController {
         );
         this._setText(
           'dd-combat-result-summary',
-          `Turns: ${snap.result.turnsTaken} · Damage Dealt: ${snap.result.totalDamageDealt} · Damage Taken: ${snap.result.totalDamageTaken} · Challenges Solved: ${snap.result.challengesSolved} · Reward Eligible: ${snap.result.rewardEligible ? 'YES (Phase 06)' : 'NO'}`
+          `Turns: ${snap.result.turnsTaken} · Damage Dealt: ${snap.result.totalDamageDealt} · Damage Taken: ${snap.result.totalDamageTaken} · Challenges Solved: ${snap.result.challengesSolved}`
         );
+        if (claimRewardBtn) {
+          claimRewardBtn.classList.toggle('hidden', !snap.result.victory);
+        }
       } else {
         resultPanel.classList.add('hidden');
       }

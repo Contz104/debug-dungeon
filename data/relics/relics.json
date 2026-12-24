@@ -1,0 +1,192 @@
+[
+  {
+    "id": "relic-debugger-sigil",
+    "name": "Debugger Sigil",
+    "description": "An etched brass sigil that sharpens every strike.",
+    "rarity": "common",
+    "effectType": "attack_flat",
+    "effectValue": 3,
+    "triggerCondition": null,
+    "icon": "SIGIL"
+  },
+  {
+    "id": "relic-memory-vessel",
+    "name": "Memory Vessel",
+    "description": "An obsidian phial that expands maximum vitality.",
+    "rarity": "common",
+    "effectType": "max_hp_flat",
+    "effectValue": 15,
+    "triggerCondition": null,
+    "icon": "VESSEL"
+  },
+  {
+    "id": "relic-syntax-ward",
+    "name": "Syntax Ward",
+    "description": "Runic plating forged from clean brackets.",
+    "rarity": "common",
+    "effectType": "defense_flat",
+    "effectValue": 2,
+    "triggerCondition": null,
+    "icon": "WARD"
+  },
+  {
+    "id": "relic-patch-vial",
+    "name": "Patch Vial",
+    "description": "Improves all healing actions by 25%.",
+    "rarity": "uncommon",
+    "effectType": "heal_percent",
+    "effectValue": 0.25,
+    "triggerCondition": null,
+    "icon": "VIAL"
+  },
+  {
+    "id": "relic-edge-case-lens",
+    "name": "Edge-Case Lens",
+    "description": "Exposes enemy flaws, adding +8% critical hit chance.",
+    "rarity": "uncommon",
+    "effectType": "crit_chance_flat",
+    "effectValue": 0.08,
+    "triggerCondition": null,
+    "icon": "LENS"
+  },
+  {
+    "id": "relic-hash-coin",
+    "name": "Hash Coin",
+    "description": "Increases gold earned from defeated monsters by 25%.",
+    "rarity": "uncommon",
+    "effectType": "gold_percent",
+    "effectValue": 0.25,
+    "triggerCondition": null,
+    "icon": "COIN"
+  },
+  {
+    "id": "relic-guard-protocol",
+    "name": "Guard Protocol",
+    "description": "Grants +4 additional Defense whenever you use Defend.",
+    "rarity": "uncommon",
+    "effectType": "defend_bonus_flat",
+    "effectValue": 4,
+    "triggerCondition": null,
+    "icon": "SHIELD"
+  },
+  {
+    "id": "relic-compiler-fang",
+    "name": "Compiler Fang",
+    "description": "A razor-sharp arcane tooth adding +5 Attack.",
+    "rarity": "rare",
+    "effectType": "attack_flat",
+    "effectValue": 5,
+    "triggerCondition": null,
+    "icon": "FANG"
+  },
+  {
+    "id": "relic-null-aegis",
+    "name": "Null Aegis",
+    "description": "Absorbs raw force, granting +4 Defense.",
+    "rarity": "rare",
+    "effectType": "defense_flat",
+    "effectValue": 4,
+    "triggerCondition": null,
+    "icon": "AEGIS"
+  },
+  {
+    "id": "relic-recursive-emblem",
+    "name": "Recursive Emblem",
+    "description": "Echoes your Attack actions for +20% attack damage.",
+    "rarity": "rare",
+    "effectType": "attack_action_percent",
+    "effectValue": 0.2,
+    "triggerCondition": null,
+    "icon": "LOOP"
+  },
+  {
+    "id": "relic-clutch-compiler",
+    "name": "Clutch Compiler",
+    "description": "Grants +6 Attack while your HP is at or below 50%.",
+    "rarity": "rare",
+    "effectType": "attack_flat",
+    "effectValue": 6,
+    "triggerCondition": "hp_lte_50",
+    "icon": "SPARK"
+  },
+  {
+    "id": "relic-void-heart",
+    "name": "Void Heart",
+    "description": "A pulsing mystic core granting +30 Maximum HP.",
+    "rarity": "epic",
+    "effectType": "max_hp_flat",
+    "effectValue": 30,
+    "triggerCondition": null,
+    "icon": "HEART"
+  },
+  {
+    "id": "relic-garbage-collector",
+    "name": "Garbage Collector",
+    "description": "Reclaims spent energy to boost healing by +40%.",
+    "rarity": "epic",
+    "effectType": "heal_percent",
+    "effectValue": 0.4,
+    "triggerCondition": null,
+    "icon": "RECLAIM"
+  },
+  {
+    "id": "relic-binary-focus",
+    "name": "Binary Focus",
+    "description": "Precision crystal granting +15% critical hit chance.",
+    "rarity": "epic",
+    "effectType": "crit_chance_flat",
+    "effectValue": 0.15,
+    "triggerCondition": null,
+    "icon": "PRISM"
+  },
+  {
+    "id": "relic-obsidian-blade-core",
+    "name": "Obsidian Blade Core",
+    "description": "Ancient dark-gold core granting +8 Attack.",
+    "rarity": "legendary",
+    "effectType": "attack_flat",
+    "effectValue": 8,
+    "triggerCondition": null,
+    "icon": "CORE"
+  },
+  {
+    "id": "relic-firewall-bastion",
+    "name": "Firewall Bastion",
+    "description": "Fortress crest granting +6 Defense.",
+    "rarity": "legendary",
+    "effectType": "defense_flat",
+    "effectValue": 6,
+    "triggerCondition": null,
+    "icon": "BASTION"
+  },
+  {
+    "id": "relic-overflow-vault",
+    "name": "Overflow Vault",
+    "description": "Multiplies gold rewards by +50% on every victory.",
+    "rarity": "legendary",
+    "effectType": "gold_percent",
+    "effectValue": 0.5,
+    "triggerCondition": null,
+    "icon": "VAULT"
+  },
+  {
+    "id": "relic-mythic-singularity",
+    "name": "Starless Singularity",
+    "description": "Mythic relic granting +20% Crit Chance and +0.35 Crit Damage.",
+    "rarity": "mythic",
+    "effectType": "crit_combo",
+    "effectValue": { "critChance": 0.2, "critDamage": 0.35 },
+    "triggerCondition": null,
+    "icon": "STAR"
+  },
+  {
+    "id": "relic-zero-day-crown",
+    "name": "Zero-Day Crown",
+    "description": "When HP is at or below 40%, grants +10 Attack and +15% Crit Chance.",
+    "rarity": "mythic",
+    "effectType": "clutch_combo",
+    "effectValue": { "attack": 10, "critChance": 0.15 },
+    "triggerCondition": "hp_lte_40",
+    "icon": "CROWN"
+  }
+]

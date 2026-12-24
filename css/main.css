@@ -48,12 +48,13 @@
 
   --dd-amber-500: #d98c36;
 
-  /* Roguelike Rarity Tokens */
+  /* Roguelike Rarity Tokens (6 Tiers) */
   --dd-rarity-common: #9a9ab0;
   --dd-rarity-uncommon: #3db87a;
   --dd-rarity-rare: #4aa8d8;
   --dd-rarity-epic: #a27bf7;
   --dd-rarity-legendary: #dfc07b;
+  --dd-rarity-mythic: #f0568a;
 
   /* Typography */
   --dd-font-pixel: "Press Start 2P", "Courier New", monospace;
@@ -437,6 +438,7 @@ textarea:focus-visible,
 .rarity-rare { border-color: var(--dd-rarity-rare); color: var(--dd-rarity-rare); }
 .rarity-epic { border-color: var(--dd-rarity-epic); color: var(--dd-rarity-epic); }
 .rarity-legendary { border-color: var(--dd-rarity-legendary); color: var(--dd-rarity-legendary); }
+.rarity-mythic { border-color: var(--dd-rarity-mythic); color: var(--dd-rarity-mythic); }
 
 /* Accessibility Utilities */
 .sr-only {

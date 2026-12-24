@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "tiers": [
+    {
+      "id": "common",
+      "label": "Common",
+      "color": "#9a9ab0",
+      "cssClass": "rarity-common",
+      "weight": 45,
+      "valueMultiplier": 1.0,
+      "floorWeightBonus": 0
+    },
+    {
+      "id": "uncommon",
+      "label": "Uncommon",
+      "color": "#3db87a",
+      "cssClass": "rarity-uncommon",
+      "weight": 27,
+      "valueMultiplier": 1.25,
+      "floorWeightBonus": 0.4
+    },
+    {
+      "id": "rare",
+      "label": "Rare",
+      "color": "#4aa8d8",
+      "cssClass": "rarity-rare",
+      "weight": 15,
+      "valueMultiplier": 1.5,
+      "floorWeightBonus": 0.6
+    },
+    {
+      "id": "epic",
+      "label": "Epic",
+      "color": "#a27bf7",
+      "cssClass": "rarity-epic",
+      "weight": 8,
+      "valueMultiplier": 1.85,
+      "floorWeightBonus": 0.5
+    },
+    {
+      "id": "legendary",
+      "label": "Legendary",
+      "color": "#dfc07b",
+      "cssClass": "rarity-legendary",
+      "weight": 4,
+      "valueMultiplier": 2.25,
+      "floorWeightBonus": 0.35
+    },
+    {
+      "id": "mythic",
+      "label": "Mythic",
+      "color": "#f0568a",
+      "cssClass": "rarity-mythic",
+      "weight": 1,
+      "valueMultiplier": 2.8,
+      "floorWeightBonus": 0.2
+    }
+  ]
+}

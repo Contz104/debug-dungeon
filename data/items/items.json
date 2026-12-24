@@ -1,0 +1,92 @@
+[
+  {
+    "id": "item-syntax-salve",
+    "name": "Syntax Salve",
+    "description": "A soothing pixel ointment that restores 25 HP.",
+    "category": "healing",
+    "rarity": "common",
+    "effect": { "type": "heal", "value": 25 },
+    "stackLimit": 5,
+    "icon": "SALVE"
+  },
+  {
+    "id": "item-debug-elixir",
+    "name": "Debug Elixir",
+    "description": "Concentrated golden draught restoring 50 HP.",
+    "category": "healing",
+    "rarity": "rare",
+    "effect": { "type": "heal", "value": 50 },
+    "stackLimit": 3,
+    "icon": "ELIXIR"
+  },
+  {
+    "id": "item-phoenix-patch",
+    "name": "Phoenix Patch",
+    "description": "Mystic restoration tonic recovering 80 HP.",
+    "category": "healing",
+    "rarity": "epic",
+    "effect": { "type": "heal", "value": 80 },
+    "stackLimit": 2,
+    "icon": "PATCH"
+  },
+  {
+    "id": "item-overclock-tonic",
+    "name": "Overclock Tonic",
+    "description": "Grants +4 Attack for the next 2 battles.",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "effect": { "type": "temp_buff", "stat": "attack", "value": 4, "durationBattles": 2 },
+    "stackLimit": 3,
+    "icon": "TONIC"
+  },
+  {
+    "id": "item-iron-cache",
+    "name": "Iron Cache",
+    "description": "Grants +4 Defense for the next 2 battles.",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "effect": { "type": "temp_buff", "stat": "defense", "value": 4, "durationBattles": 2 },
+    "stackLimit": 3,
+    "icon": "CACHE"
+  },
+  {
+    "id": "item-crit-spark",
+    "name": "Critical Spark",
+    "description": "Grants +15% Crit Chance for the next 2 battles.",
+    "category": "consumable",
+    "rarity": "rare",
+    "effect": { "type": "temp_buff", "stat": "critChance", "value": 0.15, "durationBattles": 2 },
+    "stackLimit": 3,
+    "icon": "SPARK"
+  },
+  {
+    "id": "item-arcane-byte",
+    "name": "Arcane Byte",
+    "description": "Fundamental dungeon currency fragment for future enhancements.",
+    "category": "resource",
+    "rarity": "common",
+    "effect": { "type": "resource", "resourceKey": "arcaneBytes", "value": 1 },
+    "stackLimit": 99,
+    "icon": "BYTE"
+  },
+  {
+    "id": "item-logic-crystal",
+    "name": "Logic Crystal",
+    "description": "Refined dungeon shard prized by mysterious merchants.",
+    "category": "resource",
+    "rarity": "rare",
+    "effect": { "type": "resource", "resourceKey": "logicCrystals", "value": 1 },
+    "stackLimit": 50,
+    "icon": "CRYSTAL"
+  },
+  {
+    "id": "item-starless-shard",
+    "name": "Starless Shard",
+    "description": "A mythic fragment resonating with pure source energy.",
+    "category": "resource",
+    "rarity": "mythic",
+    "effect": { "type": "resource", "resourceKey": "starlessShards", "value": 1 },
+    "stackLimit": 20,
+    "icon": "SHARD"
+  }
+]

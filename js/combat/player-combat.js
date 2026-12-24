@@ -33,6 +33,10 @@ export function createPlayerCombatant(overrides = {}) {
       attackBonus: Number(overrides.modifiers?.attackBonus ?? 0),
       defenseBonus: Number(overrides.modifiers?.defenseBonus ?? 0),
       critChanceBonus: Number(overrides.modifiers?.critChanceBonus ?? 0),
+      critDamageBonus: Number(overrides.modifiers?.critDamageBonus ?? 0),
+      healMultiplier: Number(overrides.modifiers?.healMultiplier ?? 1),
+      attackDamageMultiplier: Number(overrides.modifiers?.attackDamageMultiplier ?? 1),
+      defendBonusExtra: Number(overrides.modifiers?.defendBonusExtra ?? 0),
     },
   };
 }
@@ -46,7 +50,10 @@ export function getEffectivePlayerStats(player) {
     attack: Math.max(1, player.attack + (player.modifiers?.attackBonus || 0)),
     defense: Math.max(0, player.defense + (player.modifiers?.defenseBonus || 0) + (player.defending ? player.defenseBonus : 0)),
     critChance: Math.max(0, Math.min(1, player.critChance + (player.modifiers?.critChanceBonus || 0))),
-    critDamage: player.critDamage,
+    critDamage: Math.max(1, player.critDamage + (player.modifiers?.critDamageBonus || 0)),
+    healMultiplier: Math.max(0.5, Number(player.modifiers?.healMultiplier ?? 1)),
+    attackDamageMultiplier: Math.max(0.5, Number(player.modifiers?.attackDamageMultiplier ?? 1)),
+    defendBonusExtra: Math.max(0, Number(player.modifiers?.defendBonusExtra ?? 0)),
   };
 }
 
@@ -80,12 +87,12 @@ export function applyPlayerHeal(player, amount) {
   };
 }
 
-export function applyPlayerDefend(player) {
+export function applyPlayerDefend(player, extraBonus = 0) {
   if (!isPlayerAlive(player)) {
     return { applied: false, defenseBonus: 0 };
   }
   // Non-stacking temporary defensive boost for the upcoming monster turn
-  const bonus = Math.max(4, Math.ceil(player.defense * 0.75));
+  const bonus = Math.max(4, Math.ceil(player.defense * 0.75)) + Math.max(0, Math.floor(Number(extraBonus) || 0));
   player.defending = true;
   player.defenseBonus = bonus;
   player.status = PLAYER_STATUS.DEFENDING;

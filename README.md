@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs
 ```
 
 ---
@@ -185,8 +185,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 02 — STARLESS SPRITE FORGE Foundation:** Complete.
 - **Phase 03 — Main Game Foundation & Navigation:** Complete.
 - **Phase 04 — Coding Challenge Engine Foundation:** Complete.
-- **Phase 05 — Turn-Based Combat System Foundation:** Complete (v0.5.0 — Player & Monster combat stats, centralized damage/crit/defend/heal formulas, basic Monster AI, state-machine-guarded turn flow, Combat UI & bounded log wired to Phase 04 Coding Challenge Engine), awaiting developer confirmation before starting Phase 06.
-- **Phase 06 — Next Phase:** Queued.
+- **Phase 05 — Turn-Based Combat System Foundation:** Complete.
+- **Phase 06 — Loot, Relics & Reward System:** Complete (v0.6.0 — 6 configurable rarity tiers including Mythic, 19 original relics with passive & conditional HP effects, 9 collectible items with stack limits, Gold & Resources manager, configurable reward tables, single-selection Victory Reward UI, and live Combat integration), awaiting developer confirmation before starting Phase 07.
+- **Phase 07 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.
