@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "defaultInventoryCapacity": 24,
+  "categories": [
+    { "id": "weapons", "label": "Weapons" },
+    { "id": "armour", "label": "Armour" },
+    { "id": "accessories", "label": "Accessories" },
+    { "id": "consumables", "label": "Consumables" },
+    { "id": "materials", "label": "Materials" },
+    { "id": "special", "label": "Special Items" }
+  ],
+  "slots": [
+    { "id": "weapon", "label": "Weapon", "accepts": ["weapon"] },
+    { "id": "helmet", "label": "Helmet", "accepts": ["helmet"] },
+    { "id": "chest", "label": "Chest Armour", "accepts": ["chest"] },
+    { "id": "gloves", "label": "Gloves", "accepts": ["gloves"] },
+    { "id": "boots", "label": "Boots", "accepts": ["boots"] },
+    { "id": "accessory1", "label": "Accessory 1", "accepts": ["accessory"] },
+    { "id": "accessory2", "label": "Accessory 2", "accepts": ["accessory"] }
+  ]
+}

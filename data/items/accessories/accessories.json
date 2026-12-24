@@ -1,0 +1,108 @@
+[
+  {
+    "id": "acc-loop-ring",
+    "name": "Loop Ring",
+    "description": "A coiled brass band that sharpens focus on every battle turn.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "common",
+    "stats": { "attack": 2, "critChance": 0.03 },
+    "specialEffect": null,
+    "stackLimit": 1,
+    "icon": "RING"
+  },
+  {
+    "id": "acc-memory-core",
+    "name": "Memory Core Pendant",
+    "description": "An arcane crystalline core fortifying both vitality and resilience.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "uncommon",
+    "stats": { "defense": 3, "maxHp": 18 },
+    "specialEffect": null,
+    "stackLimit": 1,
+    "icon": "CORE"
+  },
+  {
+    "id": "acc-gilded-ledger",
+    "name": "Gilded Ledger Charm",
+    "description": "Increases gold harvested from defeated dungeon enemies by 25%.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "rare",
+    "stats": { "defense": 2, "goldMultiplier": 0.25 },
+    "specialEffect": { "type": "gold_percent", "value": 0.25, "label": "+25% Gold Rewards" },
+    "stackLimit": 1,
+    "icon": "CHARM"
+  },
+  {
+    "id": "acc-restoration-locket",
+    "name": "Restoration Locket",
+    "description": "A glowing emerald locket amplifying all healing actions and potions.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "rare",
+    "stats": { "maxHp": 15, "healMultiplier": 0.2 },
+    "specialEffect": { "type": "heal_percent", "value": 0.2, "label": "+20% Healing Bonus" },
+    "stackLimit": 1,
+    "icon": "LOCKET"
+  },
+  {
+    "id": "acc-logic-pendant",
+    "name": "Logic Pendant",
+    "description": "Precision gold talisman granting heightened critical hit rate and power.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "epic",
+    "stats": { "attack": 4, "critChance": 0.1, "critDamage": 0.15 },
+    "specialEffect": null,
+    "stackLimit": 1,
+    "icon": "PENDANT"
+  },
+  {
+    "id": "acc-last-stand-signet",
+    "name": "Last-Stand Signet",
+    "description": "Ignites with crimson gold power when the bearer drops to half health.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "epic",
+    "stats": { "defense": 3, "maxHp": 12 },
+    "specialEffect": {
+      "type": "attack_flat",
+      "value": 8,
+      "condition": "hp_lte_50",
+      "label": "+8 ATK when HP <= 50%"
+    },
+    "stackLimit": 1,
+    "icon": "SIGNET"
+  },
+  {
+    "id": "acc-pristine-sigil",
+    "name": "Pristine Execution Sigil",
+    "description": "Rewards flawless health with heightened opening critical strikes.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "legendary",
+    "stats": { "attack": 6, "defense": 4 },
+    "specialEffect": {
+      "type": "crit_chance_flat",
+      "value": 0.15,
+      "condition": "hp_full",
+      "label": "+15% Crit Chance while at Full HP"
+    },
+    "stackLimit": 1,
+    "icon": "SIGIL"
+  },
+  {
+    "id": "acc-starless-heart",
+    "name": "Heart of the Starless",
+    "description": "A mythic pendant resonating with balanced offence, defence, and gold fortune.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "mythic",
+    "stats": { "attack": 8, "defense": 6, "maxHp": 30, "critChance": 0.08, "goldMultiplier": 0.3 },
+    "specialEffect": { "type": "heal_percent", "value": 0.25, "label": "+25% Healing & +30% Gold" },
+    "stackLimit": 1,
+    "icon": "HEART"
+  }
+]

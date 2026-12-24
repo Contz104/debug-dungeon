@@ -18,15 +18,27 @@ import {
   getEnemyEffectiveAttack,
   getEnemyEffectiveDefense,
 } from '../monsters/index.js';
+import { calculatePlayerStats } from '../inventory/stat-calculator.js';
 
 export class CombatController {
-  constructor({ eventBus, gameState, screenManager, rewardManager = null, settingsManager = null, runManager = null }) {
+  constructor({
+    eventBus,
+    gameState,
+    screenManager,
+    rewardManager = null,
+    settingsManager = null,
+    runManager = null,
+    equipmentManager = null,
+    consumableManager = null,
+  }) {
     this.eventBus = eventBus;
     this.gameState = gameState;
     this.screenManager = screenManager;
     this.rewardManager = rewardManager;
     this.settingsManager = settingsManager;
     this.runManager = runManager;
+    this.equipmentManager = equipmentManager;
+    this.consumableManager = consumableManager;
     this.activeRunEncounter = null;
     this.combatManager = new CombatManager({ eventBus });
     this.encounterCatalog = new EncounterCatalog();
@@ -217,6 +229,17 @@ export class CombatController {
     await this._launchRunBattle(encounter, runState);
   }
 
+  _getCombinedModifiers({ playerHp = 100, maxHp = 100 } = {}) {
+    const eqMods = this.equipmentManager ? this.equipmentManager.getModifiers({ playerHp, maxHp }) : null;
+    const relMods = this.rewardManager ? this.rewardManager.getCombatModifiers({ playerHp, maxHp }) : null;
+    const consBuffs = this.consumableManager ? this.consumableManager.getActiveBuffs() : [];
+    return calculatePlayerStats({
+      equipmentModifiers: eqMods,
+      relicModifiers: relMods,
+      consumableBuffs: consBuffs,
+    }).modifiers;
+  }
+
   async _launchRunBattle(encounter, runState) {
     const ok = await this.ensureChallengesLoaded();
     if (!ok) return;
@@ -230,8 +253,11 @@ export class CombatController {
     }
 
     const gs = this.gameState.getState();
-    const baseMods = this.rewardManager ? this.rewardManager.getCombatModifiers() : null;
-    const maxHp = runState?.playerMaxHp || gs.playerHp.max + (baseMods?.maxHpBonus || 0);
+    const baseMods = this._getCombinedModifiers({
+      playerHp: runState?.playerHp ?? gs.playerHp.max,
+      maxHp: runState?.playerMaxHp ?? gs.playerHp.max,
+    });
+    const maxHp = gs.playerHp.max + (baseMods?.maxHpBonus || 0);
     const currentHp = Math.max(1, Math.min(maxHp, runState?.playerHp ?? maxHp));
 
     const snap = this.combatManager.startCombat({
@@ -248,9 +274,7 @@ export class CombatController {
       monster: encounter.enemy,
       codingMode: runState?.codingMode || gs.selectedCodingMode,
       challengePool: pool,
-      modifierProvider: this.rewardManager
-        ? ({ playerHp, maxHp: mh }) => this.rewardManager.getCombatModifiers({ playerHp, maxHp: mh })
-        : null,
+      modifierProvider: ({ playerHp, maxHp: mh }) => this._getCombinedModifiers({ playerHp, maxHp: mh }),
       abilityRegistry: this.encounterCatalog.abilityRegistry,
     });
 
@@ -289,7 +313,7 @@ export class CombatController {
     }
 
     const gs = this.gameState.getState();
-    const baseMods = this.rewardManager ? this.rewardManager.getCombatModifiers() : null;
+    const baseMods = this._getCombinedModifiers({ playerHp: gs.playerHp.max, maxHp: gs.playerHp.max });
     const effectiveMaxHp = gs.playerHp.max + (baseMods?.maxHpBonus || 0);
     const snap = this.combatManager.startCombat({
       player: {
@@ -305,9 +329,7 @@ export class CombatController {
       monster: enemy,
       codingMode: gs.selectedCodingMode,
       challengePool: pool,
-      modifierProvider: this.rewardManager
-        ? ({ playerHp, maxHp }) => this.rewardManager.getCombatModifiers({ playerHp, maxHp })
-        : null,
+      modifierProvider: ({ playerHp, maxHp }) => this._getCombinedModifiers({ playerHp, maxHp }),
       abilityRegistry: this.encounterCatalog.abilityRegistry,
     });
 

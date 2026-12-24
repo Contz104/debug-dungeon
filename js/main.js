@@ -24,6 +24,12 @@ import { GameController } from './ui/gameController.js';
 import { CombatController } from './combat/combat-controller.js';
 import { RewardManager, RewardSelectionController } from './rewards/index.js';
 import { RunManager, DungeonManagerController } from './dungeon/index.js';
+import {
+  InventoryManager,
+  EquipmentManager,
+  ConsumableManager,
+  InventoryController,
+} from './inventory/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -47,12 +53,29 @@ const controller = new GameController({
 
 const rewardManager = new RewardManager({ eventBus });
 
+const inventoryManager = new InventoryManager({
+  eventBus,
+  rarityManager: rewardManager.rarityManager,
+});
+
+const equipmentManager = new EquipmentManager({
+  inventoryManager,
+  eventBus,
+});
+
+const consumableManager = new ConsumableManager({
+  inventoryManager,
+  eventBus,
+});
+
 const combatController = new CombatController({
   eventBus,
   gameState,
   screenManager,
   rewardManager,
   settingsManager,
+  equipmentManager,
+  consumableManager,
 });
 
 const progressionManager = new ProgressionManager({
@@ -66,8 +89,22 @@ const runManager = new RunManager({
   rewardManager,
   profileStore,
   progressionManager,
+  inventoryManager,
+  equipmentManager,
+  consumableManager,
 });
 combatController.runManager = runManager;
+
+const inventoryController = new InventoryController({
+  eventBus,
+  inventoryManager,
+  equipmentManager,
+  consumableManager,
+  rewardManager,
+  runManager,
+  combatController,
+  gameState,
+});
 
 const postRunController = new PostRunProfileController({
   eventBus,
@@ -108,6 +145,7 @@ function bootstrap() {
   }
 
   rewardController.init();
+  inventoryController.init();
   combatController.init();
   dungeonController.init();
   postRunController.init();
@@ -137,5 +175,9 @@ export {
   dungeonController,
   progressionManager,
   postRunController,
+  inventoryManager,
+  equipmentManager,
+  consumableManager,
+  inventoryController,
   bootstrap,
 };

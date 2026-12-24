@@ -1,0 +1,100 @@
+[
+  {
+    "id": "cons-small-healing-potion",
+    "name": "Small Healing Potion",
+    "description": "Restores 30 HP immediately during an active run or battle.",
+    "category": "consumables",
+    "rarity": "common",
+    "effect": { "type": "heal", "value": 30 },
+    "stackLimit": 5,
+    "icon": "POTION"
+  },
+  {
+    "id": "cons-greater-healing-potion",
+    "name": "Greater Healing Potion",
+    "description": "A rich crimson draught that restores 65 HP immediately.",
+    "category": "consumables",
+    "rarity": "rare",
+    "effect": { "type": "heal", "value": 65 },
+    "stackLimit": 3,
+    "icon": "GPOTION"
+  },
+  {
+    "id": "cons-defensive-elixir",
+    "name": "Defensive Elixir",
+    "description": "Hardens resolve, granting +6 Defense for the next 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "uncommon",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_defense_elixir",
+      "stat": "defense",
+      "value": 6,
+      "durationBattles": 2
+    },
+    "stackLimit": 3,
+    "icon": "DELIXIR"
+  },
+  {
+    "id": "cons-critical-focus-potion",
+    "name": "Critical Focus Potion",
+    "description": "Sharpens perception, granting +18% Crit Chance for 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "rare",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_crit_focus",
+      "stat": "critChance",
+      "value": 0.18,
+      "durationBattles": 2
+    },
+    "stackLimit": 3,
+    "icon": "FOCUS"
+  },
+  {
+    "id": "cons-overclock-draught",
+    "name": "Overclock Draught",
+    "description": "Surges combat output, granting +6 Attack for 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "uncommon",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_attack_draught",
+      "stat": "attack",
+      "value": 6,
+      "durationBattles": 2
+    },
+    "stackLimit": 3,
+    "icon": "DRAUGHT"
+  },
+  {
+    "id": "cons-emergency-recovery",
+    "name": "Emergency Recovery Kit",
+    "description": "Restores 100 HP and clears active combat weakening debuffs.",
+    "category": "consumables",
+    "rarity": "epic",
+    "effect": { "type": "emergency_heal", "value": 100, "clearDebuffs": true },
+    "stackLimit": 2,
+    "icon": "RECOVER"
+  },
+  {
+    "id": "mat-obsidian-shard",
+    "name": "Obsidian Core Fragment",
+    "description": "Dense volcanic dungeon material preserved for future crafting systems.",
+    "category": "materials",
+    "rarity": "uncommon",
+    "effect": { "type": "material" },
+    "stackLimit": 50,
+    "icon": "MAT"
+  },
+  {
+    "id": "spec-dungeon-key",
+    "name": "Starless Vault Key",
+    "description": "A mysterious obsidian key humming with resonance from sealed chambers.",
+    "category": "special",
+    "rarity": "epic",
+    "effect": { "type": "special" },
+    "stackLimit": 5,
+    "icon": "KEY"
+  }
+]

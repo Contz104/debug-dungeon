@@ -12,24 +12,31 @@ import { RelicManager } from './relic-manager.js';
 import { RewardGenerator } from './reward-generator.js';
 
 export class RewardManager {
-  constructor({ eventBus = null } = {}) {
+  constructor({ eventBus = null, inventoryManager = null } = {}) {
     this.eventBus = eventBus;
     this.rarityManager = new RarityManager();
     this.rewardTables = new RewardTableConfig();
     this.currencyManager = new CurrencyManager({ eventBus });
     this.itemManager = new ItemManager({ eventBus });
     this.relicManager = new RelicManager({ eventBus });
+    this.inventoryManager = inventoryManager;
     this.generator = new RewardGenerator({
       rarityManager: this.rarityManager,
       rewardTables: this.rewardTables,
       relicManager: this.relicManager,
       itemManager: this.itemManager,
+      inventoryManager: this.inventoryManager,
     });
 
     this.tempBuffs = [];
     this.permanentUpgrades = [];
     this.pendingOffer = null; // { offerId, floor, monsterName, choices: [], claimed: false, claimedReward: null }
     this.loaded = false;
+  }
+
+  attachInventoryManager(inventoryManager) {
+    this.inventoryManager = inventoryManager || null;
+    this.generator.inventoryManager = this.inventoryManager;
   }
 
   async loadData({ baseUrl = './data', readJson = null } = {}) {
@@ -124,6 +131,14 @@ export class RewardManager {
     }
 
     const application = this._applyReward(chosen);
+    if (application && application.blocked) {
+      return {
+        success: false,
+        reason: application.reason || 'Unable to claim this reward.',
+        application,
+      };
+    }
+
     this.pendingOffer.claimed = true;
     this.pendingOffer.claimedReward = chosen;
 
@@ -153,17 +168,83 @@ export class RewardManager {
         const res = this.relicManager.addRelic(reward.payload.relicId);
         return { kind: 'relic', ...res };
       }
+      case 'equipment': {
+        if (!this.inventoryManager) {
+          return { kind: 'equipment', blocked: true, reason: 'Inventory system is not initialized.' };
+        }
+        const itemId = reward.payload?.itemId;
+        if (!itemId || !this.inventoryManager.getDefinition(itemId)) {
+          return { kind: 'equipment', blocked: true, reason: `Invalid reward item "${itemId}".` };
+        }
+        const res = this.inventoryManager.addItem(itemId, reward.payload.quantity || 1);
+        if (!res.success) {
+          return {
+            kind: 'equipment',
+            blocked: true,
+            reason:
+              res.reason === 'inventory_full'
+                ? 'Inventory is full! Unequip or use an item before claiming equipment.'
+                : `Cannot store item (${res.reason}).`,
+            ...res,
+          };
+        }
+        return { kind: 'equipment', itemId, ...res };
+      }
       case 'item': {
-        const res = this.itemManager.addItem(reward.payload.itemId, reward.payload.quantity || 1);
-        return { kind: 'item', itemId: reward.payload.itemId, ...res };
+        const itemId = reward.payload?.itemId;
+        const qty = reward.payload?.quantity || 1;
+        if (this.inventoryManager) {
+          if (!itemId || !this.inventoryManager.getDefinition(itemId)) {
+            return { kind: 'item', blocked: true, reason: `Invalid reward item "${itemId}".` };
+          }
+          const invRes = this.inventoryManager.addItem(itemId, qty);
+          if (!invRes.success) {
+            return {
+              kind: 'item',
+              blocked: true,
+              reason:
+                invRes.reason === 'inventory_full'
+                  ? 'Inventory is full! Free a slot before claiming this item.'
+                  : 'Item stack limit reached; cannot claim duplicate.',
+              ...invRes,
+            };
+          }
+          if (this.itemManager.getDefinition(itemId)) {
+            this.itemManager.addItem(itemId, invRes.added);
+          }
+          return { kind: 'item', itemId, ...invRes };
+        }
+        const res = this.itemManager.addItem(itemId, qty);
+        return { kind: 'item', itemId, ...res };
       }
       case 'resource': {
-        const itemRes = this.itemManager.addItem(reward.payload.itemId, reward.payload.quantity || 1);
+        const itemId = reward.payload?.itemId;
+        const qty = reward.payload?.quantity || 1;
+        let itemRes;
+        if (this.inventoryManager) {
+          if (!itemId || !this.inventoryManager.getDefinition(itemId)) {
+            return { kind: 'resource', blocked: true, reason: `Invalid resource item "${itemId}".` };
+          }
+          itemRes = this.inventoryManager.addItem(itemId, qty);
+          if (!itemRes.success) {
+            return {
+              kind: 'resource',
+              blocked: true,
+              reason: 'Inventory is full! Free a slot before claiming this resource.',
+              ...itemRes,
+            };
+          }
+          if (this.itemManager.getDefinition(itemId)) {
+            this.itemManager.addItem(itemId, itemRes.added);
+          }
+        } else {
+          itemRes = this.itemManager.addItem(itemId, qty);
+        }
         const resKey = reward.payload.item?.effect?.resourceKey;
         if (resKey) {
-          this.currencyManager.addResource(resKey, reward.payload.quantity || 1);
+          this.currencyManager.addResource(resKey, qty);
         }
-        return { kind: 'resource', itemId: reward.payload.itemId, ...itemRes };
+        return { kind: 'resource', itemId, ...itemRes };
       }
       case 'temp_buff': {
         const buff = { ...reward.payload };
@@ -224,7 +305,7 @@ export class RewardManager {
       gold: this.currencyManager.getGold(),
       resources: this.currencyManager.getResources(),
       relics: this.relicManager.getOwnedRelics(),
-      items: this.itemManager.getAllItems(),
+      items: this.inventoryManager ? this.inventoryManager.getAllItems() : this.itemManager.getAllItems(),
       tempBuffs: this.tempBuffs.map((b) => ({ ...b })),
       permanentUpgrades: this.permanentUpgrades.map((u) => ({ ...u })),
       modifiers: this.getCombatModifiers(),

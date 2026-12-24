@@ -20,12 +20,18 @@ export class RunManager {
     rewardManager,
     profileStore = null,
     progressionManager = null,
+    inventoryManager = null,
+    equipmentManager = null,
+    consumableManager = null,
   }) {
     this.eventBus = eventBus;
     this.encounterCatalog = encounterCatalog;
     this.rewardManager = rewardManager;
     this.profileStore = profileStore;
     this.progressionManager = progressionManager;
+    this.inventoryManager = inventoryManager;
+    this.equipmentManager = equipmentManager;
+    this.consumableManager = consumableManager;
 
     this.floorManager = new FloorManager();
     this.bossScheduler = new BossScheduler();
@@ -76,6 +82,9 @@ export class RunManager {
     this.rng = new SeededRandom(seed);
     this.bossScheduler.resetHistory();
     this.rewardManager.resetRun();
+    this.equipmentManager?.reset();
+    this.inventoryManager?.reset();
+    this.consumableManager?.reset();
 
     this.runState.start({
       codingMode,
@@ -275,6 +284,9 @@ export class RunManager {
     this.floorManager.reset();
     this.encounterManager.reset();
     this.rewardManager.resetRun();
+    this.equipmentManager?.reset();
+    this.inventoryManager?.reset();
+    this.consumableManager?.reset();
     this.runState.reset();
     this._emit('run:reset');
     return finalResult;

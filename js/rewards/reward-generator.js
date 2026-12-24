@@ -18,11 +18,12 @@ function formatStatEffect(stat, value) {
 }
 
 export class RewardGenerator {
-  constructor({ rarityManager, rewardTables, relicManager, itemManager }) {
+  constructor({ rarityManager, rewardTables, relicManager, itemManager, inventoryManager = null }) {
     this.rarityManager = rarityManager;
     this.rewardTables = rewardTables;
     this.relicManager = relicManager;
     this.itemManager = itemManager;
+    this.inventoryManager = inventoryManager;
   }
 
   generateChoices({
@@ -88,6 +89,8 @@ export class RewardGenerator {
     switch (category) {
       case 'relic':
         return this._buildRelicChoice({ rarity, ownedSet, usedKeys, rng });
+      case 'equipment':
+        return this._buildEquipmentChoice({ rarity, usedKeys, rng });
       case 'healing_item':
         return this._buildItemChoice({ itemCategory: 'healing', rarity, usedKeys, rng });
       case 'resource':
@@ -153,10 +156,57 @@ export class RewardGenerator {
     };
   }
 
+  _buildEquipmentChoice({ rarity, usedKeys, rng }) {
+    if (!this.inventoryManager) return null;
+    const pool = this.inventoryManager
+      .getEquipmentCatalog()
+      .filter((eq) => !usedKeys.has(`equip-${eq.id}`));
+    if (pool.length === 0) return null;
+
+    const exact = pool.filter((eq) => eq.rarity === rarity.id);
+    const chosen = pickOne(exact.length > 0 ? exact : pool, rng);
+    if (!chosen) return null;
+
+    const tier = this.rarityManager.getTier(chosen.rarity);
+    const statParts = [];
+    const s = chosen.stats || {};
+    if (s.attack) statParts.push(`+${s.attack} ATK`);
+    if (s.defense) statParts.push(`+${s.defense} DEF`);
+    if (s.maxHp) statParts.push(`+${s.maxHp} Max HP`);
+    if (s.critChance) statParts.push(`+${Math.round(s.critChance * 100)}% CRIT`);
+    if (chosen.specialEffect?.label) statParts.push(chosen.specialEffect.label);
+
+    return {
+      uniqueKey: `equip-${chosen.id}`,
+      type: 'equipment',
+      name: chosen.name,
+      description: chosen.description,
+      rarity: tier.id,
+      rarityLabel: tier.label,
+      rarityColor: tier.color,
+      rarityClass: tier.cssClass,
+      icon: chosen.icon || 'GEAR',
+      effectSummary: `Equipment (${String(chosen.slot || 'gear').toUpperCase()}): ${statParts.join(' · ') || 'Run Gear'}`,
+      payload: { itemId: chosen.id, quantity: 1, item: chosen },
+    };
+  }
+
   _buildItemChoice({ itemCategory, rarity, usedKeys, rng }) {
-    const catalog = this.itemManager.getCatalog().filter(
+    let catalog = this.itemManager.getCatalog().filter(
       (item) => item.category === itemCategory && !usedKeys.has(`item-${item.id}`)
     );
+    if (this.inventoryManager && itemCategory === 'healing') {
+      const consExtra = this.inventoryManager
+        .getCatalog({ category: 'consumables' })
+        .filter((item) => !usedKeys.has(`item-${item.id}`));
+      const seen = new Set(catalog.map((i) => i.id));
+      for (const extra of consExtra) {
+        if (!seen.has(extra.id)) {
+          seen.add(extra.id);
+          catalog.push(extra);
+        }
+      }
+    }
     if (catalog.length === 0) return null;
 
     const exact = catalog.filter((i) => i.rarity === rarity.id);
@@ -177,9 +227,11 @@ export class RewardGenerator {
       rarityClass: tier.cssClass,
       icon: chosen.icon || 'ITEM',
       effectSummary:
-        chosen.effect?.type === 'heal'
-          ? `Collectible · Restores ${chosen.effect.value} HP`
-          : `Collectible Resource (+${qty})`,
+        chosen.effect?.type === 'heal' || chosen.effect?.type === 'emergency_heal'
+          ? `Consumable · Restores ${chosen.effect.value} HP`
+          : chosen.effect?.type === 'temp_buff'
+            ? `Consumable · Temporary Combat Elixir`
+            : `Collectible Resource (+${qty})`,
       payload: { itemId: chosen.id, quantity: qty, item: chosen },
     };
   }

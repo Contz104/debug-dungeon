@@ -39,7 +39,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.9.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.10.0</p>
             </div>
           </div>
           <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
@@ -596,6 +596,10 @@
               </select>
             </div>
             <p id="dd-combat-hint-text" class="hidden font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <span class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">QUICK CONSUMABLES</span>
+              <div id="dd-combat-consumables-bar" class="dd-combat-consumables"></div>
+            </div>
           </article>
 
           <article class="pixel-panel" style="display: flex; flex-direction: column; gap: var(--dd-space-2);">
@@ -634,22 +638,83 @@
         </article>
       </section>
 
-      <!-- 7. INVENTORY (DEVELOPMENT PLACEHOLDER WITH LIVE STATE) -->
+      <!-- 7. INVENTORY & EQUIPMENT (PHASE 10 — COMPLETE RUN INVENTORY & EQUIPMENT MANAGEMENT) -->
       <section id="screen-inventory" class="dd-screen" aria-labelledby="heading-inventory" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-inventory" class="dd-section-title">Inventory &amp; Equipment</h2>
-          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+          <div class="dd-scale-controls">
+            <h2 id="heading-inventory" class="dd-section-title">Inventory &amp; Equipment</h2>
+            <span id="dd-inv-capacity-badge" class="pixel-badge pixel-badge--gold">SLOTS: 0 / 24</span>
+          </div>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="combat">Combat Arena</button>
+            <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+          </div>
         </div>
-        <div class="dd-placeholder-banner">
-          DEVELOPMENT PLACEHOLDER (PHASE 08): Displaying live starting equipment &amp; skills stored in GameStateStore.
+
+        <div id="dd-inv-full-banner" class="dd-combat-error hidden" role="status">
+          INVENTORY FULL — Use a consumable or equip/swap an item to free up space for new loot.
         </div>
-        <article class="pixel-panel">
-          <div class="dd-stat-row"><span>Weapon Slot</span><strong id="dd-inv-weapon" class="text-gold">Basic Weapon</strong></div>
-          <div class="dd-stat-row"><span>Armor Slot</span><strong id="dd-inv-armor" class="text-muted">Empty Slot</strong></div>
-          <div class="dd-stat-row"><span>Accessory Slot</span><strong id="dd-inv-accessory" class="text-muted">Empty Slot</strong></div>
-          <div class="dd-stat-row"><span>Active Skills</span><strong id="dd-inv-skills" class="text-purple">Basic Attack</strong></div>
-          <div class="dd-stat-row"><span>Acquired Relics</span><strong id="dd-inv-relics-list" class="text-gold">None acquired yet</strong></div>
-          <div class="dd-stat-row"><span>Collected Items</span><strong id="dd-inv-items-list" class="text-emerald">None collected yet</strong></div>
+
+        <!-- Equipment Slots + Final Calculated Stats -->
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Equipped Gear (7 Slots)</h3>
+              <span class="pixel-badge pixel-badge--gold">RUN LOADOUT</span>
+            </div>
+            <div id="dd-equip-slots-grid" class="dd-equip-grid"></div>
+          </article>
+
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Calculated Combat Stats</h3>
+              <span class="pixel-badge pixel-badge--purple">LIVE TOTALS</span>
+            </div>
+            <div class="dd-stat-row"><span>Max HP</span><strong id="dd-inv-stat-hp" class="text-emerald">100</strong></div>
+            <div class="dd-stat-row"><span>Attack</span><strong id="dd-inv-stat-atk" class="text-gold">10</strong></div>
+            <div class="dd-stat-row"><span>Defense</span><strong id="dd-inv-stat-def" class="text-cyan">5</strong></div>
+            <div class="dd-stat-row"><span>Critical Strike</span><strong id="dd-inv-stat-crit" class="text-purple">5% (Crit ×1.50)</strong></div>
+            <div class="dd-stat-row"><span>Utility Multipliers</span><strong id="dd-inv-stat-bonuses" class="text-gold">Heal ×1.00 · Gold ×1.00</strong></div>
+            <div class="dd-stat-row"><span>Active Consumable Buffs</span><strong id="dd-inv-active-buffs" class="text-emerald">None active</strong></div>
+            <div class="dd-stat-row"><span>Acquired Relics</span><strong id="dd-inv-relics-list" class="text-gold">None acquired yet</strong></div>
+            <div class="dd-stat-row"><span>Active Skills</span><strong id="dd-inv-skills" class="text-purple">Basic Attack</strong></div>
+            <!-- Hidden backward-compatible summary hooks -->
+            <span id="dd-inv-weapon" class="hidden">Basic Weapon</span>
+            <span id="dd-inv-armor" class="hidden">Empty Slot</span>
+            <span id="dd-inv-accessory" class="hidden">Empty Slot</span>
+            <span id="dd-inv-items-list" class="hidden">None collected yet</span>
+          </article>
+        </div>
+
+        <!-- Category Filters, Sort & Search -->
+        <article class="pixel-panel" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+          <div class="dd-screen-bar">
+            <div class="dd-scale-controls" role="tablist" aria-label="Inventory Categories">
+              <button type="button" class="pixel-btn pixel-btn--active" data-inv-cat="all">All</button>
+              <button type="button" class="pixel-btn" data-inv-cat="weapons">Weapons</button>
+              <button type="button" class="pixel-btn" data-inv-cat="armour">Armour</button>
+              <button type="button" class="pixel-btn" data-inv-cat="accessories">Accessories</button>
+              <button type="button" class="pixel-btn" data-inv-cat="consumables">Consumables</button>
+              <button type="button" class="pixel-btn" data-inv-cat="materials">Materials</button>
+              <button type="button" class="pixel-btn" data-inv-cat="special">Special</button>
+            </div>
+            <div class="dd-scale-controls">
+              <input type="text" id="dd-inv-search" class="pixel-input" style="max-width: 180px;" placeholder="Search items..." aria-label="Search inventory items" />
+              <select id="dd-inv-sort" class="pixel-select" style="max-width: 175px;" aria-label="Sort inventory items">
+                <option value="rarity-desc">Sort: Rarity (High→Low)</option>
+                <option value="rarity-asc">Sort: Rarity (Low→High)</option>
+                <option value="name-asc">Sort: Name (A→Z)</option>
+                <option value="category">Sort: Category</option>
+                <option value="quantity-desc">Sort: Quantity</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Item Grid + Inspector & Comparison Panel -->
+          <div class="dd-profile-grid">
+            <div id="dd-inv-items-grid" class="dd-inv-grid"></div>
+            <div id="dd-inv-inspector" class="pixel-panel" style="display: flex; flex-direction: column; gap: var(--dd-space-2);"></div>
+          </div>
         </article>
       </section>
 

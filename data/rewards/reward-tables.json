@@ -7,12 +7,13 @@
       "goldPerFloor": 3,
       "rarityShift": 0,
       "categoryWeights": {
-        "gold": 24,
-        "relic": 26,
-        "healing_item": 18,
-        "temp_buff": 12,
-        "run_upgrade": 12,
-        "resource": 8
+        "gold": 20,
+        "relic": 22,
+        "equipment": 20,
+        "healing_item": 14,
+        "temp_buff": 10,
+        "run_upgrade": 8,
+        "resource": 6
       }
     },
     "elite": {
@@ -21,12 +22,13 @@
       "goldPerFloor": 5,
       "rarityShift": 1,
       "categoryWeights": {
-        "gold": 16,
-        "relic": 36,
-        "healing_item": 14,
-        "temp_buff": 12,
-        "run_upgrade": 14,
-        "resource": 8
+        "gold": 14,
+        "relic": 30,
+        "equipment": 22,
+        "healing_item": 12,
+        "temp_buff": 8,
+        "run_upgrade": 8,
+        "resource": 6
       }
     },
     "boss": {
@@ -35,12 +37,13 @@
       "goldPerFloor": 8,
       "rarityShift": 2,
       "categoryWeights": {
-        "gold": 12,
-        "relic": 42,
-        "healing_item": 10,
-        "temp_buff": 10,
-        "run_upgrade": 18,
-        "resource": 8
+        "gold": 10,
+        "relic": 34,
+        "equipment": 24,
+        "healing_item": 8,
+        "temp_buff": 8,
+        "run_upgrade": 10,
+        "resource": 6
       }
     }
   },
