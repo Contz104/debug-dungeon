@@ -643,7 +643,12 @@ export class CombatController {
         const firstPublic = ch.testCases?.[0];
         const inputsKeys = firstPublic?.inputs ? Object.keys(firstPublic.inputs) : [];
         const inputStr = inputsKeys.length > 0 ? `Inputs: ${inputsKeys.join(', ')}` : 'Inputs: Live Combat State';
-        const expectedStr = ch.expectedOutput ? `Expected: ${ch.expectedOutput}` : `Validation: ${ch.testCases?.length || 1} test case(s)`;
+        const hasExpectedOutput = Array.isArray(ch.expectedOutput)
+          ? ch.expectedOutput.length > 0
+          : Boolean(ch.expectedOutput);
+        const expectedStr = hasExpectedOutput
+          ? `Expected Output: ${Array.isArray(ch.expectedOutput) ? ch.expectedOutput.join(' / ') : ch.expectedOutput}`
+          : `Tests: ${ch.testCases?.length || 1} case(s)`;
         ioEl.textContent = `${inputStr} · ${expectedStr}`;
       }
 

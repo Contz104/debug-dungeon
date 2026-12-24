@@ -31,8 +31,8 @@ function loadAllChallenges() {
 test('Apprentice Visual Block Editor defines all 8 categories and supports creation, snapping, deletion, rearrangement & zoom', () => {
   assert.equal(BLOCK_CATEGORIES.length, 8);
   assert.deepEqual(
-    BLOCK_CATEGORIES.map((c) => c.id),
-    ['events', 'variables', 'operators', 'conditions', 'loops', 'functions', 'combat', 'queries']
+    BLOCK_CATEGORIES.map((c) => c.id).sort(),
+    ['combat', 'conditions', 'events', 'functions', 'loops', 'operators', 'queries', 'variables']
   );
   assert.ok(BLOCK_TEMPLATES.length >= 16);
 

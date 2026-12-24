@@ -241,14 +241,25 @@
 .dd-tok-br-2 { color: var(--dd-bracket-2); font-weight: 700; }
 
 /* ==========================================================================
-   PHASE 12 — APPRENTICE VISUAL BLOCK EDITOR (ORIGINAL DARK FANTASY PIXEL UI)
+   PHASE 12 — APPRENTICE VISUAL PUZZLE BLOCK EDITOR (BEGINNER-FRIENDLY PIXEL UI)
    ========================================================================== */
+
+:root {
+  --dd-ve-events: #b88424;
+  --dd-ve-combat: #b83745;
+  --dd-ve-conditions: #c4871e;
+  --dd-ve-loops: #9e6b1d;
+  --dd-ve-variables: #c75c24;
+  --dd-ve-operators: #2c8a56;
+  --dd-ve-functions: #6a3ec9;
+  --dd-ve-queries: #2f72ad;
+}
 
 .dd-ve-shell {
   display: flex;
   flex-direction: column;
   gap: var(--dd-space-2);
-  background: #0b0b12;
+  background: #0d0d16;
   border: 2px solid var(--dd-gold-600);
   padding: var(--dd-space-2);
 }
@@ -258,16 +269,58 @@
   pointer-events: none;
 }
 
-.dd-ve-cats {
+.dd-ve-guide {
+  padding: 6px 10px;
+  background: rgba(200, 164, 93, 0.09);
+  border: 1px solid rgba(200, 164, 93, 0.35);
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  color: var(--dd-gold-300);
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 6px;
 }
 
-.dd-ve-cats .pixel-btn {
-  font-size: 0.7rem;
-  padding: 6px 10px;
-  min-height: 36px;
+/* Scratch-inspired 2-column color-swatched category picker */
+.dd-ve-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dd-ve-catbtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 8px;
+  background: #141421;
+  border: 1px solid #2e2e44;
+  border-left: 6px solid var(--dd-grey-500);
+  color: var(--dd-ink-secondary);
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dd-ve-catbtn--events { border-left-color: var(--dd-ve-events); }
+.dd-ve-catbtn--combat { border-left-color: var(--dd-ve-combat); }
+.dd-ve-catbtn--conditions { border-left-color: var(--dd-ve-conditions); }
+.dd-ve-catbtn--loops { border-left-color: var(--dd-ve-loops); }
+.dd-ve-catbtn--variables { border-left-color: var(--dd-ve-variables); }
+.dd-ve-catbtn--operators { border-left-color: var(--dd-ve-operators); }
+.dd-ve-catbtn--functions { border-left-color: var(--dd-ve-functions); }
+.dd-ve-catbtn--queries { border-left-color: var(--dd-ve-queries); }
+
+.dd-ve-catbtn--active {
+  color: #fff;
+  border-color: var(--dd-gold-300);
+  background: #222238;
+  box-shadow: inset 0 0 0 1px rgba(242, 221, 164, 0.35);
 }
 
 .dd-ve-split {
@@ -276,53 +329,89 @@
   gap: var(--dd-space-2);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 720px) {
   .dd-ve-split {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 248px 1fr;
   }
+}
+
+.dd-ve-leftcol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .dd-ve-toolbox {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   max-height: 280px;
   overflow-y: auto;
-  padding: 6px;
-  background: #10101a;
+  padding: 8px;
+  background: #10101b;
   border: 1px solid var(--dd-grey-700);
 }
 
-.dd-ve-palette-block {
+/* Solid Jewel-Tone Toolbox Puzzle Pills */
+.dd-ve-palette-pill {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 8px 10px;
-  background: #161624;
-  border: 2px solid var(--dd-grey-600);
-  border-left-width: 6px;
-  color: var(--dd-ink-primary);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(0, 0, 0, 0.45);
+  border-right-color: rgba(0, 0, 0, 0.45);
+  border-radius: 5px;
+  color: #fff;
   font-family: var(--dd-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   text-align: left;
   cursor: grab;
-  min-height: 44px;
+  min-height: 40px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
 }
 
-.dd-ve-palette-block span {
-  font-size: 0.66rem;
-  color: var(--dd-ink-muted);
+.dd-ve-palette-pill--hat {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
 }
 
+.dd-ve-palette-pill--c {
+  border-left-width: 6px;
+}
+
+.dd-ve-palette-pill__add {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* Solid Category Background Colors */
+.dd-ve-solid--events { background: var(--dd-ve-events); }
+.dd-ve-solid--combat { background: var(--dd-ve-combat); }
+.dd-ve-solid--conditions { background: var(--dd-ve-conditions); }
+.dd-ve-solid--loops { background: var(--dd-ve-loops); }
+.dd-ve-solid--variables { background: var(--dd-ve-variables); }
+.dd-ve-solid--operators { background: var(--dd-ve-operators); }
+.dd-ve-solid--functions { background: var(--dd-ve-functions); }
+.dd-ve-solid--queries { background: var(--dd-ve-queries); }
+
+/* Workspace Board */
 .dd-ve-workspace {
-  min-height: 240px;
-  max-height: 340px;
+  min-height: 260px;
+  max-height: 380px;
   overflow: auto;
-  padding: 10px;
+  padding: 12px;
   background:
-    radial-gradient(circle, rgba(200, 164, 93, 0.08) 1px, transparent 1px),
-    #08080e;
+    radial-gradient(circle, rgba(200, 164, 93, 0.1) 1px, transparent 1px),
+    #0a0a12;
   background-size: 18px 18px;
   border: 2px solid var(--dd-grey-700);
 }
@@ -330,129 +419,180 @@
 .dd-ve-stack {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-height: 200px;
+  gap: 2px;
+  min-height: 220px;
   padding: 4px;
 }
 
 .dd-ve-drop--over {
-  outline: 2px dashed var(--dd-gold-400);
-  background: rgba(200, 164, 93, 0.09);
+  outline: 2px dashed var(--dd-gold-300);
+  background: rgba(200, 164, 93, 0.14);
 }
 
-/* Original Pixel-Notched Block Node */
+/* Interlocking Pixel Puzzle Blocks in Workspace */
 .dd-vblock {
-  background: #151522;
-  border: 2px solid var(--dd-grey-600);
-  border-left-width: 6px;
-  padding: 7px 9px;
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(0, 0, 0, 0.45);
+  border-right-color: rgba(0, 0, 0, 0.45);
+  border-radius: 5px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   font-family: var(--dd-font-mono);
-  font-size: 0.76rem;
-  color: var(--dd-ink-primary);
+  font-size: 0.78rem;
+  color: #fff;
   cursor: grab;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
 }
 
+/* Interlocking top notch visual indicator */
+.dd-vblock--stackable::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 16px;
+  width: 20px;
+  height: 4px;
+  background: #0a0a12;
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+/* Rounded Crown Hat Block (WHEN TURN STARTS) */
 .dd-vblock--hat {
-  border-top: 4px solid var(--dd-gold-400);
-  background: linear-gradient(90deg, rgba(200, 164, 93, 0.18), #151522 65%);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding-top: 9px;
+  padding-bottom: 8px;
+  cursor: default;
 }
 
-.dd-vblock--selected {
-  border-color: var(--dd-gold-300);
-  box-shadow: 0 0 0 1px var(--dd-gold-400);
+.dd-vblock--cblock {
+  padding-bottom: 4px;
 }
 
 .dd-vblock--error {
-  border-color: var(--dd-crimson-500);
-  box-shadow: 0 0 0 2px rgba(217, 72, 84, 0.45);
+  outline: 3px solid #ff4d5e;
+  box-shadow: 0 0 12px rgba(255, 77, 94, 0.6);
 }
 
 .dd-vblock__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
 
-.dd-vblock__label {
-  font-weight: 700;
-  color: var(--dd-gold-300);
-  font-size: 0.72rem;
-}
-
-.dd-vblock__fields {
+.dd-vblock__sentence {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  flex: 1;
 }
 
-.dd-vblock__field-lbl {
-  color: var(--dd-ink-muted);
-  font-size: 0.7rem;
+.dd-vblock__word {
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
 }
 
-.dd-vblock__input {
-  background: #0a0a10;
-  border: 1px solid var(--dd-grey-500);
-  color: var(--dd-ink-primary);
+/* Clean White/Light Pill Inputs (high contrast, immediately obvious where to type!) */
+.dd-vblock__pill {
+  background: #f5f2e8;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  color: #14141f;
   font-family: var(--dd-font-mono);
-  font-size: 0.74rem;
-  padding: 3px 6px;
-  min-width: 56px;
-  max-width: 140px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  min-height: 26px;
+  box-sizing: border-box;
+}
+
+.dd-vblock__pill--select {
+  border-radius: 6px;
+  padding: 2px 5px;
+  cursor: pointer;
 }
 
 .dd-vblock__controls {
   display: inline-flex;
-  gap: 4px;
+  gap: 3px;
   margin-left: auto;
 }
 
 .dd-vblock__ctrl-btn {
-  min-width: 28px;
-  min-height: 28px;
-  background: #0d0d16;
-  border: 1px solid var(--dd-grey-600);
-  color: var(--dd-ink-secondary);
+  min-width: 24px;
+  min-height: 24px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+  color: #fff;
   font-family: var(--dd-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   cursor: pointer;
 }
 
-.dd-vblock__nest {
+/* C-Block Nested Mouth (clearly looks like an open socket inside the block!) */
+.dd-vblock__mouth {
   margin-left: 14px;
+  margin-top: 2px;
   padding: 6px;
-  min-height: 44px;
-  background: rgba(7, 7, 12, 0.72);
-  border: 1px dashed var(--dd-grey-500);
-  border-left: 3px solid var(--dd-purple-400);
+  min-height: 38px;
+  background: #0b0b13;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 2px;
+  cursor: pointer;
 }
 
-.dd-vblock__nest--else {
-  border-left-color: var(--dd-gold-500);
+.dd-vblock__mouth--active {
+  outline: 2px solid var(--dd-gold-300);
+  background: #141222;
 }
 
-.dd-vblock__nest-lbl {
+.dd-vblock__mouth-hint {
+  font-size: 0.68rem;
+  color: var(--dd-gold-300);
+  padding: 4px 6px;
+  opacity: 0.88;
+}
+
+.dd-vblock__midbar {
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 2px 4px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.dd-vblock__cfoot {
   font-size: 0.66rem;
   font-weight: 700;
-  color: var(--dd-purple-400);
-  letter-spacing: 0.08em;
+  opacity: 0.85;
+  padding-left: 4px;
 }
 
-/* Block Category Accent Colors */
-.dd-ve-cat--events { border-left-color: var(--dd-gold-400); }
-.dd-ve-cat--variables { border-left-color: var(--dd-block-variables); }
-.dd-ve-cat--operators { border-left-color: var(--dd-block-operators); }
-.dd-ve-cat--conditions { border-left-color: var(--dd-block-conditions); }
-.dd-ve-cat--loops { border-left-color: var(--dd-block-loops); }
-.dd-ve-cat--functions { border-left-color: var(--dd-block-functions); }
-.dd-ve-cat--combat { border-left-color: var(--dd-block-combat); }
-.dd-ve-cat--queries { border-left-color: var(--dd-block-output); }
+.dd-ve-snap-slot {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: rgba(20, 20, 32, 0.8);
+  border: 1px dashed var(--dd-grey-500);
+  border-radius: 4px;
+  color: var(--dd-ink-muted);
+  font-family: var(--dd-font-mono);
+  font-size: 0.7rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dd-ve-snap-slot--active {
+  border-color: var(--dd-gold-400);
+  color: var(--dd-gold-300);
+  background: rgba(200, 164, 93, 0.12);
+}
