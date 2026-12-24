@@ -232,7 +232,8 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
   const invCtrlJs = fs.readFileSync(path.join(ROOT, 'js/inventory/inventory-controller.js'), 'utf8');
   const skillsCtrlJs = fs.readFileSync(path.join(ROOT, 'js/skills/skills-controller.js'), 'utf8');
   const veCtrlJs = fs.readFileSync(path.join(ROOT, 'js/visual-editor/visual-editor-controller.js'), 'utf8');
-  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}\n${dungeonMgrJs}\n${invCtrlJs}\n${skillsCtrlJs}\n${veCtrlJs}`;
+  const saveCtrlJs = fs.readFileSync(path.join(ROOT, 'js/save-system/save-codex-controller.js'), 'utf8');
+  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}\n${dungeonMgrJs}\n${invCtrlJs}\n${skillsCtrlJs}\n${veCtrlJs}\n${saveCtrlJs}`;
   const manifestRaw = fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8');
   const manifest = JSON.parse(manifestRaw);
 

@@ -326,6 +326,12 @@ textarea:focus-visible,
   color: #f6f1ff;
 }
 
+.pixel-btn--emerald {
+  background: linear-gradient(180deg, #2d8a5a 0%, #1d5d3b 100%);
+  border-color: var(--dd-emerald-400);
+  color: #ecfff4;
+}
+
 .pixel-btn--danger {
   background: linear-gradient(180deg, var(--dd-crimson-500) 0%, var(--dd-crimson-600) 100%);
   border-color: var(--dd-crimson-400);

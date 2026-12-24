@@ -31,6 +31,13 @@ import {
   InventoryController,
 } from './inventory/index.js';
 import { SkillManager, SkillsController } from './skills/index.js';
+import {
+  StatisticsManager,
+  RunHistoryManager,
+  CodexManager,
+  SaveManager,
+  SaveCodexController,
+} from './save-system/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -146,6 +153,41 @@ const dungeonController = new DungeonManagerController({
   screenManager,
 });
 
+const statisticsManager = new StatisticsManager({ eventBus });
+const runHistoryManager = new RunHistoryManager({ eventBus });
+const codexManager = new CodexManager({ eventBus });
+
+const saveManager = new SaveManager({
+  eventBus,
+  profileStore,
+  settingsManager,
+  skillManager,
+  statisticsManager,
+  runHistoryManager,
+  codexManager,
+  runManager,
+  rewardManager,
+  inventoryManager,
+  equipmentManager,
+  consumableManager,
+});
+
+const saveCodexController = new SaveCodexController({
+  eventBus,
+  saveManager,
+  statisticsManager,
+  runHistoryManager,
+  codexManager,
+  progressionManager,
+  profileStore,
+  rewardManager,
+  inventoryManager,
+  combatController,
+  dungeonController,
+  gameState,
+  screenManager,
+});
+
 eventBus.on('dungeon:request-new-run', () => {
   dungeonController.startNewEndlessRun();
 });
@@ -168,6 +210,7 @@ function bootstrap() {
   dungeonController.init();
   postRunController.init();
   controller.init();
+  saveCodexController.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
 }
 
@@ -199,5 +242,10 @@ export {
   inventoryController,
   skillManager,
   skillsController,
+  statisticsManager,
+  runHistoryManager,
+  codexManager,
+  saveManager,
+  saveCodexController,
   bootstrap,
 };

@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs tests/phase11.test.mjs tests/phase12.test.mjs tests/phase13.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs tests/phase11.test.mjs tests/phase12.test.mjs tests/phase13.test.mjs tests/phase14.test.mjs
 ```
 
 ---
@@ -193,8 +193,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 10 — Inventory, Equipment & Item Management:** Complete.
 - **Phase 11 — Skills, Abilities & Build System:** Complete.
 - **Phase 12 — Apprentice & Veteran Coding Interface:** Complete.
-- **Phase 13 — Game Content & Dungeon Expansion:** Complete (v0.13.0 — 22 new monsters across 7 categories, 44 new verified coding challenges across 10 categories [68 total], 16 dungeon events across 4 categories, 5 new dungeon environments [11 total], 8 new special encounters [11 total], +10 relics, +10 consumables, +6 equipment items, endless content scaling, and Content Database Validation Tool), awaiting developer confirmation before starting Phase 14.
-- **Phase 14 — Next Phase:** Queued.
+- **Phase 13 — Game Content & Dungeon Expansion:** Complete.
+- **Phase 14 — Save System, Statistics & Codex:** Complete (v0.14.0 — Versioned local save system with 3 isolated Save Slots, Active Run Checkpoint Save & Continue across refresh restoring Floor/HP/Inventory/Equipment/Relics/Skills, validated JSON Export/Import & v1→v2 migration, 4-category Statistics Tracker, Run History browser, full Discovery Codex for Monsters/Items/Relics/Coding Records/Achievements with strict undiscovered masking), awaiting developer confirmation before starting Phase 15.
+- **Phase 15 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

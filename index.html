@@ -21,7 +21,7 @@
   />
 
   <!-- Modular Dark Fantasy Pixel Art Design System -->
-  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/main.css?v=14.0" />
   <link rel="stylesheet" href="./css/menu.css" />
   <link rel="stylesheet" href="./css/combat.css" />
   <link rel="stylesheet" href="./css/editor.css?v=12.1" />
@@ -39,7 +39,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.13.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.14.0</p>
             </div>
           </div>
           <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
@@ -81,6 +81,9 @@
           </div>
 
           <div class="dd-menu-stack" role="navigation" aria-label="Main Menu Options">
+            <button type="button" class="pixel-btn pixel-btn--emerald hidden" id="dd-btn-continue-run">
+              Continue Saved Run
+            </button>
             <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="mode-selection" data-i18n="menuStartRun">
               Start Run
             </button>
@@ -347,6 +350,34 @@
             <div id="dd-prof-unlocks-list" class="dd-unlock-list"></div>
           </article>
         </div>
+
+        <!-- Save Slots & JSON Backup / Recovery (Phase 14) -->
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Save Slots (3 Profiles)</h3>
+              <span class="pixel-badge pixel-badge--gold">LOCAL SAVE v2</span>
+            </div>
+            <div id="dd-save-slots-list" class="dd-unlock-list" style="max-height: 360px;"></div>
+          </article>
+
+          <article class="pixel-panel pixel-panel--purple" style="display: flex; flex-direction: column; gap: var(--dd-space-2);">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Backup &amp; Recovery (JSON)</h3>
+              <span class="pixel-badge pixel-badge--purple">VALIDATED</span>
+            </div>
+            <p class="text-secondary" style="font-size: var(--dd-text-xs);">
+              Export your active save slot to JSON or import a previously exported backup. Imported data is strictly validated and never executed as code.
+            </p>
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-save-export">Export Backup JSON</button>
+              <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-save-import">Import From Box</button>
+              <input type="file" id="dd-save-import-file" accept=".json,application/json" aria-label="Import backup JSON file" style="max-width: 210px; font-size: 0.72rem;" />
+            </div>
+            <textarea id="dd-save-backup-text" class="pixel-input" rows="5" placeholder="Exported JSON appears here — or paste a valid backup JSON to import..." aria-label="Backup JSON text"></textarea>
+            <p id="dd-save-backup-status" class="font-mono text-muted" style="font-size: var(--dd-text-xs);">Ready.</p>
+          </article>
+        </div>
       </section>
 
       <!-- 4. DUNGEON (PHASE 08 — ENDLESS DUNGEON GENERATION & PROGRESSION) -->
@@ -359,6 +390,7 @@
           </div>
           <div class="dd-scale-controls">
             <input type="text" id="dd-dungeon-seed-input" class="pixel-input" style="max-width: 170px;" placeholder="New Seed..." aria-label="Custom Dungeon Seed" />
+            <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-save-manual">Save Checkpoint</button>
             <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-dungeon-new-seeded">New Seeded Run</button>
             <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-abandon-run">End Run</button>
           </div>
@@ -782,49 +814,109 @@
         </article>
       </section>
 
-      <!-- 8. STATISTICS -->
+      <!-- 8. STATISTICS & RUN HISTORY (PHASE 14) -->
       <section id="screen-statistics" class="dd-screen" aria-labelledby="heading-statistics" aria-hidden="true">
         <div class="dd-screen-bar">
           <h2 id="heading-statistics" class="dd-section-title" data-i18n="menuStatistics">Statistics</h2>
-          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
-            Back to Main Menu
-          </button>
-        </div>
-        <article class="pixel-panel pixel-panel--gold">
-          <div class="dd-section-header">
-            <h3 class="dd-section-title">Personal Records</h3>
-            <span class="pixel-badge">PHASE 10 FULL TELEMETRY QUEUED</span>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="codex">Open Codex</button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+              Back to Main Menu
+            </button>
           </div>
-          <div class="dd-stat-row"><span>Highest Floor Reached</span><strong id="dd-stat-highest-floor" class="text-gold">0</strong></div>
-          <div class="dd-stat-row"><span>Total Runs</span><strong id="dd-stat-total-runs" class="text-gold">0</strong></div>
-          <div class="dd-stat-row"><span>Preferred Coding Mode</span><strong id="dd-stat-pref-mode" class="text-purple">APPRENTICE (BLOCKS)</strong></div>
-          <div class="dd-stat-row"><span>Monsters / Bosses / Challenges Solved</span><strong class="text-muted">Tracked once Combat &amp; Dungeon unlock (Phase 04–10)</strong></div>
+        </div>
+
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">General Statistics</h3>
+              <span class="pixel-badge pixel-badge--gold">CAREER</span>
+            </div>
+            <div class="dd-stat-row"><span>Total Playtime</span><strong id="dd-stat-playtime" class="text-gold">0s</strong></div>
+            <div class="dd-stat-row"><span>Total Runs</span><strong id="dd-stat-total-runs" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Victories / Defeats</span><strong id="dd-stat-win-loss" class="text-emerald">0 W · 0 L</strong></div>
+            <div class="dd-stat-row"><span>Highest Floor Reached</span><strong id="dd-stat-highest-floor" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Total Floors Completed</span><strong id="dd-stat-floors-done" class="text-cyan">0</strong></div>
+            <div class="dd-stat-row"><span>Preferred Coding Mode</span><strong id="dd-stat-pref-mode" class="text-purple">APPRENTICE (BLOCKS)</strong></div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Combat Statistics</h3>
+              <span class="pixel-badge pixel-badge--crimson">BATTLE</span>
+            </div>
+            <div class="dd-stat-row"><span>Monsters Defeated</span><strong id="dd-stat-monsters" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Elite Enemies Defeated</span><strong id="dd-stat-elites" class="text-purple">0</strong></div>
+            <div class="dd-stat-row"><span>Bosses Defeated</span><strong id="dd-stat-bosses" class="text-crimson">0</strong></div>
+            <div class="dd-stat-row"><span>Total Damage Dealt</span><strong id="dd-stat-dmg-dealt" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Total Damage Received</span><strong id="dd-stat-dmg-taken" class="text-crimson">0</strong></div>
+            <div class="dd-stat-row"><span>Total Healing Performed</span><strong id="dd-stat-healed" class="text-emerald">0</strong></div>
+          </article>
+
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Coding Statistics</h3>
+              <span class="pixel-badge pixel-badge--purple">CHALLENGES</span>
+            </div>
+            <div class="dd-stat-row"><span>Challenges Completed / Attempted</span><strong id="dd-stat-ch-done" class="text-emerald">0 / 0</strong></div>
+            <div class="dd-stat-row"><span>First-Attempt Successes</span><strong id="dd-stat-first-try" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Failed Attempts</span><strong id="dd-stat-failed" class="text-crimson">0</strong></div>
+            <div class="dd-stat-row"><span>Hints Used</span><strong id="dd-stat-hints" class="text-secondary">0</strong></div>
+            <div class="dd-stat-row"><span>Mode Usage</span><strong id="dd-stat-mode-usage" class="text-purple">Apprentice: 0 · Veteran: 0</strong></div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Collection Statistics</h3>
+              <span class="pixel-badge pixel-badge--emerald">DISCOVERY</span>
+            </div>
+            <div class="dd-stat-row"><span>Relics Discovered</span><strong id="dd-stat-relics" class="text-purple">0</strong></div>
+            <div class="dd-stat-row"><span>Equipment Discovered</span><strong id="dd-stat-equip" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Consumables Collected</span><strong id="dd-stat-consumables" class="text-emerald">0</strong></div>
+            <div class="dd-stat-row"><span>Lifetime Gold Collected</span><strong id="dd-stat-gold" class="text-gold">0 Gold</strong></div>
+          </article>
+        </div>
+
+        <article class="pixel-panel pixel-panel--gold" style="display: flex; flex-direction: column; gap: var(--dd-space-2);">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">Run History &amp; Personal Best</h3>
+            <span class="pixel-badge pixel-badge--gold">LAST 50 RUNS</span>
+          </div>
+          <div id="dd-history-best-run" class="dd-terminal-bar">Complete a dungeon run to establish your Personal Best record.</div>
+          <div id="dd-run-history-list" class="dd-unlock-list" style="max-height: 320px;"></div>
         </article>
       </section>
 
-      <!-- 9. CODEX -->
+      <!-- 9. CODEX (PHASE 14 — COMPLETE DISCOVERY CODEX) -->
       <section id="screen-codex" class="dd-screen" aria-labelledby="heading-codex" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-codex" class="dd-section-title" data-i18n="menuCodex">Codex</h2>
-          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
-            Back to Main Menu
-          </button>
+          <div class="dd-scale-controls">
+            <h2 id="heading-codex" class="dd-section-title" data-i18n="menuCodex">Codex</h2>
+            <span id="dd-codex-summary-badge" class="pixel-badge pixel-badge--gold">DISCOVERY OVERVIEW</span>
+          </div>
+          <div class="dd-scale-controls">
+            <input type="text" id="dd-codex-search" class="pixel-input" style="max-width: 200px;" placeholder="Search Codex..." aria-label="Search Codex entries" />
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+              Back to Main Menu
+            </button>
+          </div>
         </div>
-        <div class="dd-scale-controls">
+        <div class="dd-scale-controls" role="tablist" aria-label="Codex Sections">
+          <button type="button" class="pixel-btn pixel-btn--active" data-codex-cat="overview">Overview</button>
           <button type="button" class="pixel-btn" data-codex-cat="monsters">Monsters</button>
-          <button type="button" class="pixel-btn" data-codex-cat="bosses">Bosses</button>
           <button type="button" class="pixel-btn" data-codex-cat="items">Items</button>
-          <button type="button" class="pixel-btn" data-codex-cat="skills">Skills</button>
           <button type="button" class="pixel-btn" data-codex-cat="relics">Relics</button>
-          <button type="button" class="pixel-btn" data-codex-cat="concepts">Concepts</button>
+          <button type="button" class="pixel-btn" data-codex-cat="challenges">Coding Records</button>
           <button type="button" class="pixel-btn" data-codex-cat="achievements">Achievements</button>
+          <button type="button" class="pixel-btn" data-codex-cat="history">Run History</button>
+          <button type="button" class="pixel-btn" data-codex-cat="statistics">Statistics</button>
         </div>
         <article class="pixel-panel pixel-panel--purple">
-          <div class="dd-section-header">
-            <h3 id="dd-codex-title" class="dd-section-title">Monsters</h3>
-            <span id="dd-codex-phase" class="pixel-badge pixel-badge--purple">SCHEDULED: PHASE 07</span>
-          </div>
-          <p id="dd-codex-body" class="text-secondary" style="font-size: var(--dd-text-sm);"></p>
+          <div id="dd-codex-content" class="dd-unlock-list" style="max-height: 460px;"></div>
+          <!-- Preserved legacy text hooks -->
+          <span id="dd-codex-title" class="hidden"></span>
+          <span id="dd-codex-phase" class="hidden"></span>
+          <span id="dd-codex-body" class="hidden"></span>
         </article>
       </section>
 
@@ -1083,6 +1175,6 @@
 
   <div id="dd-toast-stack" class="dd-toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/main.js?v=12.2"></script>
+  <script type="module" src="./js/main.js?v=14.0"></script>
 </body>
 </html>
