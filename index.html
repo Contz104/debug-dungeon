@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-text-size="medium" data-animations="on" data-screen-shake="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -30,6 +30,7 @@
 </head>
 <body>
   <div class="dd-app">
+    <!-- Persistent Top Bar -->
     <header class="dd-header" role="banner">
       <div class="dd-header__inner">
         <div class="dd-brand">
@@ -39,253 +40,514 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">Starless Studio · CONTZ104 · Phase 01 Foundation</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.3.0</p>
             </div>
           </div>
-          <span class="pixel-badge pixel-badge--gold">v0.1.0</span>
+          <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
         </div>
 
-        <nav class="dd-nav" aria-label="Foundation Navigation">
-          <button type="button" class="pixel-btn" data-nav="overview">Overview</button>
-          <button type="button" class="pixel-btn" data-nav="design-system">Design System</button>
-          <button type="button" class="pixel-btn" data-nav="architecture">Architecture</button>
+        <nav class="dd-nav" aria-label="Game Quick Navigation">
+          <button type="button" class="pixel-btn" data-nav="main-menu">Menu</button>
+          <button type="button" class="pixel-btn" data-nav="mode-selection">Start Run</button>
+          <button type="button" class="pixel-btn" data-nav="player-profile">Profile</button>
+          <button type="button" class="pixel-btn" data-nav="settings">Settings</button>
         </nav>
       </div>
     </header>
 
     <main class="dd-stage" id="dd-stage" role="main">
-      <!-- SCREEN 1: FOUNDATION OVERVIEW -->
-      <section
-        id="screen-overview"
-        class="dd-screen"
-        aria-labelledby="heading-overview"
-      >
-        <div class="pixel-panel pixel-panel--gold dd-hero">
-          <div class="dd-hero__eyebrow">
-            <span class="pixel-badge pixel-badge--gold">PHASE 01 — PROJECT FOUNDATION</span>
-            <span class="pixel-badge pixel-badge--purple">ENDLESS CODING ROGUELIKE RPG</span>
-            <span class="pixel-badge pixel-badge--emerald">TEMPORARY FOUNDATION SCREEN</span>
+      <!-- 1. MAIN MENU -->
+      <section id="screen-main-menu" class="dd-screen" aria-labelledby="heading-main-menu">
+        <div class="dd-main-menu">
+          <div class="dd-menu-embers" aria-hidden="true">
+            <span class="dd-ember" style="left: 12%; top: 24%;"></span>
+            <span class="dd-ember dd-ember--purple" style="left: 84%; top: 18%;"></span>
+            <span class="dd-ember" style="left: 22%; top: 76%; animation-delay: 1.1s;"></span>
+            <span class="dd-ember dd-ember--purple" style="left: 78%; top: 68%; animation-delay: 1.9s;"></span>
+            <span class="dd-ember" style="left: 50%; top: 88%; animation-delay: 0.6s;"></span>
           </div>
-          <h2 id="heading-overview" class="dd-hero__heading">DEBUG DUNGEON</h2>
-          <p class="dd-hero__tagline">
-            EVERY ERROR HAS A SOURCE.<br />
-            EVERY SOURCE HAS A SOLUTION.
-          </p>
-          <p class="dd-hero__studio">STARLESS STUDIO</p>
-          <div class="dd-terminal-bar" role="status">
-            <span>
-              <span class="dd-terminal-prompt">[starless@debug-dungeon ~]$</span>
-              status --version=v0.1.0 --phase=01 --stack=html5-css3-esm-json
+
+          <div class="dd-menu-crest" aria-hidden="true">
+            <canvas id="dd-menu-crest-canvas" class="pixel-canvas" width="80" height="80"></canvas>
+          </div>
+
+          <div class="dd-menu-titles">
+            <h2 id="heading-main-menu" class="dd-menu-logo">DEBUG DUNGEON</h2>
+            <p class="dd-menu-subtitle" data-i18n="subtitle">ENDLESS CODING ROGUELIKE RPG</p>
+            <p class="dd-menu-tagline">
+              EVERY ERROR HAS A SOURCE. EVERY SOURCE HAS A SOLUTION.
+            </p>
+            <p class="dd-hero__studio">STARLESS STUDIO</p>
+          </div>
+
+          <div class="dd-menu-stack" role="navigation" aria-label="Main Menu Options">
+            <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="mode-selection" data-i18n="menuStartRun">
+              Start Run
+            </button>
+            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="player-profile" data-i18n="menuProfile">
+              Player Profile
+            </button>
+            <button type="button" class="pixel-btn" data-navigate="statistics" data-i18n="menuStatistics">
+              Statistics
+            </button>
+            <button type="button" class="pixel-btn" data-navigate="codex" data-i18n="menuCodex">
+              Codex
+            </button>
+            <button type="button" class="pixel-btn" data-navigate="settings" data-i18n="menuSettings">
+              Settings
+            </button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="credits" data-i18n="menuCredits">
+              Credits
+            </button>
+          </div>
+
+          <div class="dd-menu-status-strip">
+            <span>Adventurer: <strong id="dd-menu-player-name" class="text-gold">Adventurer</strong></span>
+            <span>Mode: <strong id="dd-menu-mode-badge" class="text-purple">APPRENTICE (BLOCKS)</strong></span>
+            <span>Best: <strong id="dd-menu-highest-floor" class="text-emerald">Floor 0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CODING MODE SELECTION -->
+      <section id="screen-mode-selection" class="dd-screen" aria-labelledby="heading-mode-selection" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-mode-selection" class="dd-section-title" data-i18n="modeTitle">Select Coding Mode</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
+
+        <div class="dd-terminal-bar">
+          <span data-i18n="modeFairness">
+            FAIRNESS GUARANTEE: Both modes share identical challenges, monsters, combat math, rewards, and endless floor scaling. Only the coding interface differs.
+          </span>
+        </div>
+
+        <div class="dd-mode-grid">
+          <!-- Apprentice Mode Card -->
+          <article id="dd-card-apprentice" class="dd-mode-card">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">APPRENTICE MODE</h3>
+              <span class="pixel-badge pixel-badge--gold">VISUAL BLOCKS</span>
+            </div>
+            <p class="text-secondary" style="font-size: var(--dd-text-sm);">
+              Beginner-friendly Scratch-inspired visual block coding. Drag and drop logic, loop, variable, and combat blocks without worrying about syntax typos.
+            </p>
+            <ul class="dd-feature-list">
+              <li>Visual Block Coding workspace</li>
+              <li>Drag-and-drop programming controls</li>
+              <li>Variables, Operators, If/Else, Loops, Functions &amp; Combat blocks</li>
+              <li>Compiles to the exact same safe interpreter as Veteran Mode</li>
+            </ul>
+            <div class="dd-block-preview" aria-label="Apprentice visual block preview">
+              <span class="dd-block-chip dd-block-chip--loop">REPEAT 3 TIMES</span>
+              <span class="dd-block-chip dd-block-chip--combat">ATTACK MONSTER</span>
+            </div>
+            <button type="button" class="pixel-btn pixel-btn--gold" data-select-mode="apprentice">
+              Select Apprentice Mode
+            </button>
+          </article>
+
+          <!-- Veteran Mode Card -->
+          <article id="dd-card-veteran" class="dd-mode-card">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">VETERAN MODE</h3>
+              <span class="pixel-badge pixel-badge--purple">CODE EDITOR</span>
+            </div>
+            <p class="text-secondary" style="font-size: var(--dd-text-sm);">
+              Real Python-style restricted code editor for experienced programmers who prefer typing logic directly with line numbers and console output.
+            </p>
+            <ul class="dd-feature-list">
+              <li>Real code editor with Python-style syntax</li>
+              <li>Line numbers, indentation &amp; syntax highlighting</li>
+              <li>Clear syntax/runtime error display &amp; output console</li>
+              <li>Zero damage or reward bias — identical game balance</li>
+            </ul>
+            <pre class="dd-code-snippet" aria-label="Veteran Python code preview">1 | <span style="color: var(--dd-syntax-keyword);">for</span> i <span style="color: var(--dd-syntax-keyword);">in</span> <span style="color: var(--dd-syntax-func);">range</span>(<span style="color: var(--dd-syntax-number);">3</span>):
+2 |     <span style="color: var(--dd-syntax-func);">attack</span>()</pre>
+            <button type="button" class="pixel-btn pixel-btn--purple" data-select-mode="veteran">
+              Select Veteran Mode
+            </button>
+          </article>
+        </div>
+
+        <article class="pixel-panel pixel-panel--gold">
+          <div class="dd-screen-bar">
+            <span class="font-mono" style="font-size: var(--dd-text-sm);">
+              Active Selection: <strong id="dd-selected-mode-readout" class="text-gold">APPRENTICE (BLOCKS)</strong>
             </span>
-            <span class="text-emerald">FOUNDATION READY</span>
-          </div>
-          <p class="text-secondary">
-            Temporary Phase 01 foundation verification screen (not the final Main Menu). Core ES
-            modules, Dark Fantasy + Programming Terminal design tokens, nearest-neighbor pixel
-            rendering, Starless Sprite Forge metadata schema, and mobile-first responsive layouts
-            are active with zero fake gameplay mockups.
-          </p>
-          <div class="dd-hero__actions">
-            <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="design-system">
-              Inspect Design System
-            </button>
-            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="architecture">
-              Inspect Architecture &amp; Sprite Forge
-            </button>
-            <button type="button" class="pixel-btn" id="dd-btn-emit-ping">
-              Test EventBus Ping
+            <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-enter-dungeon" data-i18n="enterDungeon">
+              Prepare Run &amp; Enter Dungeon
             </button>
           </div>
-        </div>
-
-        <article class="pixel-panel">
-          <div class="dd-section-header">
-            <h3 class="dd-section-title">Responsive Layout Preview</h3>
-            <span id="dd-layout-mode-badge" class="pixel-badge pixel-badge--gold">LIVE BREAKPOINT</span>
-          </div>
-          <p class="text-secondary" style="font-size: var(--dd-text-sm);">
-            Resize the browser window (mobile &lt;640px, tablet ≥640px, laptop ≥1024px, desktop ≥1280px) to verify adaptive columns and zero horizontal overflow.
-          </p>
-          <div class="dd-layout-preview" aria-label="Responsive grid preview">
-            <div class="dd-layout-slot">
-              <strong>SLOT 01 · DUNGEON VIEWPORT</strong>
-              <span>1-col Mobile · 2-col Tablet · 3-col Desktop</span>
-            </div>
-            <div class="dd-layout-slot">
-              <strong>SLOT 02 · CODING WORKSPACE</strong>
-              <span>Touch targets ≥ 44px · No hover-only UI</span>
-            </div>
-            <div class="dd-layout-slot">
-              <strong>SLOT 03 · COMBAT LOG &amp; STATUS</strong>
-              <span>Safe-area insets ready for Android APK</span>
-            </div>
-          </div>
-        </article>
-
-        <div class="dd-grid dd-grid--3">
-          <article class="pixel-panel">
-            <div class="dd-section-header">
-              <h3 class="dd-section-title">Viewport Telemetry</h3>
-              <span class="pixel-badge pixel-badge--emerald">LIVE</span>
-            </div>
-            <p class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
-              Breakpoint: <strong id="dd-viewport-bp" class="text-gold">--</strong><br />
-              Width: <strong id="dd-viewport-width" class="text-gold">--</strong><br />
-              Pixel Ratio: <strong id="dd-viewport-dpr" class="text-purple">--</strong>
-            </p>
-          </article>
-
-          <article class="pixel-panel">
-            <div class="dd-section-header">
-              <h3 class="dd-section-title">Baseline Adventurer</h3>
-              <span class="pixel-badge">CONFIG LOCKED</span>
-            </div>
-            <p id="dd-baseline-stats" class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
-              --
-            </p>
-            <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: 8px;">
-              Fairness invariant: Apprentice &amp; Veteran modes share identical combat, monsters, and rewards.
-            </p>
-          </article>
-
-          <article class="pixel-panel">
-            <div class="dd-section-header">
-              <h3 class="dd-section-title">Interpreter Sandbox</h3>
-              <span class="pixel-badge pixel-badge--crimson">NO EVAL</span>
-            </div>
-            <p id="dd-security-limits" class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
-              --
-            </p>
-            <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: 8px;">
-              Security budgets defined in <code>js/core/config.js</code> for Phase 05–06 shared interpreter.
-            </p>
-          </article>
-        </div>
-
-        <article class="pixel-panel">
-          <div class="dd-section-header">
-            <h3 class="dd-section-title">Core EventBus Diagnostic Log</h3>
-            <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-btn-reset-state">
-              Reset Foundation State
-            </button>
-          </div>
-          <div id="dd-event-log" class="dd-log-box" aria-live="polite"></div>
         </article>
       </section>
 
-      <!-- SCREEN 2: DESIGN SYSTEM & PIXEL FOUNDATION -->
-      <section
-        id="screen-design-system"
-        class="dd-screen"
-        aria-labelledby="heading-design"
-        aria-hidden="true"
-      >
-        <article class="pixel-panel pixel-panel--gold">
-          <div class="dd-section-header">
-            <h2 id="heading-design" class="dd-section-title">Dark Fantasy Pixel Color Identity</h2>
-            <span class="pixel-badge pixel-badge--gold">OBSIDIAN · GOLD · MYSTIC PURPLE</span>
-          </div>
-          <div id="dd-palette-grid" class="dd-swatch-grid"></div>
-        </article>
+      <!-- 3. PLAYER PROFILE -->
+      <section id="screen-player-profile" class="dd-screen" aria-labelledby="heading-profile" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-profile" class="dd-section-title" data-i18n="profileTitle">Player Profile</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
 
-        <div class="dd-grid dd-grid--2">
-          <article class="pixel-panel pixel-panel--purple">
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
             <div class="dd-section-header">
-              <h3 class="dd-section-title">Nearest-Neighbor Pixel Renderer</h3>
-              <span id="dd-pixel-scale-label" class="pixel-badge pixel-badge--purple">6x</span>
-            </div>
-            <div id="dd-pixel-viewport" class="dd-pixel-viewport dd-pixel-viewport--checker">
-              <canvas id="dd-pixel-preview-canvas" class="pixel-canvas" aria-label="Original Debug Dungeon Pixel Crest"></canvas>
-            </div>
-            <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
-              <button type="button" class="pixel-btn" data-scale="2">2x</button>
-              <button type="button" class="pixel-btn" data-scale="4">4x</button>
-              <button type="button" class="pixel-btn" data-scale="6">6x</button>
-              <button type="button" class="pixel-btn" data-scale="8">8x</button>
-              <button type="button" class="pixel-btn" data-backdrop="checker">Checker</button>
-              <button type="button" class="pixel-btn" data-backdrop="dark">Obsidian</button>
-              <button type="button" class="pixel-btn" data-backdrop="light">Light</button>
-            </div>
-          </article>
-
-          <article class="pixel-panel">
-            <div class="dd-section-header">
-              <h3 class="dd-section-title">UI Primitives &amp; Rarity Tokens</h3>
-              <span class="pixel-badge">TOUCH-READY ≥ 44PX</span>
+              <h3 class="dd-section-title">Adventurer Identity</h3>
+              <span id="dd-prof-level" class="pixel-badge pixel-badge--gold">Lv. 1</span>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: var(--dd-space-4);">
-              <div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                  <span class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">Sample HP Bar Primitive</span>
-                  <span id="dd-sample-hp-label" class="font-mono text-gold" style="font-size: var(--dd-text-xs);">100 / 100 HP</span>
-                </div>
-                <div class="pixel-bar" role="progressbar" aria-label="Sample HP Bar">
-                  <div id="dd-sample-hp-fill" class="pixel-bar__fill" style="width: 100%;"></div>
-                </div>
-                <div class="dd-scale-controls" style="margin-top: var(--dd-space-2);">
-                  <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-sample-dmg">-20 HP</button>
-                  <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-sample-heal">+20 HP</button>
-                </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--dd-space-4); align-items: center;">
+              <div class="dd-portrait-frame">
+                <canvas id="dd-profile-portrait" class="pixel-canvas" width="80" height="80" aria-label="Character Portrait"></canvas>
               </div>
-
-              <div>
+              <div style="flex: 1; min-width: 180px;">
                 <p class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">
-                  Roguelike Rarity Badges
+                  SELECT PIXEL PORTRAIT (PLACEHOLDER ARCHETYPES)
                 </p>
                 <div class="dd-scale-controls">
-                  <span class="pixel-badge rarity-common">Common</span>
-                  <span class="pixel-badge rarity-uncommon">Uncommon</span>
-                  <span class="pixel-badge rarity-rare">Rare</span>
-                  <span class="pixel-badge rarity-epic">Epic</span>
-                  <span class="pixel-badge rarity-legendary">Legendary</span>
+                  <button type="button" class="pixel-btn" data-portrait-id="arcane-knight">Arcane Knight</button>
+                  <button type="button" class="pixel-btn" data-portrait-id="shadow-coder">Shadow Coder</button>
+                  <button type="button" class="pixel-btn" data-portrait-id="gold-sentinel">Gold Sentinel</button>
                 </div>
               </div>
+            </div>
+
+            <div style="margin-top: var(--dd-space-4); display: flex; flex-direction: column; gap: var(--dd-space-3);">
+              <div>
+                <label for="dd-profile-name-input" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); display: block; margin-bottom: 6px;">
+                  PLAYER NAME
+                </label>
+                <input type="text" id="dd-profile-name-input" class="pixel-input" maxlength="24" value="Adventurer" />
+              </div>
+
+              <div>
+                <label for="dd-profile-mode-select" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); display: block; margin-bottom: 6px;">
+                  PREFERRED CODING MODE
+                </label>
+                <select id="dd-profile-mode-select" class="pixel-select">
+                  <option value="apprentice">Apprentice Mode (Visual Blocks)</option>
+                  <option value="veteran">Veteran Mode (Python-Style Editor)</option>
+                </select>
+              </div>
+
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-save-profile" data-i18n="profileSave">
+                Save Profile
+              </button>
+            </div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Career &amp; Baseline Stats</h3>
+              <span class="pixel-badge pixel-badge--purple">PROGRESSION READY</span>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Total Runs</span>
+              <strong id="dd-prof-runs" class="text-gold">0</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Highest Floor</span>
+              <strong id="dd-prof-floor" class="text-emerald">Floor 0</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Preferred Coding Mode</span>
+              <strong id="dd-prof-mode" class="text-purple">APPRENTICE (BLOCKS)</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Run Starting Baseline</span>
+              <strong id="dd-prof-base-stats" class="text-gold">HP 100 · ATK 10 · DEF 5 · CRIT 5%</strong>
+            </div>
+            <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: var(--dd-space-3);">
+              Every run begins with equal baseline stats, Basic Weapon, and Basic Attack. Permanent cosmetics, Codex entries, and achievements never break roguelike balance.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. DUNGEON (DEVELOPMENT PLACEHOLDER — RUN PREPARATION STATE) -->
+      <section id="screen-dungeon" class="dd-screen" aria-labelledby="heading-dungeon" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-dungeon" class="dd-section-title">Dungeon — Run Preparation</h2>
+          <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-abandon-run">
+            End Preview &amp; Main Menu
+          </button>
+        </div>
+
+        <div class="dd-placeholder-banner">
+          DEVELOPMENT PLACEHOLDER (PHASE 03): Run state is initialized cleanly in GameStateStore. Endless Dungeon generation, Turn-Based Combat, and Coding Engines arrive in Phases 04–09.
+        </div>
+
+        <div class="dd-grid dd-grid--2">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Prepared Run State</h3>
+              <span id="dd-dungeon-status" class="pixel-badge pixel-badge--gold">PREPARING</span>
+            </div>
+            <div class="dd-stat-row"><span>Run ID</span><strong id="dd-dungeon-run-id" class="text-gold">--</strong></div>
+            <div class="dd-stat-row"><span>Current Floor</span><strong id="dd-dungeon-floor" class="text-emerald">Floor 1</strong></div>
+            <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-dungeon-mode" class="text-purple">--</strong></div>
+            <div class="dd-stat-row"><span>Player HP</span><strong id="dd-dungeon-hp" class="text-crimson">100 / 100 HP</strong></div>
+            <div class="dd-stat-row"><span>Combat Baseline</span><strong id="dd-dungeon-stats" class="text-gold">--</strong></div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Inspect Gameplay Screen Placeholders</h3>
+            </div>
+            <p class="text-secondary" style="font-size: var(--dd-text-sm); margin-bottom: var(--dd-space-3);">
+              Verify modular screen routing across all reserved gameplay screens:
+            </p>
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="combat">Combat Screen</button>
+              <button type="button" class="pixel-btn" data-navigate="inventory">Inventory Screen</button>
+              <button type="button" class="pixel-btn" data-navigate="reward">Reward Screen</button>
+              <button type="button" class="pixel-btn" data-navigate="run-summary">Run Summary</button>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- SCREEN 3: ARCHITECTURE & ROADMAP -->
-      <section
-        id="screen-architecture"
-        class="dd-screen"
-        aria-labelledby="heading-architecture"
-        aria-hidden="true"
-      >
+      <!-- 5. COMBAT (DEVELOPMENT PLACEHOLDER) -->
+      <section id="screen-combat" class="dd-screen" aria-labelledby="heading-combat" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-combat" class="dd-section-title">Combat Arena</h2>
+          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+        </div>
+        <div class="dd-placeholder-banner">
+          DEVELOPMENT PLACEHOLDER (PHASE 04–06): Turn-based programming combat, monster turns, restricted Python interpreter (Veteran), and visual block engine (Apprentice) are not yet implemented.
+        </div>
+        <article class="pixel-panel">
+          <div class="dd-stat-row"><span>Selected Coding Mode</span><strong id="dd-combat-mode-readout" class="text-purple">--</strong></div>
+          <div class="dd-stat-row"><span>Player HP</span><strong id="dd-combat-hp-readout" class="text-crimson">100 / 100 HP</strong></div>
+          <div class="dd-stat-row"><span>Current Monster Slot</span><strong class="text-muted">null (Phase 04/07)</strong></div>
+          <div class="dd-stat-row"><span>Current Challenge Slot</span><strong class="text-muted">null (Phase 05/07)</strong></div>
+        </article>
+      </section>
+
+      <!-- 6. REWARD (DEVELOPMENT PLACEHOLDER) -->
+      <section id="screen-reward" class="dd-screen" aria-labelledby="heading-reward" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-reward" class="dd-section-title">Roguelike Rewards</h2>
+          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+        </div>
+        <div class="dd-placeholder-banner">
+          DEVELOPMENT PLACEHOLDER (PHASE 08): Post-victory selection of 3–4 unique randomized Weapons, Armor, Accessories, Consumables, Skills, and Relics across 5 rarity tiers will mount here.
+        </div>
+      </section>
+
+      <!-- 7. INVENTORY (DEVELOPMENT PLACEHOLDER WITH LIVE STATE) -->
+      <section id="screen-inventory" class="dd-screen" aria-labelledby="heading-inventory" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-inventory" class="dd-section-title">Inventory &amp; Equipment</h2>
+          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+        </div>
+        <div class="dd-placeholder-banner">
+          DEVELOPMENT PLACEHOLDER (PHASE 08): Displaying live starting equipment &amp; skills stored in GameStateStore.
+        </div>
+        <article class="pixel-panel">
+          <div class="dd-stat-row"><span>Weapon Slot</span><strong id="dd-inv-weapon" class="text-gold">Basic Weapon</strong></div>
+          <div class="dd-stat-row"><span>Armor Slot</span><strong id="dd-inv-armor" class="text-muted">Empty Slot</strong></div>
+          <div class="dd-stat-row"><span>Accessory Slot</span><strong id="dd-inv-accessory" class="text-muted">Empty Slot</strong></div>
+          <div class="dd-stat-row"><span>Active Skills</span><strong id="dd-inv-skills" class="text-purple">Basic Attack</strong></div>
+        </article>
+      </section>
+
+      <!-- 8. STATISTICS -->
+      <section id="screen-statistics" class="dd-screen" aria-labelledby="heading-statistics" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-statistics" class="dd-section-title" data-i18n="menuStatistics">Statistics</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
         <article class="pixel-panel pixel-panel--gold">
           <div class="dd-section-header">
-            <h2 id="heading-architecture" class="dd-section-title">Shared Coding &amp; Modular Pipeline</h2>
-            <span class="pixel-badge pixel-badge--purple">ES MODULES · JSON</span>
+            <h3 class="dd-section-title">Personal Records</h3>
+            <span class="pixel-badge">PHASE 10 FULL TELEMETRY QUEUED</span>
           </div>
-          <pre class="dd-code-surface" style="padding: var(--dd-space-3); color: var(--dd-gold-300);">Player Input (Apprentice Visual Blocks | Veteran Python-Style Code)
-  -&gt; Mode-Specific Editor (js/visual-editor/ | js/coding-engine/)
-  -&gt; Shared Program Representation (AST / IR)
-  -&gt; Restricted Safe Interpreter (No eval / No Function)
-  -&gt; Test Case Validator
-  -&gt; Turn-Based Combat Engine (js/combat/)
-  -&gt; Battle Result &amp; Roguelike Rewards (js/rewards/)</pre>
+          <div class="dd-stat-row"><span>Highest Floor Reached</span><strong id="dd-stat-highest-floor" class="text-gold">0</strong></div>
+          <div class="dd-stat-row"><span>Total Runs</span><strong id="dd-stat-total-runs" class="text-gold">0</strong></div>
+          <div class="dd-stat-row"><span>Preferred Coding Mode</span><strong id="dd-stat-pref-mode" class="text-purple">APPRENTICE (BLOCKS)</strong></div>
+          <div class="dd-stat-row"><span>Monsters / Bosses / Challenges Solved</span><strong class="text-muted">Tracked once Combat &amp; Dungeon unlock (Phase 04–10)</strong></div>
         </article>
+      </section>
 
+      <!-- 9. CODEX -->
+      <section id="screen-codex" class="dd-screen" aria-labelledby="heading-codex" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-codex" class="dd-section-title" data-i18n="menuCodex">Codex</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
+        <div class="dd-scale-controls">
+          <button type="button" class="pixel-btn" data-codex-cat="monsters">Monsters</button>
+          <button type="button" class="pixel-btn" data-codex-cat="bosses">Bosses</button>
+          <button type="button" class="pixel-btn" data-codex-cat="items">Items</button>
+          <button type="button" class="pixel-btn" data-codex-cat="skills">Skills</button>
+          <button type="button" class="pixel-btn" data-codex-cat="relics">Relics</button>
+          <button type="button" class="pixel-btn" data-codex-cat="concepts">Concepts</button>
+          <button type="button" class="pixel-btn" data-codex-cat="achievements">Achievements</button>
+        </div>
         <article class="pixel-panel pixel-panel--purple">
           <div class="dd-section-header">
-            <h3 class="dd-section-title">Starless Sprite Forge — Phase 02 Asset Studio</h3>
-            <span id="dd-sf-schema-status" class="pixel-badge pixel-badge--emerald">SCHEMA VALID</span>
+            <h3 id="dd-codex-title" class="dd-section-title">Monsters</h3>
+            <span id="dd-codex-phase" class="pixel-badge pixel-badge--purple">SCHEDULED: PHASE 07</span>
           </div>
-          <p id="dd-sf-summary" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: var(--dd-space-3);">
-            --
-          </p>
-          <a href="./tools/sprite-forge/index.html" class="pixel-btn pixel-btn--purple">
-            Open STARLESS SPRITE FORGE
-          </a>
+          <p id="dd-codex-body" class="text-secondary" style="font-size: var(--dd-text-sm);"></p>
         </article>
+      </section>
 
-        <article class="pixel-panel">
-          <div class="dd-section-header">
-            <h3 class="dd-section-title">Development Roadmap (Phases 01–11)</h3>
-            <span class="pixel-badge pixel-badge--gold">PHASE 01 ACTIVE</span>
+      <!-- 10. SETTINGS -->
+      <section id="screen-settings" class="dd-screen" aria-labelledby="heading-settings" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-settings" class="dd-section-title" data-i18n="settingsTitle">Game Settings</h2>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-reset-settings" data-i18n="settingsReset">
+              Reset to Defaults
+            </button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+              Back to Main Menu
+            </button>
           </div>
-          <div id="dd-roadmap-list" class="dd-phase-list"></div>
+        </div>
+
+        <div class="dd-settings-grid">
+          <!-- Audio -->
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Audio</h3>
+              <span class="pixel-badge">PERSISTED</span>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-master-vol">Master Volume</label>
+                <strong id="dd-set-master-val" class="text-gold">80%</strong>
+              </div>
+              <input type="range" id="dd-set-master-vol" min="0" max="100" value="80" />
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-music-vol">Music Volume</label>
+                <strong id="dd-set-music-val" class="text-gold">70%</strong>
+              </div>
+              <input type="range" id="dd-set-music-vol" min="0" max="100" value="70" />
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-sfx-vol">Sound Effects Volume</label>
+                <strong id="dd-set-sfx-val" class="text-gold">85%</strong>
+              </div>
+              <input type="range" id="dd-set-sfx-vol" min="0" max="100" value="85" />
+            </div>
+          </article>
+
+          <!-- Display -->
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Display</h3>
+              <span class="pixel-badge pixel-badge--emerald">LIVE EFFECT</span>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-animations">Interface &amp; Backdrop Animations</label>
+                <input type="checkbox" id="dd-set-animations" checked style="width: 24px; height: 24px;" />
+              </div>
+              <span class="text-muted" style="font-size: var(--dd-text-xs);">Disables floating embers, pulse glow, and UI transitions immediately.</span>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-screen-shake">Combat Screen Shake</label>
+                <input type="checkbox" id="dd-set-screen-shake" checked style="width: 24px; height: 24px;" />
+              </div>
+              <span class="text-muted" style="font-size: var(--dd-text-xs);">Stored as live DOM attribute <code>data-screen-shake</code> for Phase 04 combat feedback.</span>
+            </div>
+          </article>
+
+          <!-- Gameplay -->
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Gameplay</h3>
+              <span class="pixel-badge pixel-badge--emerald">LIVE EFFECT</span>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-language">Language Selection</label>
+              </div>
+              <select id="dd-set-language" class="pixel-select">
+                <option value="en">English</option>
+                <option value="ms">Bahasa Melayu</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- Accessibility -->
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Accessibility</h3>
+              <span class="pixel-badge pixel-badge--emerald">LIVE EFFECT</span>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-text-size">Text Size</label>
+              </div>
+              <select id="dd-set-text-size" class="pixel-select">
+                <option value="small">Small (14px base)</option>
+                <option value="medium" selected>Medium (16px base)</option>
+                <option value="large">Large (18px base)</option>
+              </select>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 11. RUN SUMMARY (DEVELOPMENT PLACEHOLDER) -->
+      <section id="screen-run-summary" class="dd-screen" aria-labelledby="heading-run-summary" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-run-summary" class="dd-section-title">Run Summary</h2>
+          <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
+        <div class="dd-placeholder-banner">
+          DEVELOPMENT PLACEHOLDER (PHASE 09): End-of-run statistics, final floor, challenges solved, items collected, and duration summary will render here upon defeat.
+        </div>
+        <article class="pixel-panel">
+          <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-summary-mode" class="text-purple">--</strong></div>
+          <div class="dd-stat-row"><span>Current Floor</span><strong id="dd-summary-floor" class="text-gold">Floor 0</strong></div>
+          <div class="dd-stat-row"><span>Run Status</span><strong id="dd-summary-status" class="text-emerald">IDLE</strong></div>
+        </article>
+      </section>
+
+      <!-- 12. CREDITS -->
+      <section id="screen-credits" class="dd-screen" aria-labelledby="heading-credits" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <h2 id="heading-credits" class="dd-section-title" data-i18n="menuCredits">Credits</h2>
+          <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+            Back to Main Menu
+          </button>
+        </div>
+        <article class="pixel-panel pixel-panel--gold">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">DEBUG DUNGEON</h3>
+            <span class="pixel-badge pixel-badge--gold">STARLESS STUDIO</span>
+          </div>
+          <div class="dd-stat-row"><span>Lead Developer</span><strong class="text-gold">CONTZ104</strong></div>
+          <div class="dd-stat-row"><span>Studio</span><strong class="text-gold">Starless Studio</strong></div>
+          <div class="dd-stat-row"><span>Engine</span><strong class="text-purple">Custom Vanilla JS ES Modules Engine</strong></div>
+          <div class="dd-stat-row"><span>Asset Pipeline</span><strong class="text-purple">STARLESS SPRITE FORGE (Original Tool)</strong></div>
+          <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: var(--dd-space-3);">
+            Original code and pixel art by Starless Studio. Optional Google Fonts (Press Start 2P &amp; JetBrains Mono) used under SIL OFL 1.1; see THIRD_PARTY_NOTICES.md.
+          </p>
+          <div class="dd-scale-controls" style="margin-top: var(--dd-space-4);">
+            <a href="./tools/sprite-forge/index.html" class="pixel-btn pixel-btn--purple">
+              Developer Tool: STARLESS SPRITE FORGE
+            </a>
+          </div>
         </article>
       </section>
     </main>

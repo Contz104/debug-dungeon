@@ -225,6 +225,8 @@ test('ScreenManager switches active screens and updates ARIA attributes', () => 
 test('HTML references, manifest JSON, and button wiring are valid and complete', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const mainJs = fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8');
+  const controllerJs = fs.readFileSync(path.join(ROOT, 'js/ui/gameController.js'), 'utf8');
+  const wiredJs = `${mainJs}\n${controllerJs}`;
   const manifestRaw = fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8');
   const manifest = JSON.parse(manifestRaw);
 
@@ -242,13 +244,13 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
     );
   }
 
-  // Verify every button in index.html has a known handler attribute or ID wired in main.js
+  // Verify every button in index.html has a known handler attribute or ID wired in JS
   const buttonTags = [...html.matchAll(/<button\b([^>]*)>/g)].map((m) => m[1]);
   assert.ok(buttonTags.length >= 10);
   for (const attrs of buttonTags) {
-    const hasWiredData = /data-(?:nav|navigate|scale|backdrop)="[^"]+"/.test(attrs);
+    const hasWiredData = /data-(?:nav|navigate|scale|backdrop|select-mode|portrait-id|codex-cat)="[^"]+"/.test(attrs);
     const idMatch = attrs.match(/id="([^"]+)"/);
-    const hasWiredId = idMatch ? mainJs.includes(idMatch[1]) : false;
+    const hasWiredId = idMatch ? wiredJs.includes(idMatch[1]) : false;
     assert.equal(
       hasWiredData || hasWiredId,
       true,
@@ -256,19 +258,17 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
     );
   }
 
-  // Verify temporary foundation screen branding & responsive preview exist
+  // Verify core Starless Studio branding persists in main application shell
   for (const requiredText of [
     'DEBUG DUNGEON',
     'EVERY ERROR HAS A SOURCE.',
     'EVERY SOURCE HAS A SOLUTION.',
     'STARLESS STUDIO',
-    'v0.1.0',
-    'Responsive Layout Preview',
   ]) {
     assert.equal(
       html.includes(requiredText),
       true,
-      `Expected foundation screen text missing: ${requiredText}`
+      `Expected core branding text missing: ${requiredText}`
     );
   }
 });

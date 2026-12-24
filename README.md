@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 ```
 
 ---
@@ -181,8 +181,8 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs
 ## 7. Planned Game Systems & Phase Status
 
 - **Phase 01 — Project Foundation:** Complete.
-- **Phase 02 — STARLESS SPRITE FORGE Foundation:** Complete (v0.2.0), awaiting developer confirmation before starting Phase 03.
-- **Phase 03 — Main Menu & Character System:** Queued.
+- **Phase 02 — STARLESS SPRITE FORGE Foundation:** Complete.
+- **Phase 03 — Main Game Foundation & Navigation:** Complete (v0.3.0), awaiting developer confirmation before starting Phase 04.
 - **Phase 04 — Combat Engine:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
