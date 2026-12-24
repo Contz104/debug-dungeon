@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "bossSchedule": {
+    "bossInterval": 10,
+    "miniBossInterval": 5,
+    "eliteMinFloor": 3,
+    "specialMinFloor": 2,
+    "specialBossFloors": {}
+  },
+  "encounterTables": {
+    "early": {
+      "maxFloor": 2,
+      "weights": { "normal": 80, "elite": 0, "special": 20 }
+    },
+    "standard": {
+      "maxFloor": 9,
+      "weights": { "normal": 56, "elite": 24, "special": 20 }
+    },
+    "deep": {
+      "maxFloor": null,
+      "weights": { "normal": 45, "elite": 35, "special": 20 }
+    }
+  },
+  "scaling": {
+    "hpPerFloor": 0.14,
+    "attackPerFloor": 0.08,
+    "defensePerFloor": 0.06,
+    "eliteExtraMultiplier": 1.12,
+    "bossExtraMultiplier": 1.18,
+    "maxSafeHp": 1000000,
+    "maxSafeStat": 50000
+  },
+  "environmentSpanFloors": 5
+}

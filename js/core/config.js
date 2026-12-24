@@ -8,8 +8,8 @@ export const APP_META = Object.freeze({
   studio: 'Starless Studio',
   developer: 'CONTZ104',
   tagline: 'Every Error Has a Source. Every Source Has a Solution.',
-  version: '0.7.0',
-  phase: 'PHASE 07 — ELITE ENEMIES & BOSS BATTLE SYSTEM',
+  version: '0.8.0',
+  phase: 'PHASE 08 — ENDLESS DUNGEON GENERATION & PROGRESSION',
   saveSchemaVersion: 1,
 });
 
@@ -71,7 +71,7 @@ export const ROADMAP_PHASES = Object.freeze([
   { id: '05', name: 'Turn-Based Combat System Foundation', status: 'done', summary: 'Player/monster combat stats, damage/crit/defend/heal engine, basic AI, CombatManager, UI & bounded log.' },
   { id: '06', name: 'Loot, Relics & Reward System', status: 'done', summary: '6 rarity tiers (incl. Mythic), 19 relics, items, gold/resources, configurable tables & Victory Reward UI.' },
   { id: '07', name: 'Elite Enemies & Boss Battle System', status: 'done', summary: '5 Elites, 3 Mini Bosses, 3 multi-phase Bosses, 6-category ability framework, Boss Intro & Boss Relics.' },
-  { id: '08', name: 'Roguelike Reward System', status: 'pending', summary: '3-4 unique randomized rewards, rarity tiers, inventory, equipment, skills & relics.' },
+  { id: '08', name: 'Endless Dungeon Generation & Progression', status: 'done', summary: 'Unlimited floors, seeded PRNG, 6 environments, Boss scheduling, smooth scaling, special encounters & RunState.' },
   { id: '09', name: 'Endless Dungeon System', status: 'pending', summary: 'Endless floor scaling, bosses every 10 floors, run termination & Run Summary.' },
   { id: '10', name: 'Save, Statistics & Polish', status: 'pending', summary: 'Versioned LocalStorage save, statistics, Codex, achievements, settings & original audio.' },
   { id: '11', name: 'Testing & Website Release', status: 'pending', summary: 'Cross-mode fairness testing, mobile/desktop QA, optimization & production build verification.' },

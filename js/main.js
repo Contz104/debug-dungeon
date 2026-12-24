@@ -19,6 +19,7 @@ import { ScreenManager } from './ui/screenManager.js';
 import { GameController } from './ui/gameController.js';
 import { CombatController } from './combat/combat-controller.js';
 import { RewardManager, RewardSelectionController } from './rewards/index.js';
+import { RunManager, DungeonManagerController } from './dungeon/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -50,11 +51,32 @@ const combatController = new CombatController({
   settingsManager,
 });
 
+const runManager = new RunManager({
+  eventBus,
+  encounterCatalog: combatController.encounterCatalog,
+  rewardManager,
+  profileStore,
+});
+combatController.runManager = runManager;
+
 const rewardController = new RewardSelectionController({
   eventBus,
   rewardManager,
   gameState,
   screenManager,
+});
+
+const dungeonController = new DungeonManagerController({
+  eventBus,
+  runManager,
+  combatController,
+  gameState,
+  profileStore,
+  screenManager,
+});
+
+eventBus.on('dungeon:request-new-run', () => {
+  dungeonController.startNewEndlessRun();
 });
 
 function bootstrap() {
@@ -70,6 +92,7 @@ function bootstrap() {
 
   rewardController.init();
   combatController.init();
+  dungeonController.init();
   controller.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
 }
@@ -92,5 +115,7 @@ export {
   combatController,
   rewardManager,
   rewardController,
+  runManager,
+  dungeonController,
   bootstrap,
 };

@@ -228,7 +228,8 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
   const controllerJs = fs.readFileSync(path.join(ROOT, 'js/ui/gameController.js'), 'utf8');
   const combatControllerJs = fs.readFileSync(path.join(ROOT, 'js/combat/combat-controller.js'), 'utf8');
   const bossIntroJs = fs.readFileSync(path.join(ROOT, 'js/monsters/boss-introduction.js'), 'utf8');
-  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}`;
+  const dungeonMgrJs = fs.readFileSync(path.join(ROOT, 'js/dungeon/dungeon-manager.js'), 'utf8');
+  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}\n${dungeonMgrJs}`;
   const manifestRaw = fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8');
   const manifest = JSON.parse(manifestRaw);
 

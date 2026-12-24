@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs
 ```
 
 ---
@@ -187,8 +187,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 04 — Coding Challenge Engine Foundation:** Complete.
 - **Phase 05 — Turn-Based Combat System Foundation:** Complete.
 - **Phase 06 — Loot, Relics & Reward System:** Complete.
-- **Phase 07 — Elite Enemies & Boss Battle System:** Complete (v0.7.0 — 5 Elite Monsters, 3 Mini Bosses, 3 Multi-Phase Bosses, 6-category reusable Ability Framework with cooldowns, Boss Introduction UI, 3 Boss-Exclusive Relics integrated into RewardManager, and placeholder Web Audio cues), awaiting developer confirmation before starting Phase 08.
-- **Phase 08 — Next Phase:** Queued.
+- **Phase 07 — Elite Enemies & Boss Battle System:** Complete.
+- **Phase 08 — Endless Dungeon Generation & Progression:** Complete (v0.8.0 — Unlimited floors, seeded Mulberry32 PRNG, 6 environments, configurable Boss/Mini-Boss scheduling, overflow-safe difficulty scaling, 3 special encounters, isolated RunState & Run Summary, and full Dungeon Progression UI), awaiting developer confirmation before starting Phase 09.
+- **Phase 09 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

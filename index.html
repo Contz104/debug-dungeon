@@ -176,9 +176,12 @@
             <span class="font-mono" style="font-size: var(--dd-text-sm);">
               Active Selection: <strong id="dd-selected-mode-readout" class="text-gold">APPRENTICE (BLOCKS)</strong>
             </span>
-            <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-enter-dungeon" data-i18n="enterDungeon">
-              Prepare Run &amp; Enter Dungeon
-            </button>
+            <div class="dd-scale-controls">
+              <input type="text" id="dd-mode-seed-input" class="pixel-input" style="max-width: 190px;" placeholder="Optional Run Seed..." aria-label="Optional Run Seed" />
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-enter-dungeon" data-i18n="enterDungeon">
+                Prepare Run &amp; Enter Dungeon
+              </button>
+            </div>
           </div>
         </article>
       </section>
@@ -267,50 +270,104 @@
         </div>
       </section>
 
-      <!-- 4. DUNGEON (DEVELOPMENT PLACEHOLDER — RUN PREPARATION STATE) -->
+      <!-- 4. DUNGEON (PHASE 08 — ENDLESS DUNGEON GENERATION & PROGRESSION) -->
       <section id="screen-dungeon" class="dd-screen" aria-labelledby="heading-dungeon" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-dungeon" class="dd-section-title">Dungeon — Run Preparation</h2>
-          <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-abandon-run">
-            End Preview &amp; Main Menu
-          </button>
+          <div class="dd-scale-controls">
+            <h2 id="heading-dungeon" class="dd-section-title">Endless Dungeon</h2>
+            <span id="dd-dungeon-floor-badge" class="pixel-badge pixel-badge--gold">FLOOR 1</span>
+            <span id="dd-dungeon-seed-badge" class="pixel-badge pixel-badge--purple">SEED: --</span>
+          </div>
+          <div class="dd-scale-controls">
+            <input type="text" id="dd-dungeon-seed-input" class="pixel-input" style="max-width: 170px;" placeholder="New Seed..." aria-label="Custom Dungeon Seed" />
+            <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-dungeon-new-seeded">New Seeded Run</button>
+            <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-abandon-run">End Run</button>
+          </div>
         </div>
 
-        <div class="dd-placeholder-banner">
-          DEVELOPMENT PLACEHOLDER (PHASE 03): Run state is initialized cleanly in GameStateStore. Endless Dungeon generation, Turn-Based Combat, and Coding Engines arrive in Phases 04–09.
-        </div>
+        <!-- Environment Theme Banner -->
+        <article id="dd-dungeon-env-banner" class="dd-env-banner">
+          <div class="dd-screen-bar">
+            <h3 id="dd-dungeon-env-name" class="dd-section-title">Forgotten Crypt</h3>
+            <span id="dd-dungeon-env-mod" class="pixel-badge pixel-badge--gold">Ancient Dust (+5% Gold)</span>
+          </div>
+          <p id="dd-dungeon-env-desc" class="text-secondary" style="font-size: var(--dd-text-sm);"></p>
+        </article>
+
+        <!-- Defeat Notice when Run Ends -->
+        <article id="dd-dungeon-defeat-box" class="pixel-panel hidden" style="border-color: var(--dd-crimson-500);">
+          <div class="dd-screen-bar">
+            <span class="font-mono text-crimson" style="font-size: var(--dd-text-sm); font-weight: 700;">
+              RUN ENDED — Further floor progression locked. Review your Run Summary or start a new run.
+            </span>
+            <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="run-summary">View Run Summary</button>
+          </div>
+        </article>
 
         <div class="dd-grid dd-grid--2">
+          <!-- Left: Current Floor Encounter -->
+          <article class="pixel-panel pixel-panel--purple" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Current Floor Encounter</h3>
+              <span id="dd-enc-type-badge" class="pixel-badge pixel-badge--purple">NORMAL ENCOUNTER</span>
+            </div>
+
+            <div class="dd-combatant__head">
+              <div class="dd-combatant__sprite">
+                <canvas id="dd-enc-canvas" class="pixel-canvas" width="64" height="64" aria-label="Encounter Preview"></canvas>
+              </div>
+              <div class="dd-combatant__info">
+                <strong id="dd-enc-title" class="dd-combatant__name">--</strong>
+                <p id="dd-enc-desc" class="text-secondary" style="font-size: var(--dd-text-xs);"></p>
+                <span id="dd-enc-stats" class="font-mono text-gold" style="font-size: var(--dd-text-xs);">--</span>
+              </div>
+            </div>
+
+            <div id="dd-special-encounter-box" class="dd-special-choices hidden"></div>
+
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-enter-encounter">Enter Encounter</button>
+              <button type="button" class="pixel-btn pixel-btn--gold hidden" id="dd-btn-dungeon-claim-reward" data-navigate="reward">Claim Victory Reward</button>
+              <button type="button" class="pixel-btn pixel-btn--purple hidden" id="dd-btn-advance-floor">Advance to Next Floor →</button>
+            </div>
+          </article>
+
+          <!-- Right: Run Status, Loot & Quick Access -->
           <article class="pixel-panel pixel-panel--gold">
             <div class="dd-section-header">
-              <h3 class="dd-section-title">Prepared Run State</h3>
-              <span id="dd-dungeon-status" class="pixel-badge pixel-badge--gold">PREPARING</span>
+              <h3 class="dd-section-title">Run Progress &amp; Status</h3>
+              <span id="dd-dungeon-status" class="pixel-badge pixel-badge--emerald">ACTIVE</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs); margin-bottom: 4px;">
+              <span>PLAYER HP</span>
+              <strong id="dd-dungeon-hp" class="text-emerald">100 / 100 HP</strong>
+            </div>
+            <div class="pixel-bar" role="progressbar" aria-label="Run Player HP" style="margin-bottom: var(--dd-space-2);">
+              <div id="dd-dungeon-hp-fill" class="pixel-bar__fill pixel-bar__fill--emerald" style="width: 100%;"></div>
             </div>
             <div class="dd-stat-row"><span>Run ID</span><strong id="dd-dungeon-run-id" class="text-gold">--</strong></div>
-            <div class="dd-stat-row"><span>Current Floor</span><strong id="dd-dungeon-floor" class="text-emerald">Floor 1</strong></div>
-            <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-dungeon-mode" class="text-purple">--</strong></div>
-            <div class="dd-stat-row"><span>Player HP</span><strong id="dd-dungeon-hp" class="text-crimson">100 / 100 HP</strong></div>
+            <div class="dd-stat-row"><span>Floor &amp; Mode</span><strong class="text-purple"><span id="dd-dungeon-floor">Floor 1</span> · <span id="dd-dungeon-mode">--</span></strong></div>
             <div class="dd-stat-row"><span>Combat Baseline</span><strong id="dd-dungeon-stats" class="text-gold">--</strong></div>
+            <div class="dd-stat-row"><span>Defeated</span><strong id="dd-dungeon-defeated" class="text-gold">0 Monsters · 0 Bosses</strong></div>
             <div class="dd-stat-row"><span>Gold &amp; Loot</span><strong id="dd-run-gold" class="text-gold">0 Gold</strong></div>
             <div class="dd-stat-row"><span>Relics / Items</span><strong class="text-purple"><span id="dd-run-relics-count">0 Relic(s)</span> · <span id="dd-run-items-count">0 Item(s)</span></strong></div>
             <div class="dd-stat-row"><span>Active Modifiers</span><strong id="dd-run-active-mods" class="text-emerald">+0 ATK · +0 DEF · +0 MaxHP · +0% CRIT</strong></div>
-          </article>
 
-          <article class="pixel-panel">
-            <div class="dd-section-header">
-              <h3 class="dd-section-title">Inspect Gameplay Screen Placeholders</h3>
-            </div>
-            <p class="text-secondary" style="font-size: var(--dd-text-sm); margin-bottom: var(--dd-space-3);">
-              Verify modular screen routing across all reserved gameplay screens:
-            </p>
-            <div class="dd-scale-controls">
-              <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="combat">Combat Screen</button>
-              <button type="button" class="pixel-btn" data-navigate="inventory">Inventory Screen</button>
-              <button type="button" class="pixel-btn" data-navigate="reward">Reward Screen</button>
-              <button type="button" class="pixel-btn" data-navigate="run-summary">Run Summary</button>
+            <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
+              <button type="button" class="pixel-btn" data-navigate="inventory">Inventory</button>
+              <button type="button" class="pixel-btn" data-navigate="combat">Sandbox Arena</button>
+              <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="run-summary">Run Summary</button>
             </div>
           </article>
         </div>
+
+        <article class="pixel-panel">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">Encounter History</h3>
+            <span class="pixel-badge">ENDLESS LOG</span>
+          </div>
+          <div id="dd-dungeon-history" class="dd-combat-log"></div>
+        </article>
       </section>
 
       <!-- 5. COMBAT (PHASE 05 — TURN-BASED COMBAT FOUNDATION) -->
@@ -495,7 +552,7 @@
               Reward applied to your current run!
             </span>
             <div class="dd-scale-controls">
-              <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="combat">Next Battle</button>
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-reward-next-floor">Advance to Next Floor →</button>
               <button type="button" class="pixel-btn" data-navigate="dungeon">Return to Dungeon</button>
             </div>
           </div>
@@ -670,21 +727,29 @@
         </div>
       </section>
 
-      <!-- 11. RUN SUMMARY (DEVELOPMENT PLACEHOLDER) -->
+      <!-- 11. RUN SUMMARY (PHASE 08 — PRESERVED FINAL RUN RESULT) -->
       <section id="screen-run-summary" class="dd-screen" aria-labelledby="heading-run-summary" aria-hidden="true">
         <div class="dd-screen-bar">
           <h2 id="heading-run-summary" class="dd-section-title">Run Summary</h2>
-          <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="main-menu" data-i18n="backToMenu">
-            Back to Main Menu
-          </button>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="mode-selection">Start New Run</button>
+            <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="main-menu" data-i18n="backToMenu">
+              Back to Main Menu
+            </button>
+          </div>
         </div>
-        <div class="dd-placeholder-banner">
-          DEVELOPMENT PLACEHOLDER (PHASE 09): End-of-run statistics, final floor, challenges solved, items collected, and duration summary will render here upon defeat.
-        </div>
-        <article class="pixel-panel">
+        <article class="pixel-panel pixel-panel--gold">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">Final Run Record</h3>
+            <span id="dd-summary-status" class="pixel-badge pixel-badge--gold">IDLE</span>
+          </div>
           <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-summary-mode" class="text-purple">--</strong></div>
-          <div class="dd-stat-row"><span>Current Floor</span><strong id="dd-summary-floor" class="text-gold">Floor 0</strong></div>
-          <div class="dd-stat-row"><span>Run Status</span><strong id="dd-summary-status" class="text-emerald">IDLE</strong></div>
+          <div class="dd-stat-row"><span>Final Floor Reached</span><strong id="dd-summary-floor" class="text-gold">Floor 0</strong></div>
+          <div class="dd-stat-row"><span>Run Seed</span><strong id="dd-summary-seed" class="text-cyan">--</strong></div>
+          <div class="dd-stat-row"><span>Enemies Defeated</span><strong id="dd-summary-monsters" class="text-emerald">0 Monsters · 0 Bosses</strong></div>
+          <div class="dd-stat-row"><span>Challenges Solved</span><strong id="dd-summary-challenges" class="text-gold">0</strong></div>
+          <div class="dd-stat-row"><span>Loot Collected</span><strong id="dd-summary-loot" class="text-purple">0 Gold · 0 Relic(s) · 0 Item(s)</strong></div>
+          <div class="dd-stat-row"><span>Run Duration</span><strong id="dd-summary-duration" class="text-secondary">0s</strong></div>
         </article>
       </section>
 

@@ -129,8 +129,9 @@ export class GameController {
     document.getElementById('dd-btn-enter-dungeon')?.addEventListener('click', () => {
       const mode = this.gameState.getState().selectedCodingMode;
       this.gameState.prepareRun(mode);
+      this.eventBus.emit('dungeon:request-new-run', { codingMode: mode });
       this.screenManager.navigate('dungeon');
-      showToast(`Run prepared in ${mode.toUpperCase()} mode (Phase 03 Preview).`);
+      showToast(`Run started in ${mode.toUpperCase()} mode!`);
     });
   }
 

@@ -20,16 +20,24 @@ import {
 } from '../monsters/index.js';
 
 export class CombatController {
-  constructor({ eventBus, gameState, screenManager, rewardManager = null, settingsManager = null }) {
+  constructor({ eventBus, gameState, screenManager, rewardManager = null, settingsManager = null, runManager = null }) {
     this.eventBus = eventBus;
     this.gameState = gameState;
     this.screenManager = screenManager;
     this.rewardManager = rewardManager;
     this.settingsManager = settingsManager;
+    this.runManager = runManager;
+    this.activeRunEncounter = null;
     this.combatManager = new CombatManager({ eventBus });
     this.encounterCatalog = new EncounterCatalog();
     this.bossIntro = new BossIntroductionController({
-      onStartBossBattle: (bossDef) => this._launchBattleForEnemy(bossDef.id),
+      onStartBossBattle: (bossDef) => {
+        if (this.activeRunEncounter && this.activeRunEncounter.enemy?.id === bossDef.id) {
+          this._launchRunBattle(this.activeRunEncounter, this.runManager?.getSnapshot().run);
+        } else {
+          this._launchBattleForEnemy(bossDef.id);
+        }
+      },
     });
 
     this.challenges = [];
@@ -73,6 +81,11 @@ export class CombatController {
     this.eventBus.on('combat:ended', (snap) => {
       if (this.rewardManager) {
         this.rewardManager.tickTemporaryBuffs();
+      }
+      if (this.activeRunEncounter && this.runManager) {
+        this.runManager.handleCombatResult(snap.result);
+        this.activeRunEncounter = null;
+      } else if (this.rewardManager) {
         const gs = this.gameState.getState();
         this.encounterCatalog.createRewardOffer({
           rewardManager: this.rewardManager,
@@ -192,7 +205,63 @@ export class CombatController {
     }
   }
 
+  async startRunEncounter({ encounter, runState }) {
+    if (!encounter || !encounter.enemy) return;
+    this.activeRunEncounter = encounter;
+    if (encounter.type === 'boss') {
+      playCombatAudioCue('boss-intro', this.settingsManager);
+      this.bossIntro.show(encounter.enemy);
+      return;
+    }
+    this.bossIntro.hide();
+    await this._launchRunBattle(encounter, runState);
+  }
+
+  async _launchRunBattle(encounter, runState) {
+    const ok = await this.ensureChallengesLoaded();
+    if (!ok) return;
+
+    let pool = this.challenges;
+    if (encounter.challengeDifficulties?.length) {
+      const filtered = this.challenges.filter((c) =>
+        encounter.challengeDifficulties.includes(c.difficulty)
+      );
+      if (filtered.length > 0) pool = filtered;
+    }
+
+    const gs = this.gameState.getState();
+    const baseMods = this.rewardManager ? this.rewardManager.getCombatModifiers() : null;
+    const maxHp = runState?.playerMaxHp || gs.playerHp.max + (baseMods?.maxHpBonus || 0);
+    const currentHp = Math.max(1, Math.min(maxHp, runState?.playerHp ?? maxHp));
+
+    const snap = this.combatManager.startCombat({
+      player: {
+        name: gs.player.name,
+        portraitId: gs.player.portraitId,
+        hp: currentHp,
+        maxHp,
+        attack: gs.playerStats.attack,
+        defense: gs.playerStats.defense,
+        critChance: gs.playerStats.critChance,
+        modifiers: baseMods || undefined,
+      },
+      monster: encounter.enemy,
+      codingMode: runState?.codingMode || gs.selectedCodingMode,
+      challengePool: pool,
+      modifierProvider: this.rewardManager
+        ? ({ playerHp, maxHp: mh }) => this.rewardManager.getCombatModifiers({ playerHp, maxHp: mh })
+        : null,
+      abilityRegistry: this.encounterCatalog.abilityRegistry,
+    });
+
+    if (snap.currentChallenge) {
+      this._setEditorCode(snap.currentChallenge.starterCode);
+    }
+    this.render(snap);
+  }
+
   async startNewBattle() {
+    this.activeRunEncounter = null;
     const bossDef = this.encounterCatalog.bossManager.getBossById(this.selectedMonsterId);
     if (bossDef) {
       playCombatAudioCue('boss-intro', this.settingsManager);

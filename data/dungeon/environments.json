@@ -1,0 +1,62 @@
+[
+  {
+    "id": "env-forgotten-crypt",
+    "name": "Forgotten Crypt",
+    "description": "Cold obsidian tombs lit by dying golden braziers where syntax horrors awaken.",
+    "theme": "crypt",
+    "accentColor": "#c8a45d",
+    "bgGradient": "linear-gradient(135deg, rgba(200, 164, 93, 0.14) 0%, rgba(13, 13, 20, 0.96) 60%, rgba(28, 28, 43, 0.96) 100%)",
+    "encounterPool": ["syntax-slime", "logic-goblin", "elite-dread-slime"],
+    "modifier": { "label": "Ancient Dust (+5% Gold)", "goldBonusPercent": 0.05 }
+  },
+  {
+    "id": "env-shadow-cavern",
+    "name": "Shadow Cavern",
+    "description": "Echoing subterranean tunnels humming with mystic purple crystals and looping spiders.",
+    "theme": "cavern",
+    "accentColor": "#9c72f5",
+    "bgGradient": "linear-gradient(135deg, rgba(124, 78, 227, 0.22) 0%, rgba(11, 10, 18, 0.96) 62%, rgba(22, 18, 36, 0.96) 100%)",
+    "encounterPool": ["loop-spider", "syntax-slime", "elite-cycle-weaver"],
+    "modifier": { "label": "Resonant Echo (+1 Bonus ATK)", "attackBonus": 1 }
+  },
+  {
+    "id": "env-corrupted-library",
+    "name": "Corrupted Library",
+    "description": "Endless shelves of fractured code grimoires guarded by wraiths and mimics.",
+    "theme": "library",
+    "accentColor": "#dfc07b",
+    "bgGradient": "linear-gradient(135deg, rgba(223, 192, 123, 0.16) 0%, rgba(16, 13, 24, 0.96) 55%, rgba(75, 43, 148, 0.18) 100%)",
+    "encounterPool": ["logic-goblin", "elite-heap-mimic", "elite-lambda-wraith"],
+    "modifier": { "label": "Arcane Index (+10% Gold)", "goldBonusPercent": 0.1 }
+  },
+  {
+    "id": "env-obsidian-fortress",
+    "name": "Obsidian Fortress",
+    "description": "Iron-plated battlements forged in black glass where elite guardians patrol.",
+    "theme": "fortress",
+    "accentColor": "#d94854",
+    "bgGradient": "linear-gradient(135deg, rgba(217, 72, 84, 0.16) 0%, rgba(13, 13, 20, 0.96) 58%, rgba(36, 36, 51, 0.96) 100%)",
+    "encounterPool": ["logic-goblin", "loop-spider", "elite-branch-stalker"],
+    "modifier": { "label": "Iron Ramparts (+1 Bonus DEF)", "defenseBonus": 1 }
+  },
+  {
+    "id": "env-hollow-cathedral",
+    "name": "Hollow Cathedral",
+    "description": "Vaulted starless arches resonating with boss decrees and mythic energy.",
+    "theme": "cathedral",
+    "accentColor": "#a27bf7",
+    "bgGradient": "linear-gradient(135deg, rgba(162, 123, 247, 0.22) 0%, rgba(9, 9, 15, 0.97) 55%, rgba(200, 164, 93, 0.14) 100%)",
+    "encounterPool": ["loop-spider", "elite-lambda-wraith", "elite-dread-slime"],
+    "modifier": { "label": "Sacred Glow (+5% Heal)", "healBonusPercent": 0.05 }
+  },
+  {
+    "id": "env-ancient-ruins",
+    "name": "Ancient Ruins",
+    "description": "Timeless monoliths from the first compiler, stretching infinitely into the abyss.",
+    "theme": "ruins",
+    "accentColor": "#4aa8d8",
+    "bgGradient": "linear-gradient(135deg, rgba(74, 168, 216, 0.16) 0%, rgba(11, 13, 20, 0.96) 58%, rgba(124, 78, 227, 0.16) 100%)",
+    "encounterPool": ["syntax-slime", "logic-goblin", "loop-spider", "elite-cycle-weaver"],
+    "modifier": { "label": "Prime Relic Aura (+10% Gold)", "goldBonusPercent": 0.1 }
+  }
+]
