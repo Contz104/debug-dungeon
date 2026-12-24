@@ -19,6 +19,16 @@ import {
   EMBLEM_PALETTE,
 } from '../js/core/pixelRenderer.js';
 import { ScreenManager } from '../js/ui/screenManager.js';
+import {
+  SPRITE_SCHEMA_VERSION,
+  SUPPORTED_ASSET_FORMATS,
+  ASSET_CATEGORIES,
+  SPRITE_DIRECTIONS,
+  ANIMATION_TYPES,
+  resolveAssetDirectory,
+  createSpriteAssetMetadata,
+  validateSpriteAssetMetadata,
+} from '../js/sprite-forge/index.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -29,6 +39,7 @@ test('Project directory structure matches Master GDD architecture', () => {
     'README.md',
     'THIRD_PARTY_NOTICES.md',
     'docs/ARCHITECTURE.md',
+    'docs/SPRITE_FORGE_ARCHITECTURE.md',
     'css/main.css',
     'css/menu.css',
     'css/combat.css',
@@ -42,6 +53,10 @@ test('Project directory structure matches Master GDD architecture', () => {
     'js/core/pixelRenderer.js',
     'js/ui/screenManager.js',
     'js/ui/toast.js',
+    'js/sprite-forge/index.js',
+    'js/sprite-forge/metadataSchema.js',
+    'data/animations/sprite-metadata.schema.json',
+    'tools/sprite-forge/README.md',
     'assets/characters/player',
     'assets/monsters/normal',
     'assets/bosses',
@@ -240,5 +255,91 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
       `Unwired button detected in index.html: <button ${attrs}>`
     );
   }
+
+  // Verify temporary foundation screen branding & responsive preview exist
+  for (const requiredText of [
+    'DEBUG DUNGEON',
+    'EVERY ERROR HAS A SOURCE.',
+    'EVERY SOURCE HAS A SOLUTION.',
+    'STARLESS STUDIO',
+    'v0.1.0',
+    'Responsive Layout Preview',
+  ]) {
+    assert.equal(
+      html.includes(requiredText),
+      true,
+      `Expected foundation screen text missing: ${requiredText}`
+    );
+  }
 });
+
+test('STARLESS SPRITE FORGE schema JSON, factory, validator, and directory resolver work', () => {
+  const schemaPath = path.join(ROOT, 'data/animations/sprite-metadata.schema.json');
+  const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+
+  assert.equal(schema.properties.schemaVersion.const, SPRITE_SCHEMA_VERSION);
+  assert.ok(schema.required.includes('assetId'));
+  assert.ok(schema.required.includes('assetName'));
+  assert.ok(schema.required.includes('category'));
+  assert.ok(schema.required.includes('filePath'));
+  assert.ok(schema.required.includes('frameDimensions'));
+  assert.ok(schema.required.includes('animations'));
+
+  const animRequired = schema.properties.animations.items.required;
+  for (const field of ['animationName', 'frameCount', 'fps', 'loop', 'direction']) {
+    assert.ok(animRequired.includes(field), `Schema animation missing required field: ${field}`);
+  }
+
+  assert.equal(resolveAssetDirectory('character-player'), 'assets/characters/player');
+  assert.equal(resolveAssetDirectory('boss'), 'assets/bosses');
+  assert.throws(() => resolveAssetDirectory('invalid-category'), RangeError);
+
+  const validAsset = createSpriteAssetMetadata({
+    assetId: 'monster-syntax-slime',
+    assetName: 'Syntax Slime',
+    category: 'monster-normal',
+    filePath: 'assets/spritesheets/monster-syntax-slime.png',
+    frameDimensions: { width: 32, height: 32 },
+    paletteId: 'slime-emerald',
+    animations: [
+      { animationName: 'idle', frameCount: 4, fps: 6, loop: true, direction: 'front' },
+      { animationName: 'attack', frameCount: 5, fps: 12, loop: false, direction: 'left' },
+    ],
+  });
+
+  const validResult = validateSpriteAssetMetadata(validAsset);
+  assert.equal(validResult.valid, true);
+  assert.equal(validResult.errors.length, 0);
+
+  const invalidResult = validateSpriteAssetMetadata({
+    schemaVersion: 99,
+    assetId: 'Bad ID!',
+    assetName: '',
+    category: 'unknown',
+    filePath: '/etc/passwd',
+    frameDimensions: { width: 2, height: 999 },
+    animations: [{ animationName: 'fly', frameCount: 0, fps: 120, loop: 'yes', direction: 'up' }],
+  });
+  assert.equal(invalidResult.valid, false);
+  assert.ok(invalidResult.errors.length >= 6);
+
+  assert.ok(SUPPORTED_ASSET_FORMATS.export.length >= 5);
+  assert.ok(ASSET_CATEGORIES.includes('boss'));
+  assert.ok(ANIMATION_TYPES.includes('idle'));
+  assert.ok(SPRITE_DIRECTIONS.includes('front'));
+});
+
+test('CSS enforces mobile-first touch targets, pixel rendering, and hover pointer guards', () => {
+  const mainCss = fs.readFileSync(path.join(ROOT, 'css/main.css'), 'utf8');
+  const responsiveCss = fs.readFileSync(path.join(ROOT, 'css/responsive.css'), 'utf8');
+
+  assert.ok(mainCss.includes('--dd-touch-min: 44px;'));
+  assert.ok(mainCss.includes('image-rendering: pixelated;'));
+  assert.ok(mainCss.includes('overflow-x: hidden;'));
+  assert.ok(responsiveCss.includes('@media (hover: hover) and (pointer: fine)'));
+
+  // Ensure main.css does not introduce unguarded :hover rules
+  assert.equal(mainCss.includes(':hover'), false, 'Unguarded :hover rule found in css/main.css');
+});
+
 

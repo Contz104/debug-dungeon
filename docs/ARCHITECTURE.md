@@ -25,7 +25,8 @@ projectDD/
 ├── README.md                    # Developer quickstart & project overview
 ├── THIRD_PARTY_NOTICES.md       # License & attribution registry
 ├── docs/
-│   └── ARCHITECTURE.md          # This technical specification
+│   ├── ARCHITECTURE.md               # This technical specification
+│   └── SPRITE_FORGE_ARCHITECTURE.md  # Sprite Forge metadata schema & asset strategy
 ├── css/
 │   ├── main.css                 # Dark Fantasy Pixel Art design tokens & UI primitives
 │   ├── menu.css                 # App shell, header, nav, hero, cards, footer
@@ -52,10 +53,10 @@ projectDD/
 │   ├── visual-editor/           # Phase 06 — Scratch-inspired drag-and-drop block workspace
 │   ├── progression/             # Phase 10 — Statistics, Codex, achievements
 │   ├── save-system/             # Phase 10 — Versioned LocalStorage / IndexedDB persistence
-│   └── sprite-forge/            # Phase 02 — Original pixel-art processing & export modules
-├── data/                        # Structured JSON definitions (challenges, monsters, items, skills, bosses, animations)
+│   └── sprite-forge/            # Phase 01 schema prep (index.js, metadataSchema.js) -> Phase 02
+├── data/                        # Structured JSON definitions (including animations/sprite-metadata.schema.json)
 ├── assets/                      # Organized original sprites, palettes, sheets, UI, audio
-├── tools/sprite-forge/          # Standalone developer entry point for Starless Sprite Forge
+├── tools/sprite-forge/          # Standalone developer entry point for Starless Sprite Forge (Phase 02)
 └── tests/                       # Automated Node.js unit & invariant tests
 ```
 

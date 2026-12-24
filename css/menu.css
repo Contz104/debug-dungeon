@@ -123,6 +123,60 @@
   font-family: var(--dd-font-mono);
   font-size: var(--dd-text-sm);
   color: var(--dd-purple-400);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.65;
+}
+
+.dd-hero__studio {
+  font-family: var(--dd-font-pixel);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-gold-500);
+  letter-spacing: 0.14em;
+}
+
+.dd-terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+  padding: var(--dd-space-2) var(--dd-space-3);
+  background: var(--dd-obsidian-950);
+  border: 1px solid var(--dd-grey-700);
+  border-left: 3px solid var(--dd-gold-500);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-secondary);
+}
+
+.dd-terminal-prompt {
+  color: var(--dd-gold-400);
+  font-weight: 700;
+}
+
+/* Responsive Layout Preview Strip */
+.dd-layout-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-2);
+  margin-top: var(--dd-space-3);
+}
+
+.dd-layout-slot {
+  background: var(--dd-obsidian-950);
+  border: 1px dashed var(--dd-grey-500);
+  padding: var(--dd-space-3);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dd-layout-slot strong {
+  color: var(--dd-gold-400);
 }
 
 .dd-hero__actions {

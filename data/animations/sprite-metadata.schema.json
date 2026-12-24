@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starless.studio/debug-dungeon/schemas/sprite-metadata.schema.json",
+  "title": "STARLESS SPRITE FORGE — Asset & Animation Metadata Schema",
+  "description": "Original sprite and animation metadata format for DEBUG DUNGEON by Starless Studio (CONTZ104).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "assetId",
+    "assetName",
+    "category",
+    "filePath",
+    "frameDimensions",
+    "animations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Metadata schema version for forward-compatible migrations."
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Unique lowercase kebab-case identifier (e.g. player-adventurer, monster-syntax-slime)."
+    },
+    "assetName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Human-readable character, monster, boss, or UI sprite name."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "character-player",
+        "character-npc",
+        "monster-normal",
+        "monster-elite",
+        "monster-special",
+        "boss",
+        "item",
+        "skill",
+        "ui"
+      ],
+      "description": "Asset classification mapped to the repository assets/ hierarchy."
+    },
+    "filePath": {
+      "type": "string",
+      "pattern": "^assets/[a-z0-9/_-]+\\.(png|json|gif)$",
+      "description": "Relative repository path to the primary sprite sheet or source asset."
+    },
+    "frameDimensions": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        }
+      },
+      "description": "Single frame pixel width and height in integer pixels."
+    },
+    "paletteId": {
+      "type": ["string", "null"],
+      "description": "Optional identifier linking to assets/palettes/<paletteId>.json."
+    },
+    "animations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "animationName",
+          "frameCount",
+          "fps",
+          "loop",
+          "direction"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "animationName": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "walk",
+              "run",
+              "attack",
+              "hurt",
+              "defend",
+              "death",
+              "cast",
+              "special"
+            ]
+          },
+          "frameCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "fps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "left",
+              "right",
+              "front-left",
+              "front-right",
+              "back-left",
+              "back-right"
+            ]
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional zero-based row index inside a sprite sheet."
+          },
+          "stripPath": {
+            "type": ["string", "null"],
+            "description": "Optional standalone animation strip PNG path."
+          }
+        }
+      }
+    }
+  }
+}

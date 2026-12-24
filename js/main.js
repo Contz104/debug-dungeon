@@ -20,6 +20,15 @@ import {
 } from './core/pixelRenderer.js';
 import { ScreenManager } from './ui/screenManager.js';
 import { showToast } from './ui/toast.js';
+import {
+  SPRITE_SCHEMA_VERSION,
+  SUPPORTED_ASSET_FORMATS,
+  ASSET_CATEGORIES,
+  ANIMATION_TYPES,
+  SPRITE_DIRECTIONS,
+  createSpriteAssetMetadata,
+  validateSpriteAssetMetadata,
+} from './sprite-forge/index.js';
 
 const eventBus = new EventBus(40);
 const stateManager = new StateManager(
@@ -170,10 +179,12 @@ function renderViewportMetrics(state) {
   const widthEl = document.getElementById('dd-viewport-width');
   const bpEl = document.getElementById('dd-viewport-bp');
   const dprEl = document.getElementById('dd-viewport-dpr');
+  const badgeEl = document.getElementById('dd-layout-mode-badge');
 
   if (widthEl) widthEl.textContent = `${state.viewportWidth}px`;
   if (bpEl) bpEl.textContent = state.viewportCategory;
   if (dprEl) dprEl.textContent = `${window.devicePixelRatio || 1}x`;
+  if (badgeEl) badgeEl.textContent = `${state.viewportCategory.toUpperCase()} · ${state.viewportWidth}px`;
 }
 
 function renderSampleHpBar(state) {
@@ -194,6 +205,29 @@ function renderCoreConstants() {
   if (limitsEl) {
     limitsEl.textContent =
       `Max Ops: ${EXECUTION_LIMITS.maxInstructions} | Max Loop: ${EXECUTION_LIMITS.maxLoopIterations} | Timeout: ${EXECUTION_LIMITS.timeoutMs}ms`;
+  }
+
+  const sfSummaryEl = document.getElementById('dd-sf-summary');
+  const sfStatusEl = document.getElementById('dd-sf-schema-status');
+  if (sfSummaryEl) {
+    const sample = createSpriteAssetMetadata({
+      assetId: 'player-adventurer',
+      assetName: 'Dungeon Adventurer',
+      category: 'character-player',
+      filePath: 'assets/spritesheets/player-adventurer.png',
+      frameDimensions: { width: 32, height: 32 },
+      paletteId: 'starless-obsidian-gold',
+      animations: [
+        { animationName: 'idle', frameCount: 4, fps: 6, loop: true, direction: 'front' },
+      ],
+    });
+    const check = validateSpriteAssetMetadata(sample);
+    if (sfStatusEl) {
+      sfStatusEl.textContent = check.valid ? `SCHEMA v${SPRITE_SCHEMA_VERSION} VALID` : 'SCHEMA ERROR';
+    }
+    const exportList = SUPPORTED_ASSET_FORMATS.export.map((f) => f.id.toUpperCase()).join(', ');
+    sfSummaryEl.textContent =
+      `Categories: ${ASSET_CATEGORIES.length} | Animations: ${ANIMATION_TYPES.length} | Directions: ${SPRITE_DIRECTIONS.length} | Export Targets: ${exportList}`;
   }
 }
 
