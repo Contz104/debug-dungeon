@@ -28,7 +28,7 @@ import {
 } from './combat-actions.js';
 import { CombatLog } from './combat-log.js';
 import { COMBAT_OUTCOMES, createCombatResult } from './combat-results.js';
-import { COMBAT_PHASES, CombatStateMachine } from './combat-state.js';
+import { COMBAT_PHASES, CombatStateMachine } from './combat-state.js?v=12.2';
 
 export class CombatManager {
   constructor({ eventBus = null, rng = Math.random, maxLogEntries = 50 } = {}) {
@@ -240,11 +240,13 @@ export class CombatManager {
         type: 'error',
         message: `Challenge failed (${errSummary}): ${validation.feedback?.message || 'Try again.'}`,
       });
-      this._emit('combat:updated');
+      const punish = this.punishFailedCode(errSummary);
       return {
         accepted: false,
         reason: 'Challenge validation failed.',
         validation,
+        monsterOutcome: punish.monsterOutcome,
+        result: punish.result,
         snapshot: this.getSnapshot(),
       };
     }
@@ -525,6 +527,64 @@ export class CombatManager {
       result: null,
       snapshot: this.getSnapshot(),
     };
+  }
+
+  /**
+   * NO MERCY rule: Whenever the player executes invalid/failing code or blocks,
+   * the monster immediately punishes the mistake with a counter-attack!
+   * Identical across Apprentice and Veteran modes.
+   */
+  punishFailedCode(errorLabel = 'Code Error') {
+    if (this.stateMachine.isEnded() || !isPlayerAlive(this.player) || !isMonsterAlive(this.monster)) {
+      return { punished: false, monsterOutcome: null, result: this.result };
+    }
+
+    const turn = this.stateMachine.turnNumber;
+    this._syncDynamicModifiers();
+
+    const counterOutcome = resolveMonsterCombatAction({
+      monster: this.monster,
+      player: this.player,
+      aiAction: {
+        type: 'attack',
+        name: 'Error Punish',
+        multiplier: 1,
+      },
+      rng: this.rng,
+    });
+
+    this.lastMonsterFeedback = counterOutcome;
+    this.metrics.totalDamageTaken += counterOutcome.damage || 0;
+
+    this.log.add({
+      turn,
+      type: 'monster',
+      message: `NO MERCY! ${this.monster.name} exploited your ${errorLabel} and struck for ${counterOutcome.damage} damage!`,
+    });
+
+    clearPlayerDefend(this.player);
+
+    if (!isPlayerAlive(this.player)) {
+      this.stateMachine.transition(COMBAT_PHASES.DEFEAT);
+      this.log.add({
+        turn,
+        type: 'defeat',
+        message: `${this.player.name} was defeated by a syntax/logic error counter-attack on Turn ${turn}!`,
+      });
+      this.result = createCombatResult({
+        outcome: COMBAT_OUTCOMES.DEFEAT,
+        turnsTaken: turn,
+        ...this.metrics,
+        monster: this.monster,
+        player: this.player,
+        codingMode: this.codingMode,
+      });
+      this._emit('combat:ended');
+      return { punished: true, monsterOutcome: counterOutcome, result: this.result };
+    }
+
+    this._emit('combat:updated');
+    return { punished: true, monsterOutcome: counterOutcome, result: null };
   }
 
   getSnapshot() {

@@ -7,7 +7,7 @@ import { loadChallengeDatabase } from '../coding-engine/challenge-loader.js';
 import { renderPortrait } from '../core/pixelPortraits.js';
 import { showToast } from '../ui/toast.js';
 import { attachCodeEditor, formatInlineCodeHtml } from '../ui/codeEditor.js';
-import { CombatManager } from './combat-manager.js';
+import { CombatManager } from './combat-manager.js?v=12.2';
 import { TEST_MONSTERS, renderMonsterSprite } from './monster-combat.js';
 import { COMBAT_PHASES } from './combat-state.js';
 import {
@@ -429,10 +429,17 @@ export class CombatController {
         if (!compiled.ok) {
           this.lastBlockErrors = compiled.errors;
           const first = compiled.errors[0];
+          const punish = this.combatManager.punishFailedCode('Invalid Block Structure');
+          const dmgNote = punish.monsterOutcome?.damage
+            ? `\nNO MERCY! ${snap.monster?.name || 'Monster'} struck you for -${punish.monsterOutcome.damage} HP!`
+            : '';
           this._setConsoleOutput(
-            `[INVALID BLOCK STRUCTURE]\n${first.message}\nHint: ${first.hint}`
+            `[INVALID BLOCK STRUCTURE]\n${first.message}\nHint: ${first.hint}${dmgNote}`
           );
-          this.render(snap);
+          if (punish.monsterOutcome?.damage) {
+            showToast(`NO MERCY! ${snap.monster?.name || 'Monster'} hit you for -${punish.monsterOutcome.damage} HP!`);
+          }
+          this.render(this.combatManager.getSnapshot());
           return;
         }
         outcome = this.combatManager.submitSolution({
@@ -451,6 +458,8 @@ export class CombatController {
 
       if (outcome.accepted) {
         this.selectedSkillId = null;
+      } else if (outcome.monsterOutcome?.damage) {
+        showToast(`NO MERCY! ${outcome.snapshot?.monster?.name || 'Monster'} hit you for -${outcome.monsterOutcome.damage} HP!`);
       } else if (outcome.reason && !outcome.validation) {
         showToast(outcome.reason);
       }
@@ -469,6 +478,9 @@ export class CombatController {
           }
           lines.push(`Details: ${v.feedback.explanation || v.feedback.message}`);
           if (v.feedback.hint) lines.push(`Hint: ${v.feedback.hint}`);
+          if (outcome.monsterOutcome?.damage) {
+            lines.push(`NO MERCY! ${afterSnap.monster?.name || 'Monster'} exploited your error for -${outcome.monsterOutcome.damage} HP!`);
+          }
         }
         this._setConsoleOutput(lines.join('\n'));
       }

@@ -247,6 +247,49 @@ test('Execution limits stop infinite While loops identically in both Apprentice 
   assert.equal(vetRes.executionStatus, 'limit_exceeded');
 });
 
+test('No Mercy rule: Monster counter-attacks player on wrong code identically in Apprentice & Veteran modes and can defeat low-HP player', async () => {
+  const challenges = await loadAllChallenges();
+  const varCh = challenges.find((c) => c.id === 'var-01-weapon-power');
+
+  // Identical counter-attack damage on failed Apprentice vs Veteran submissions
+  const cmVet = new CombatManager({ rng: () => 0.99 });
+  cmVet.startCombat({
+    player: { hp: 50, maxHp: 100, attack: 10, defense: 3 },
+    monster: { id: 'syntax-slime', name: 'Syntax Slime', maxHp: 45, attack: 12, defense: 2 },
+    codingMode: 'veteran',
+    challenge: varCh,
+  });
+  const vetFail = cmVet.submitSolution({ code: 'damage = 999' });
+  assert.equal(vetFail.accepted, false);
+  assert.ok(vetFail.monsterOutcome.damage > 0, 'Monster must punish wrong Veteran code');
+  assert.equal(cmVet.player.hp, 50 - vetFail.monsterOutcome.damage);
+
+  const cmApp = new CombatManager({ rng: () => 0.99 });
+  cmApp.startCombat({
+    player: { hp: 50, maxHp: 100, attack: 10, defense: 3 },
+    monster: { id: 'syntax-slime', name: 'Syntax Slime', maxHp: 45, attack: 12, defense: 2 },
+    codingMode: 'apprentice',
+    challenge: varCh,
+  });
+  const appFail = cmApp.punishFailedCode('Invalid Block Structure');
+  assert.equal(appFail.punished, true);
+  assert.equal(appFail.monsterOutcome.damage, vetFail.monsterOutcome.damage);
+  assert.equal(cmApp.player.hp, cmVet.player.hp);
+
+  // Fatal code error defeats low-HP player immediately
+  const cmLow = new CombatManager({ rng: () => 0.99 });
+  cmLow.startCombat({
+    player: { hp: 4, maxHp: 100, attack: 10, defense: 0 },
+    monster: { id: 'syntax-slime', name: 'Syntax Slime', maxHp: 45, attack: 15, defense: 2 },
+    codingMode: 'veteran',
+    challenge: varCh,
+  });
+  const fatal = cmLow.submitSolution({ code: 'bad syntax((' });
+  assert.equal(fatal.accepted, false);
+  assert.equal(fatal.result.outcome, 'defeat');
+  assert.equal(cmLow.player.hp, 0);
+});
+
 test('Phase 12 visual editor modules contain zero dynamic JS execution, responsive HTML exists & Sprite Forge stays internal', () => {
   const files = fs
     .readdirSync(path.join(ROOT, 'js/visual-editor'))
