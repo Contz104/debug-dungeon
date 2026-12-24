@@ -64,6 +64,13 @@ test('index.html defines all 12 Phase 03 game screens and Main Menu elements', (
   ]) {
     assert.equal(html.includes(label), true, `Missing required Main Menu / Mode label: ${label}`);
   }
+
+  // Enforce strict architectural separation: internal Sprite Forge must NOT be exposed in player-facing index.html
+  assert.equal(
+    /sprite-forge|sprite forge/i.test(html),
+    false,
+    'Internal STARLESS SPRITE FORGE must not be exposed in player-facing index.html'
+  );
 });
 
 test('GameStateStore implements full state schema, screen transitions, mode selection, and run preparation', () => {

@@ -592,6 +592,13 @@
   gap: var(--dd-space-2);
 }
 
+.dd-scale-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-2);
+  align-items: center;
+}
+
 /* Footer */
 .dd-footer {
   border-top: 2px solid var(--dd-grey-700);

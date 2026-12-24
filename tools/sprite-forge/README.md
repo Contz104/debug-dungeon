@@ -1,8 +1,9 @@
-# STARLESS SPRITE FORGE — Developer Asset Studio
+# STARLESS SPRITE FORGE — Internal Developer Asset Tool
 
 **Owner:** Starless Studio (CONTZ104)  
-**Phase:** 02 — STARLESS SPRITE FORGE Foundation  
-**Live Tool URL:** https://contz104.github.io/debug-dungeon/tools/sprite-forge/
+**Scope:** Internal Development Tool for DEBUG DUNGEON (Phase 02)
+
+> **Important Distinction:** This tool is strictly for internal asset preparation during DEBUG DUNGEON development. It is **not** exposed to players in the main game UI (`../../index.html`). A separate, full-featured standalone STARLESS SPRITE FORGE project is planned independently after DEBUG DUNGEON is completed.
 
 ---
 

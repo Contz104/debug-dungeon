@@ -235,7 +235,7 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
 
   // Verify all local href/src references resolve to real files
   const localRefs = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(localRefs.length >= 8);
+  assert.ok(localRefs.length >= 7);
   for (const ref of localRefs) {
     assert.equal(
       fs.existsSync(path.join(ROOT, ref)),

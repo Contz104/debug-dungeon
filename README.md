@@ -8,7 +8,7 @@
 - **Platform:** Website First (Desktop, Laptop, Tablet, Mobile Browser), Android APK Potential
 - **Visual Style:** Dark Fantasy Pixel Art + Programming Terminal (Obsidian Black, Muted Gold, Mystic Purple)
 - **Live Website:** https://contz104.github.io/debug-dungeon/
-- **Live STARLESS SPRITE FORGE:** https://contz104.github.io/debug-dungeon/tools/sprite-forge/
+- **Internal Dev Tool (`tools/sprite-forge/`):** Internal asset-prep tool for Starless Studio (not exposed in the player-facing game UI)
 
 ---
 
@@ -115,11 +115,12 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 
 ---
 
-## 5. STARLESS SPRITE FORGE Guide (Phase 02)
+## 5. STARLESS SPRITE FORGE — Internal Developer Tool (Phase 02)
 
-### How to Access
-- **Live:** Open https://contz104.github.io/debug-dungeon/tools/sprite-forge/ (or open the **Architecture** tab on the main page and click **Open STARLESS SPRITE FORGE**).
-- **Local:** Start a local HTTP server and visit `/tools/sprite-forge/index.html`.
+> **Architectural Boundary:** STARLESS SPRITE FORGE inside this repository is an **internal development tool** for Starless Studio (CONTZ104) to prepare pixel-art assets for DEBUG DUNGEON. It is **not** a player-facing feature and is intentionally excluded from the Main Menu, Settings, Codex, Credits, and gameplay screens. A more advanced standalone version is planned as a separate future project after DEBUG DUNGEON is completed.
+
+### How Developers Access It
+- **Local:** Start a local HTTP server (`python -m http.server 8080`) and open `http://localhost:8080/tools/sprite-forge/index.html`.
 - For quick testing, click **Load Sample Sprites** in the top bar to populate IndexedDB with original Starless Studio placeholder PNGs (*Dungeon Adventurer* and *Syntax Slime*), a sample character, and 2 sample animations.
 
 ### How to Import & Process Sprites (Asset Library)
