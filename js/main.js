@@ -14,7 +14,11 @@ import {
   DEBUG_DUNGEON_CREST_16X16,
   EMBLEM_PALETTE,
 } from './core/pixelRenderer.js';
-import { PlayerProfileStore } from './progression/playerProfile.js';
+import {
+  PlayerProfileStore,
+  ProgressionManager,
+  PostRunProfileController,
+} from './progression/index.js';
 import { ScreenManager } from './ui/screenManager.js';
 import { GameController } from './ui/gameController.js';
 import { CombatController } from './combat/combat-controller.js';
@@ -51,13 +55,26 @@ const combatController = new CombatController({
   settingsManager,
 });
 
+const progressionManager = new ProgressionManager({
+  profileStore,
+  eventBus,
+});
+
 const runManager = new RunManager({
   eventBus,
   encounterCatalog: combatController.encounterCatalog,
   rewardManager,
   profileStore,
+  progressionManager,
 });
 combatController.runManager = runManager;
+
+const postRunController = new PostRunProfileController({
+  eventBus,
+  progressionManager,
+  profileStore,
+  gameState,
+});
 
 const rewardController = new RewardSelectionController({
   eventBus,
@@ -93,6 +110,7 @@ function bootstrap() {
   rewardController.init();
   combatController.init();
   dungeonController.init();
+  postRunController.init();
   controller.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
 }
@@ -117,5 +135,7 @@ export {
   rewardController,
   runManager,
   dungeonController,
+  progressionManager,
+  postRunController,
   bootstrap,
 };

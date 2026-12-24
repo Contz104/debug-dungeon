@@ -36,6 +36,8 @@ export class RunState {
     this.gold = 0;
     this.encounterHistory = [];
     this.defeatedMonsters = 0;
+    this.defeatedElites = 0;
+    this.defeatedMiniBosses = 0;
     this.defeatedBosses = 0;
     this.challengesSolved = 0;
     this.runStatus = RUN_LIFECYCLE.ACTIVE;
@@ -88,11 +90,14 @@ export class RunState {
       codingMode: this.codingMode,
       finalFloor: this.currentFloor,
       defeatedMonsters: this.defeatedMonsters,
+      defeatedElites: this.defeatedElites,
+      defeatedMiniBosses: this.defeatedMiniBosses,
       defeatedBosses: this.defeatedBosses,
       challengesSolved: this.challengesSolved,
       goldCollected: this.gold,
       relicsCount: this.relics.length,
       itemsCount: this.items.reduce((sum, i) => sum + (i.quantity || 1), 0),
+      alreadyCountedRun: true,
       durationSec,
       startedAt: this.startedAt,
       endedAt: this.endedAt,
@@ -119,6 +124,8 @@ export class RunState {
     this.gold = 0;
     this.encounterHistory = [];
     this.defeatedMonsters = 0;
+    this.defeatedElites = 0;
+    this.defeatedMiniBosses = 0;
     this.defeatedBosses = 0;
     this.challengesSolved = 0;
     this.runStatus = RUN_LIFECYCLE.IDLE;
@@ -143,6 +150,8 @@ export class RunState {
       gold: this.gold,
       encounterHistory: this.encounterHistory.slice(),
       defeatedMonsters: this.defeatedMonsters,
+      defeatedElites: this.defeatedElites,
+      defeatedMiniBosses: this.defeatedMiniBosses,
       defeatedBosses: this.defeatedBosses,
       challengesSolved: this.challengesSolved,
       runStatus: this.runStatus,

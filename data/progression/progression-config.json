@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "xpRewards": {
+    "perFloorCleared": 20,
+    "perNormalMonster": 15,
+    "perEliteMonster": 40,
+    "perMiniBoss": 75,
+    "perBoss": 150,
+    "perChallengeSolved": 10,
+    "victoryBonus": 100
+  },
+  "levelCurve": {
+    "baseXp": 100,
+    "linearStep": 50,
+    "curveMultiplier": 18,
+    "curvePower": 1.25
+  },
+  "codexShards": {
+    "currencyName": "Codex Shards",
+    "baseRunCompletion": 5,
+    "perFiveFloors": 10,
+    "perEliteDefeated": 5,
+    "perMiniBossDefeated": 12,
+    "perBossDefeated": 25
+  }
+}

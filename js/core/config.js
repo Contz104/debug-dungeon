@@ -8,9 +8,9 @@ export const APP_META = Object.freeze({
   studio: 'Starless Studio',
   developer: 'CONTZ104',
   tagline: 'Every Error Has a Source. Every Source Has a Solution.',
-  version: '0.8.0',
-  phase: 'PHASE 08 — ENDLESS DUNGEON GENERATION & PROGRESSION',
-  saveSchemaVersion: 1,
+  version: '0.9.0',
+  phase: 'PHASE 09 — PERMANENT PROGRESSION & PLAYER PROFILE',
+  saveSchemaVersion: 2,
 });
 
 export const DESIGN_TOKENS = Object.freeze({
@@ -72,7 +72,7 @@ export const ROADMAP_PHASES = Object.freeze([
   { id: '06', name: 'Loot, Relics & Reward System', status: 'done', summary: '6 rarity tiers (incl. Mythic), 19 relics, items, gold/resources, configurable tables & Victory Reward UI.' },
   { id: '07', name: 'Elite Enemies & Boss Battle System', status: 'done', summary: '5 Elites, 3 Mini Bosses, 3 multi-phase Bosses, 6-category ability framework, Boss Intro & Boss Relics.' },
   { id: '08', name: 'Endless Dungeon Generation & Progression', status: 'done', summary: 'Unlimited floors, seeded PRNG, 6 environments, Boss scheduling, smooth scaling, special encounters & RunState.' },
-  { id: '09', name: 'Endless Dungeon System', status: 'pending', summary: 'Endless floor scaling, bosses every 10 floors, run termination & Run Summary.' },
+  { id: '09', name: 'Permanent Progression & Player Profile', status: 'done', summary: 'Player Profile v2, unlimited XP/levels, Codex Shards, milestones, unlocks, titles & visual cosmetics.' },
   { id: '10', name: 'Save, Statistics & Polish', status: 'pending', summary: 'Versioned LocalStorage save, statistics, Codex, achievements, settings & original audio.' },
   { id: '11', name: 'Testing & Website Release', status: 'pending', summary: 'Cross-mode fairness testing, mobile/desktop QA, optimization & production build verification.' },
 ]);

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ms-first-elite",
+    "name": "Elite Hunter",
+    "description": "Defeat your first Elite Monster in the dungeon.",
+    "requirement": { "stat": "totalElitesDefeated", "target": 1 },
+    "reward": { "codexShards": 20, "unlockId": null }
+  },
+  {
+    "id": "ms-first-miniboss",
+    "name": "Guardian Breaker",
+    "description": "Defeat your first Mini Boss.",
+    "requirement": { "stat": "totalMiniBossesDefeated", "target": 1 },
+    "reward": { "codexShards": 35, "unlockId": null }
+  },
+  {
+    "id": "ms-first-boss",
+    "name": "Overlord Vanquisher",
+    "description": "Defeat your first major Dungeon Boss.",
+    "requirement": { "stat": "totalBossesDefeated", "target": 1 },
+    "reward": { "codexShards": 50, "unlockId": "title-boss-breaker" }
+  },
+  {
+    "id": "ms-floor-10",
+    "name": "Delver of Floor 10",
+    "description": "Reach Floor 10 in any dungeon run.",
+    "requirement": { "stat": "highestFloor", "target": 10 },
+    "reward": { "codexShards": 30, "unlockId": "title-dungeon-survivor" }
+  },
+  {
+    "id": "ms-floor-25",
+    "name": "Deep Source Explorer",
+    "description": "Reach Floor 25 in the endless dungeon.",
+    "requirement": { "stat": "highestFloor", "target": 25 },
+    "reward": { "codexShards": 60, "unlockId": "cos-theme-abyssal-gold" }
+  },
+  {
+    "id": "ms-floor-50",
+    "name": "Abyssal Architect",
+    "description": "Reach Floor 50 in the endless dungeon.",
+    "requirement": { "stat": "highestFloor", "target": 50 },
+    "reward": { "codexShards": 120, "unlockId": "title-endless-coder" }
+  },
+  {
+    "id": "ms-10-runs",
+    "name": "Dedicated Adventurer",
+    "description": "Complete 10 dungeon runs.",
+    "requirement": { "stat": "totalRuns", "target": 10 },
+    "reward": { "codexShards": 40, "unlockId": "title-code-wanderer" }
+  },
+  {
+    "id": "ms-level-5",
+    "name": "Seasoned Scripter",
+    "description": "Reach Permanent Player Level 5.",
+    "requirement": { "stat": "level", "target": 5 },
+    "reward": { "codexShards": 30, "unlockId": "cos-frame-mystic-rune" }
+  },
+  {
+    "id": "ms-level-10",
+    "name": "Master Debugger",
+    "description": "Reach Permanent Player Level 10.",
+    "requirement": { "stat": "level", "target": 10 },
+    "reward": { "codexShards": 75, "unlockId": "cos-frame-obsidian-crown" }
+  },
+  {
+    "id": "ms-gold-500",
+    "name": "Relic Hoarder",
+    "description": "Earn 500 lifetime Gold across your runs.",
+    "requirement": { "stat": "totalGoldEarned", "target": 500 },
+    "reward": { "codexShards": 25, "unlockId": "title-relic-collector" }
+  }
+]

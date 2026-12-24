@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cos-frame-obsidian",
+    "name": "Obsidian Border",
+    "category": "portrait-frame",
+    "description": "Classic obsidian-and-gold portrait border. Visual only.",
+    "cssClass": "dd-cosmetic--obsidian",
+    "defaultUnlocked": true,
+    "condition": null
+  },
+  {
+    "id": "cos-frame-gold-crest",
+    "name": "Gilded Crest Frame",
+    "category": "portrait-frame",
+    "description": "Radiant muted-gold crest border unlocked at Player Level 2. Visual only.",
+    "cssClass": "dd-cosmetic--gold-crest",
+    "defaultUnlocked": false,
+    "condition": { "stat": "level", "target": 2 }
+  },
+  {
+    "id": "cos-frame-mystic-rune",
+    "name": "Mystic Rune Aura",
+    "category": "portrait-frame",
+    "description": "Glowing mystic purple pixel border unlocked at Player Level 5. Visual only.",
+    "cssClass": "dd-cosmetic--mystic-rune",
+    "defaultUnlocked": false,
+    "condition": { "stat": "level", "target": 5 }
+  },
+  {
+    "id": "cos-frame-crimson-seal",
+    "name": "Boss Slayer Seal",
+    "category": "portrait-frame",
+    "description": "Crimson-gold trophy border unlocked by defeating a Boss. Visual only.",
+    "cssClass": "dd-cosmetic--crimson-seal",
+    "defaultUnlocked": false,
+    "condition": { "stat": "totalBossesDefeated", "target": 1 }
+  },
+  {
+    "id": "cos-frame-obsidian-crown",
+    "name": "Starless Archon Frame",
+    "category": "portrait-frame",
+    "description": "Mythic obsidian-rose portrait frame unlocked at Player Level 10. Visual only.",
+    "cssClass": "dd-cosmetic--archon",
+    "defaultUnlocked": false,
+    "condition": { "stat": "level", "target": 10 }
+  },
+  {
+    "id": "cos-theme-abyssal-gold",
+    "name": "Abyssal Gold Aura",
+    "category": "profile-decoration",
+    "description": "Subtle golden starlight aura unlocked by reaching Floor 25. Visual only.",
+    "cssClass": "dd-cosmetic--abyssal-gold",
+    "defaultUnlocked": false,
+    "condition": { "stat": "highestFloor", "target": 25 }
+  }
+]

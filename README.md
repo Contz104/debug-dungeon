@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs
 ```
 
 ---
@@ -188,8 +188,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 05 — Turn-Based Combat System Foundation:** Complete.
 - **Phase 06 — Loot, Relics & Reward System:** Complete.
 - **Phase 07 — Elite Enemies & Boss Battle System:** Complete.
-- **Phase 08 — Endless Dungeon Generation & Progression:** Complete (v0.8.0 — Unlimited floors, seeded Mulberry32 PRNG, 6 environments, configurable Boss/Mini-Boss scheduling, overflow-safe difficulty scaling, 3 special encounters, isolated RunState & Run Summary, and full Dungeon Progression UI), awaiting developer confirmation before starting Phase 09.
-- **Phase 09 — Next Phase:** Queued.
+- **Phase 08 — Endless Dungeon Generation & Progression:** Complete.
+- **Phase 09 — Permanent Progression & Player Profile:** Complete (v0.9.0 — Player Profile v2 with LocalStorage v1→v2 migration, unlimited Player Level & multi-level-up XP engine, Codex Shards permanent currency, 10 Milestones, modular Unlock system, 6 Profile Titles, 6 Visual-Only Cosmetics, deduplicated Post-Run Progression summary, and strict Apprentice/Veteran progression parity), awaiting developer confirmation before starting Phase 10.
+- **Phase 10 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

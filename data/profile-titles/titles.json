@@ -1,0 +1,44 @@
+[
+  {
+    "id": "title-the-debugger",
+    "name": "The Debugger",
+    "description": "Default title awarded to every Starless adventurer.",
+    "defaultUnlocked": true,
+    "condition": null
+  },
+  {
+    "id": "title-code-wanderer",
+    "name": "Code Wanderer",
+    "description": "Complete 10 dungeon runs or reach Player Level 3.",
+    "defaultUnlocked": false,
+    "condition": { "any": [{ "stat": "totalRuns", "target": 10 }, { "stat": "level", "target": 3 }] }
+  },
+  {
+    "id": "title-dungeon-survivor",
+    "name": "Dungeon Survivor",
+    "description": "Reach Floor 10 in the endless dungeon.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "highestFloor", "target": 10 }
+  },
+  {
+    "id": "title-relic-collector",
+    "name": "Relic Collector",
+    "description": "Earn 500 lifetime Gold across dungeon runs.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "totalGoldEarned", "target": 500 }
+  },
+  {
+    "id": "title-boss-breaker",
+    "name": "Boss Breaker",
+    "description": "Defeat at least 1 Dungeon Boss.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "totalBossesDefeated", "target": 1 }
+  },
+  {
+    "id": "title-endless-coder",
+    "name": "Endless Coder",
+    "description": "Reach Floor 50 or Player Level 10.",
+    "defaultUnlocked": false,
+    "condition": { "any": [{ "stat": "highestFloor", "target": 50 }, { "stat": "level", "target": 10 }] }
+  }
+]

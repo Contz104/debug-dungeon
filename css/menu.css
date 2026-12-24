@@ -547,6 +547,85 @@
   flex-shrink: 0;
 }
 
+/* Phase 09 — Visual-Only Profile Cosmetic Portrait Frames */
+.dd-cosmetic--obsidian {
+  border-color: var(--dd-gold-500);
+  box-shadow: var(--dd-shadow-pixel-sm);
+}
+
+.dd-cosmetic--gold-crest {
+  border-color: var(--dd-gold-300);
+  box-shadow: 0 0 0 2px var(--dd-gold-600), 0 0 18px rgba(242, 221, 164, 0.35);
+}
+
+.dd-cosmetic--mystic-rune {
+  border-color: var(--dd-purple-400);
+  box-shadow: 0 0 0 2px var(--dd-purple-600), 0 0 20px rgba(124, 78, 227, 0.48);
+}
+
+.dd-cosmetic--crimson-seal {
+  border-color: var(--dd-crimson-500);
+  box-shadow: 0 0 0 2px var(--dd-gold-500), 0 0 18px rgba(217, 72, 84, 0.42);
+}
+
+.dd-cosmetic--archon {
+  border-color: #f472b6;
+  box-shadow: 0 0 0 2px var(--dd-purple-500), 0 0 22px rgba(244, 114, 182, 0.45);
+}
+
+.dd-cosmetic--abyssal-gold {
+  border-color: var(--dd-gold-300);
+  background: radial-gradient(circle at 50% 50%, rgba(200, 164, 93, 0.24), var(--dd-obsidian-950) 75%);
+  box-shadow: 0 0 0 2px var(--dd-purple-400), 0 0 24px rgba(200, 164, 93, 0.45);
+}
+
+/* Phase 09 — Unlockable / Milestone Cards & Level-Up Banner */
+.dd-unlock-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.dd-unlock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+  padding: var(--dd-space-2) var(--dd-space-3);
+  background: var(--dd-obsidian-950);
+  border: 1px solid var(--dd-grey-700);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+}
+
+.dd-unlock-item--unlocked {
+  border-color: var(--dd-gold-600);
+}
+
+.dd-unlock-item--locked {
+  opacity: 0.72;
+}
+
+.dd-unlock-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dd-levelup-banner {
+  padding: var(--dd-space-3) var(--dd-space-4);
+  border: 2px solid var(--dd-gold-300);
+  background: linear-gradient(90deg, rgba(200, 164, 93, 0.2), rgba(124, 78, 227, 0.24));
+  color: var(--dd-gold-300);
+  font-family: var(--dd-font-pixel);
+  font-size: var(--dd-text-xs);
+  text-align: center;
+  box-shadow: var(--dd-glow-gold);
+}
+
 .dd-stat-row {
   display: flex;
   justify-content: space-between;

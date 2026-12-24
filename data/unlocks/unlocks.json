@@ -1,0 +1,34 @@
+[
+  {
+    "id": "unlock-theme-starless-obsidian",
+    "name": "Starless Obsidian Theme",
+    "category": "ui-theme",
+    "description": "Default dark fantasy black-and-gold interface theme.",
+    "defaultUnlocked": true,
+    "condition": null
+  },
+  {
+    "id": "unlock-dungeon-hollow-cathedral",
+    "name": "Hollow Cathedral Lore",
+    "category": "dungeon-theme",
+    "description": "Unlocks permanent Hollow Cathedral archive entry by reaching Floor 10.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "highestFloor", "target": 10 }
+  },
+  {
+    "id": "unlock-relic-archive-set",
+    "name": "Starless Relic Collection",
+    "category": "relic-collection",
+    "description": "Unlocked by defeating 5 total monsters across your career.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "totalMonstersDefeated", "target": 5 }
+  },
+  {
+    "id": "unlock-monster-bestiary-set",
+    "name": "Elite Bestiary Archive",
+    "category": "monster-collection",
+    "description": "Unlocked by defeating your first Elite Monster.",
+    "defaultUnlocked": false,
+    "condition": { "stat": "totalElitesDefeated", "target": 1 }
+  }
+]

@@ -39,7 +39,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.3.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.9.0</p>
             </div>
           </div>
           <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
@@ -102,8 +102,10 @@
 
           <div class="dd-menu-status-strip">
             <span>Adventurer: <strong id="dd-menu-player-name" class="text-gold">Adventurer</strong></span>
+            <span>Title: <strong id="dd-menu-player-title" class="text-gold">The Debugger</strong></span>
             <span>Mode: <strong id="dd-menu-mode-badge" class="text-purple">APPRENTICE (BLOCKS)</strong></span>
             <span>Best: <strong id="dd-menu-highest-floor" class="text-emerald">Floor 0</strong></span>
+            <span>Codex: <strong id="dd-menu-codex-shards" class="text-purple">0 Shards</strong></span>
           </div>
         </div>
       </section>
@@ -186,10 +188,14 @@
         </article>
       </section>
 
-      <!-- 3. PLAYER PROFILE -->
+      <!-- 3. PLAYER PROFILE (PHASE 09 — PERMANENT PROGRESSION & PROFILE) -->
       <section id="screen-player-profile" class="dd-screen" aria-labelledby="heading-profile" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-profile" class="dd-section-title" data-i18n="profileTitle">Player Profile</h2>
+          <div class="dd-scale-controls">
+            <h2 id="heading-profile" class="dd-section-title" data-i18n="profileTitle">Player Profile</h2>
+            <span id="dd-prof-title-badge" class="pixel-badge pixel-badge--gold">The Debugger</span>
+            <span id="dd-prof-id" class="pixel-badge">DD-PLR-0000</span>
+          </div>
           <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
             Back to Main Menu
           </button>
@@ -203,7 +209,7 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: var(--dd-space-4); align-items: center;">
-              <div class="dd-portrait-frame">
+              <div id="dd-profile-portrait-frame" class="dd-portrait-frame dd-cosmetic--obsidian">
                 <canvas id="dd-profile-portrait" class="pixel-canvas" width="80" height="80" aria-label="Character Portrait"></canvas>
               </div>
               <div style="flex: 1; min-width: 180px;">
@@ -218,10 +224,21 @@
               </div>
             </div>
 
+            <!-- Permanent Player XP Progress Bar -->
+            <div style="margin-top: var(--dd-space-4);">
+              <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs); margin-bottom: 4px;">
+                <span class="text-secondary">PERMANENT EXPERIENCE</span>
+                <strong id="dd-prof-xp-text" class="text-gold">0 / 100 XP (Total: 0 XP)</strong>
+              </div>
+              <div class="pixel-bar" role="progressbar" aria-label="Player Level XP Progress">
+                <div id="dd-prof-xp-fill" class="pixel-bar__fill pixel-bar__fill--emerald" style="width: 0%;"></div>
+              </div>
+            </div>
+
             <div style="margin-top: var(--dd-space-4); display: flex; flex-direction: column; gap: var(--dd-space-3);">
               <div>
                 <label for="dd-profile-name-input" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); display: block; margin-bottom: 6px;">
-                  PLAYER NAME
+                  PLAYER DISPLAY NAME
                 </label>
                 <input type="text" id="dd-profile-name-input" class="pixel-input" maxlength="24" value="Adventurer" />
               </div>
@@ -244,16 +261,36 @@
 
           <article class="pixel-panel">
             <div class="dd-section-header">
-              <h3 class="dd-section-title">Career &amp; Baseline Stats</h3>
-              <span class="pixel-badge pixel-badge--purple">PROGRESSION READY</span>
+              <h3 class="dd-section-title">Permanent Career &amp; Currency</h3>
+              <span class="pixel-badge pixel-badge--purple">CODEX SHARDS</span>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Permanent Currency</span>
+              <strong id="dd-prof-shards" class="text-purple">0 Codex Shards</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Lifetime Shards Earned</span>
+              <strong id="dd-prof-shards-total" class="text-secondary">0 Earned Lifetime</strong>
             </div>
             <div class="dd-stat-row">
               <span class="text-secondary">Total Runs</span>
               <strong id="dd-prof-runs" class="text-gold">0</strong>
             </div>
             <div class="dd-stat-row">
-              <span class="text-secondary">Highest Floor</span>
+              <span class="text-secondary">Highest Floor Reached</span>
               <strong id="dd-prof-floor" class="text-emerald">Floor 0</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Victories / Defeats</span>
+              <strong class="text-gold"><span id="dd-prof-victories">0</span> W · <span id="dd-prof-defeats">0</span> L</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Total Monsters / Bosses Defeated</span>
+              <strong class="text-emerald"><span id="dd-prof-monsters">0</span> Monsters · <span id="dd-prof-bosses">0</span> Bosses</strong>
+            </div>
+            <div class="dd-stat-row">
+              <span class="text-secondary">Lifetime Gold Collected</span>
+              <strong id="dd-prof-gold" class="text-gold">0 Gold</strong>
             </div>
             <div class="dd-stat-row">
               <span class="text-secondary">Preferred Coding Mode</span>
@@ -264,8 +301,46 @@
               <strong id="dd-prof-base-stats" class="text-gold">HP 100 · ATK 10 · DEF 5 · CRIT 5%</strong>
             </div>
             <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: var(--dd-space-3);">
-              Every run begins with equal baseline stats, Basic Weapon, and Basic Attack. Permanent cosmetics, Codex entries, and achievements never break roguelike balance.
+              Permanent progression persists across runs and is identical across Apprentice and Veteran Modes. Visual titles &amp; cosmetics grant zero gameplay advantages.
             </p>
+          </article>
+        </div>
+
+        <!-- Titles & Visual Cosmetics -->
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Profile Titles</h3>
+              <span class="pixel-badge pixel-badge--gold">EQUIP ONE</span>
+            </div>
+            <div id="dd-prof-titles-list" class="dd-unlock-list"></div>
+          </article>
+
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Visual Cosmetics</h3>
+              <span class="pixel-badge pixel-badge--purple">VISUAL ONLY</span>
+            </div>
+            <div id="dd-prof-cosmetics-list" class="dd-unlock-list"></div>
+          </article>
+        </div>
+
+        <!-- Milestones & Unlock Progression -->
+        <div class="dd-profile-grid">
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Permanent Milestones</h3>
+              <span id="dd-prof-milestones-badge" class="pixel-badge pixel-badge--emerald">0 / 10 COMPLETED</span>
+            </div>
+            <div id="dd-prof-milestones-list" class="dd-unlock-list"></div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Unlock Progression</h3>
+              <span id="dd-prof-unlocks-badge" class="pixel-badge pixel-badge--gold">3 / 16 UNLOCKED</span>
+            </div>
+            <div id="dd-prof-unlocks-list" class="dd-unlock-list"></div>
           </article>
         </div>
       </section>
@@ -727,30 +802,73 @@
         </div>
       </section>
 
-      <!-- 11. RUN SUMMARY (PHASE 08 — PRESERVED FINAL RUN RESULT) -->
+      <!-- 11. RUN SUMMARY & POST-RUN PROGRESSION (PHASE 08 & 09) -->
       <section id="screen-run-summary" class="dd-screen" aria-labelledby="heading-run-summary" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-run-summary" class="dd-section-title">Run Summary</h2>
+          <h2 id="heading-run-summary" class="dd-section-title">Run Summary &amp; Progression</h2>
           <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn" data-navigate="player-profile">View Player Profile</button>
             <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="mode-selection">Start New Run</button>
             <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="main-menu" data-i18n="backToMenu">
               Back to Main Menu
             </button>
           </div>
         </div>
-        <article class="pixel-panel pixel-panel--gold">
-          <div class="dd-section-header">
-            <h3 class="dd-section-title">Final Run Record</h3>
-            <span id="dd-summary-status" class="pixel-badge pixel-badge--gold">IDLE</span>
-          </div>
-          <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-summary-mode" class="text-purple">--</strong></div>
-          <div class="dd-stat-row"><span>Final Floor Reached</span><strong id="dd-summary-floor" class="text-gold">Floor 0</strong></div>
-          <div class="dd-stat-row"><span>Run Seed</span><strong id="dd-summary-seed" class="text-cyan">--</strong></div>
-          <div class="dd-stat-row"><span>Enemies Defeated</span><strong id="dd-summary-monsters" class="text-emerald">0 Monsters · 0 Bosses</strong></div>
-          <div class="dd-stat-row"><span>Challenges Solved</span><strong id="dd-summary-challenges" class="text-gold">0</strong></div>
-          <div class="dd-stat-row"><span>Loot Collected</span><strong id="dd-summary-loot" class="text-purple">0 Gold · 0 Relic(s) · 0 Item(s)</strong></div>
-          <div class="dd-stat-row"><span>Run Duration</span><strong id="dd-summary-duration" class="text-secondary">0s</strong></div>
-        </article>
+
+        <div id="dd-postrun-levelup-banner" class="dd-levelup-banner hidden" role="status"></div>
+
+        <div class="dd-profile-grid">
+          <article class="pixel-panel pixel-panel--gold">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Final Run Record</h3>
+              <span id="dd-summary-status" class="pixel-badge pixel-badge--gold">IDLE</span>
+            </div>
+            <div class="dd-stat-row"><span>Coding Mode</span><strong id="dd-summary-mode" class="text-purple">--</strong></div>
+            <div class="dd-stat-row"><span>Final Floor Reached</span><strong id="dd-summary-floor" class="text-gold">Floor 0</strong></div>
+            <div class="dd-stat-row"><span>Run Seed</span><strong id="dd-summary-seed" class="text-cyan">--</strong></div>
+            <div class="dd-stat-row"><span>Enemies Defeated</span><strong id="dd-summary-monsters" class="text-emerald">0 Monsters · 0 Bosses</strong></div>
+            <div class="dd-stat-row"><span>Challenges Solved</span><strong id="dd-summary-challenges" class="text-gold">0</strong></div>
+            <div class="dd-stat-row"><span>Loot Collected</span><strong id="dd-summary-loot" class="text-purple">0 Gold · 0 Relic(s) · 0 Item(s)</strong></div>
+            <div class="dd-stat-row"><span>Run Duration</span><strong id="dd-summary-duration" class="text-secondary">0s</strong></div>
+          </article>
+
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Permanent Progression Earned</h3>
+              <span class="pixel-badge pixel-badge--purple">SAVED TO PROFILE</span>
+            </div>
+            <div class="dd-stat-row"><span>Experience Gained</span><strong id="dd-postrun-xp" class="text-emerald">+0 XP</strong></div>
+            <div class="dd-stat-row"><span>XP Breakdown</span><strong id="dd-postrun-xp-breakdown" class="text-secondary">--</strong></div>
+            <div class="dd-stat-row"><span>Permanent Currency</span><strong id="dd-postrun-shards" class="text-purple">+0 Codex Shards</strong></div>
+            <div style="margin-top: var(--dd-space-3);">
+              <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs); margin-bottom: 4px;">
+                <span class="text-secondary">PROFILE LEVEL PROGRESS</span>
+                <strong id="dd-postrun-level-progress" class="text-gold">Lv. 1 · 0 / 100 XP</strong>
+              </div>
+              <div class="pixel-bar" role="progressbar" aria-label="Post-run XP Progress">
+                <div id="dd-postrun-xp-fill" class="pixel-bar__fill pixel-bar__fill--emerald" style="width: 0%;"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="dd-profile-grid">
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Newly Completed Milestones</h3>
+              <span class="pixel-badge pixel-badge--emerald">MILESTONES</span>
+            </div>
+            <div id="dd-postrun-milestones" class="dd-unlock-list"></div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Newly Unlocked Content</h3>
+              <span class="pixel-badge pixel-badge--gold">UNLOCKS</span>
+            </div>
+            <div id="dd-postrun-unlocks" class="dd-unlock-list"></div>
+          </article>
+        </div>
       </section>
 
       <!-- 12. CREDITS -->

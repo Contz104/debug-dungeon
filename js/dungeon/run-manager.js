@@ -19,11 +19,13 @@ export class RunManager {
     encounterCatalog,
     rewardManager,
     profileStore = null,
+    progressionManager = null,
   }) {
     this.eventBus = eventBus;
     this.encounterCatalog = encounterCatalog;
     this.rewardManager = rewardManager;
     this.profileStore = profileStore;
+    this.progressionManager = progressionManager;
 
     this.floorManager = new FloorManager();
     this.bossScheduler = new BossScheduler();
@@ -168,8 +170,13 @@ export class RunManager {
 
     if (combatResult.victory) {
       this.runState.defeatedMonsters += 1;
-      if (enc?.type === 'boss' || combatResult.monster?.tier === 'boss') {
+      const tier = enc?.type || combatResult.monster?.tier || 'normal';
+      if (tier === 'boss') {
         this.runState.defeatedBosses += 1;
+      } else if (tier === 'miniboss') {
+        this.runState.defeatedMiniBosses += 1;
+      } else if (tier === 'elite') {
+        this.runState.defeatedElites += 1;
       }
 
       this.runState.recordHistory({
@@ -202,8 +209,11 @@ export class RunManager {
     this.floorManager.lockProgression();
     this.encounterManager.markResolved();
     const finalResult = this.runState.finalize(RUN_LIFECYCLE.DEFEAT);
+    let progression = null;
 
-    if (this.profileStore) {
+    if (this.progressionManager) {
+      progression = this.progressionManager.processCompletedRun(finalResult);
+    } else if (this.profileStore) {
       const prof = this.profileStore.getProfile();
       this.profileStore.update({
         highestFloor: Math.max(prof.highestFloor || 0, finalResult.finalFloor),
@@ -211,7 +221,7 @@ export class RunManager {
     }
 
     this._emit('run:ended');
-    return { handled: true, outcome: 'defeat', finalResult, snapshot: this.getSnapshot() };
+    return { handled: true, outcome: 'defeat', finalResult, progression, snapshot: this.getSnapshot() };
   }
 
   onRewardClaimed() {
@@ -247,10 +257,21 @@ export class RunManager {
   }
 
   abandonRun() {
-    const finalResult =
-      this.runState.runStatus === RUN_LIFECYCLE.ACTIVE
-        ? this.runState.finalize(RUN_LIFECYCLE.ABANDONED)
-        : this.runState.finalResult;
+    const wasActive = this.runState.runStatus === RUN_LIFECYCLE.ACTIVE;
+    const finalResult = wasActive
+      ? this.runState.finalize(RUN_LIFECYCLE.ABANDONED)
+      : this.runState.finalResult;
+
+    if (wasActive && finalResult && this.progressionManager) {
+      const hasProgress =
+        finalResult.finalFloor > 1 ||
+        finalResult.defeatedMonsters > 0 ||
+        finalResult.challengesSolved > 0;
+      if (hasProgress) {
+        this.progressionManager.processCompletedRun(finalResult);
+      }
+    }
+
     this.floorManager.reset();
     this.encounterManager.reset();
     this.rewardManager.resetRun();
