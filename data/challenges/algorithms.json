@@ -1,0 +1,109 @@
+[
+  {
+    "id": "algo-01-fizzbuzz-rune",
+    "name": "FizzBuzz Dungeon Chant",
+    "description": "Classify a floor number by divisibility by 3 and 5.",
+    "concept": "Basic Algorithms",
+    "difficulty": "Hard",
+    "instructions": "Define `chant(n)` returning `\"FizzBuzz\"` if divisible by both 3 and 5, `\"Fizz\"` if divisible by 3, `\"Buzz\"` if divisible by 5, else `str(n)`.",
+    "starterCode": "def chant(n):\n    # Implement FizzBuzz logic\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Divisible by 15",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "chant", "args": [15] },
+        "expectedReturn": "FizzBuzz"
+      },
+      {
+        "label": "Divisible by 3",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "chant", "args": [9] },
+        "expectedReturn": "Fizz"
+      },
+      {
+        "label": "Divisible by 5",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "chant", "args": [10] },
+        "expectedReturn": "Buzz"
+      },
+      {
+        "label": "Other Number",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "chant", "args": [7] },
+        "expectedReturn": "7"
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Check `n % 15 == 0` (or both `% 3 == 0 and % 5 == 0`) BEFORE checking 3 or 5 individually.",
+    "explanation": "Ordering the most specific condition first avoids shadowing combined cases.",
+    "solutionReference": "def chant(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    return str(n)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "algo-02-binary-search",
+    "name": "Binary Search Vault",
+    "description": "Find the index of a target value inside a sorted list, or return -1.",
+    "concept": "Basic Algorithms",
+    "difficulty": "Expert",
+    "instructions": "Define `binary_search(nums, target)` that returns the index of `target` in sorted list `nums`, or `-1` if not found.",
+    "starterCode": "def binary_search(nums, target):\n    # Return index of target or -1\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Found Target",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "binary_search", "args": [[2, 5, 8, 12, 19, 25], 12] },
+        "expectedReturn": 3
+      },
+      {
+        "label": "Missing Target",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "binary_search", "args": [[2, 5, 8, 12, 19, 25], 7] },
+        "expectedReturn": -1
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Maintain `low = 0` and `high = len(nums) - 1`, checking `mid = (low + high) // 2` while `low <= high`.",
+    "explanation": "Binary search halves the search range each iteration for O(log n) lookup speed.",
+    "solutionReference": "def binary_search(nums, target):\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+    "requiredGameActions": []
+  },
+  {
+    "id": "algo-03-two-sum-rune",
+    "name": "Twin Rune Sum",
+    "description": "Determine whether any two distinct items in a list add up to `target`.",
+    "concept": "Basic Algorithms",
+    "difficulty": "Expert",
+    "instructions": "Define `has_pair_sum(nums, target)` returning `True` if two distinct indices `i != j` satisfy `nums[i] + nums[j] == target`, else `False`.",
+    "starterCode": "def has_pair_sum(nums, target):\n    # Check whether two distinct numbers sum to target\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Pair Exists (4 + 6 = 10)",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "has_pair_sum", "args": [[1, 4, 7, 6], 10] },
+        "expectedReturn": true
+      },
+      {
+        "label": "No Valid Pair",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "has_pair_sum", "args": [[5, 2, 9], 10] },
+        "expectedReturn": false
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use nested loops `for i in range(len(nums)):` and `for j in range(i + 1, len(nums)):` to test distinct pairs.",
+    "explanation": "Starting the inner loop at `i + 1` avoids pairing an element with itself.",
+    "solutionReference": "def has_pair_sum(nums, target):\n    n = len(nums)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if nums[i] + nums[j] == target:\n                return True\n    return False",
+    "requiredGameActions": []
+  }
+]

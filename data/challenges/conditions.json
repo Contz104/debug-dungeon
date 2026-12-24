@@ -1,0 +1,101 @@
+[
+  {
+    "id": "cond-01-heal-or-attack",
+    "name": "Emergency Heal Decision",
+    "description": "Heal when player HP is low, otherwise attack the monster.",
+    "concept": "If / Else",
+    "difficulty": "Easy",
+    "instructions": "Check `get_player_hp()`. If it is less than `40`, call `heal(25)`. Otherwise, call `attack(15)`.",
+    "starterCode": "# Check get_player_hp() and choose heal(25) or attack(15)\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Low HP -> Heal",
+        "inputs": {},
+        "context": { "playerHp": 25, "enemyHp": 50 },
+        "expectedActions": [{ "type": "heal", "amount": 25 }]
+      },
+      {
+        "label": "Healthy HP -> Attack",
+        "inputs": {},
+        "context": { "playerHp": 80, "enemyHp": 50 },
+        "expectedActions": [{ "type": "attack", "power": 15 }]
+      }
+    ],
+    "allowedOperations": ["get_player_hp", "heal", "attack", "print"],
+    "hint": "Use `if get_player_hp() < 40:` followed by `else:`.",
+    "explanation": "If/Else branches let your adventurer react dynamically to battle health.",
+    "solutionReference": "if get_player_hp() < 40:\n    heal(25)\nelse:\n    attack(15)",
+    "requiredGameActions": ["heal", "attack"]
+  },
+  {
+    "id": "cond-02-tactical-stance",
+    "name": "Three-Way Combat Stance",
+    "description": "Pick Heal, Finisher Attack, or Defend based on both HP values.",
+    "concept": "Conditions",
+    "difficulty": "Normal",
+    "instructions": "If `get_player_hp() <= 30`, call `heal(20)`. Elif `get_enemy_hp() <= 20`, call `attack(25)`. Else call `defend()`.",
+    "starterCode": "# Choose between heal(20), attack(25), and defend()\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Critical Player HP",
+        "inputs": {},
+        "context": { "playerHp": 20, "enemyHp": 15 },
+        "expectedActions": [{ "type": "heal", "amount": 20 }]
+      },
+      {
+        "label": "Enemy In Finisher Range",
+        "inputs": {},
+        "context": { "playerHp": 75, "enemyHp": 18 },
+        "expectedActions": [{ "type": "attack", "power": 25 }]
+      },
+      {
+        "label": "Hold Defensive Stance",
+        "inputs": {},
+        "context": { "playerHp": 75, "enemyHp": 60 },
+        "expectedActions": [{ "type": "defend" }]
+      }
+    ],
+    "allowedOperations": ["get_player_hp", "get_enemy_hp", "heal", "attack", "defend"],
+    "hint": "Chain `if`, `elif`, and `else` in priority order: player survival first, enemy finisher second.",
+    "explanation": "Branch priority in `if / elif / else` determines which action runs when multiple conditions are true.",
+    "solutionReference": "if get_player_hp() <= 30:\n    heal(20)\nelif get_enemy_hp() <= 20:\n    attack(25)\nelse:\n    defend()",
+    "requiredGameActions": ["heal", "attack", "defend"]
+  },
+  {
+    "id": "cond-03-trap-disarm",
+    "name": "Boolean Logic Gate",
+    "description": "Use `and`, `or`, and `not` to disarm a dungeon trap.",
+    "concept": "Conditions",
+    "difficulty": "Hard",
+    "instructions": "Given booleans `has_key`, `is_cursed`, and `is_master`: print `\"OPEN\"` if `(has_key and not is_cursed) or is_master`, else print `\"LOCKED\"`.",
+    "starterCode": "# Evaluate the boolean gate and print OPEN or LOCKED\n",
+    "expectedOutput": ["OPEN"],
+    "testCases": [
+      {
+        "label": "Clean Key Unlocks",
+        "inputs": { "has_key": true, "is_cursed": false, "is_master": false },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["OPEN"]
+      },
+      {
+        "label": "Cursed Key Blocked",
+        "inputs": { "has_key": true, "is_cursed": true, "is_master": false },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["LOCKED"]
+      },
+      {
+        "label": "Master Override",
+        "inputs": { "has_key": false, "is_cursed": true, "is_master": true },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["OPEN"]
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Combine `has_key and not is_cursed` inside parentheses, then `or is_master`.",
+    "explanation": "Boolean operators combine multiple flags into precise security conditions.",
+    "solutionReference": "if (has_key and not is_cursed) or is_master:\n    print(\"OPEN\")\nelse:\n    print(\"LOCKED\")",
+    "requiredGameActions": []
+  }
+]

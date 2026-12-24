@@ -1,0 +1,96 @@
+[
+  {
+    "id": "loop-01-triple-slash",
+    "name": "Triple Slash Loop",
+    "description": "Use a for-loop to attack the monster three times.",
+    "concept": "Loops",
+    "difficulty": "Easy",
+    "instructions": "Use a `for` loop with `range(3)` to call `attack()` three times.",
+    "starterCode": "# Attack the monster 3 times using a loop\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Execute 3 Strikes",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedActions": [
+          { "type": "attack", "power": 1 },
+          { "type": "attack", "power": 1 },
+          { "type": "attack", "power": 1 }
+        ]
+      }
+    ],
+    "allowedOperations": ["attack", "print"],
+    "hint": "Write `for i in range(3):` and indent `attack()` underneath.",
+    "explanation": "For-loops repeat actions cleanly without duplicating code lines.",
+    "solutionReference": "for i in range(3):\n    attack()",
+    "requiredGameActions": ["attack"]
+  },
+  {
+    "id": "loop-02-sum-to-n",
+    "name": "Arcane Charge Accumulator",
+    "description": "Sum integers from 1 through `n` using a loop.",
+    "concept": "Loops",
+    "difficulty": "Normal",
+    "instructions": "Given integer `n`, calculate the sum of all integers from `1` to `n` (inclusive) into variable `total` and print `total`.",
+    "starterCode": "# Accumulate 1 + 2 + ... + n into total\ntotal = 0\n",
+    "expectedOutput": ["15"],
+    "testCases": [
+      {
+        "label": "Sum 1..5",
+        "inputs": { "n": 5 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["15"],
+        "expectedVars": { "total": 15 }
+      },
+      {
+        "label": "Sum 1..10",
+        "inputs": { "n": 10 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["55"],
+        "expectedVars": { "total": 55 }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Loop with `for i in range(1, n + 1):` and add `total += i`.",
+    "explanation": "An accumulator pattern initializes a variable before the loop and updates it each iteration.",
+    "solutionReference": "total = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "loop-03-while-drain",
+    "name": "While Shield Holds",
+    "description": "Use a while-loop to strike until simulated monster HP drops to zero or below.",
+    "concept": "Loops",
+    "difficulty": "Hard",
+    "instructions": "Start with `hp = get_enemy_hp()`. While `hp > 0`, call `attack(10)` and subtract `10` from `hp`.",
+    "starterCode": "# Loop while hp > 0, attacking for 10 each step\nhp = get_enemy_hp()\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Enemy 30 HP -> 3 Strikes",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 30 },
+        "expectedActions": [
+          { "type": "attack", "power": 10 },
+          { "type": "attack", "power": 10 },
+          { "type": "attack", "power": 10 }
+        ]
+      },
+      {
+        "label": "Enemy 15 HP -> 2 Strikes",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 15 },
+        "expectedActions": [
+          { "type": "attack", "power": 10 },
+          { "type": "attack", "power": 10 }
+        ]
+      }
+    ],
+    "allowedOperations": ["get_enemy_hp", "attack", "print"],
+    "hint": "Remember to update `hp -= 10` inside the `while hp > 0:` block so the loop terminates.",
+    "explanation": "While-loops repeat until a condition becomes False; always update loop state to avoid infinite loops.",
+    "solutionReference": "hp = get_enemy_hp()\nwhile hp > 0:\n    attack(10)\n    hp -= 10",
+    "requiredGameActions": ["attack"]
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "fn-01-calc-crit",
+    "name": "Define Damage Function",
+    "description": "Write a reusable function that doubles attack power on a critical hit.",
+    "concept": "Functions",
+    "difficulty": "Normal",
+    "instructions": "Define `calc_damage(atk, is_crit)` that returns `atk * 2` if `is_crit` is True, otherwise returns `atk`.",
+    "starterCode": "def calc_damage(atk, is_crit):\n    # Return doubled atk on critical hits\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Critical Hit",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "calc_damage", "args": [12, true] },
+        "expectedReturn": 24
+      },
+      {
+        "label": "Normal Hit",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "calc_damage", "args": [12, false] },
+        "expectedReturn": 12
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `if is_crit: return atk * 2` and `return atk` otherwise.",
+    "explanation": "Functions encapsulate reusable calculations and pass values back with `return`.",
+    "solutionReference": "def calc_damage(atk, is_crit):\n    if is_crit:\n        return atk * 2\n    return atk",
+    "requiredGameActions": []
+  },
+  {
+    "id": "fn-02-combo-cast",
+    "name": "Reusable Strike Function",
+    "description": "Define and invoke a combat helper function that attacks and defends.",
+    "concept": "Functions",
+    "difficulty": "Normal",
+    "instructions": "Define `guarded_strike(power)` that calls `attack(power)` and then `defend()`. Call `guarded_strike(12)` twice.",
+    "starterCode": "# Define guarded_strike(power) and call it twice with 12\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Two Guarded Strikes",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedActions": [
+          { "type": "attack", "power": 12 },
+          { "type": "defend" },
+          { "type": "attack", "power": 12 },
+          { "type": "defend" }
+        ]
+      }
+    ],
+    "allowedOperations": ["attack", "defend", "print"],
+    "hint": "Put `attack(power)` and `defend()` inside `def guarded_strike(power):`, then call it in a loop or twice.",
+    "explanation": "Functions can group multi-step combat combos into clean single calls.",
+    "solutionReference": "def guarded_strike(power):\n    attack(power)\n    defend()\n\nguarded_strike(12)\nguarded_strike(12)",
+    "requiredGameActions": ["attack", "defend"]
+  },
+  {
+    "id": "fn-03-factorial-rune",
+    "name": "Recursive Factorial Spell",
+    "description": "Compute factorial `n!` using recursion or a clean helper function.",
+    "concept": "Functions",
+    "difficulty": "Hard",
+    "instructions": "Define `factorial(n)` that returns `1` when `n <= 1`, and `n * factorial(n - 1)` for larger integers.",
+    "starterCode": "def factorial(n):\n    # Base case for n <= 1, recursive case otherwise\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "factorial(0) == 1",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "factorial", "args": [0] },
+        "expectedReturn": 1
+      },
+      {
+        "label": "factorial(5) == 120",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "factorial", "args": [5] },
+        "expectedReturn": 120
+      },
+      {
+        "label": "factorial(6) == 720",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "factorial", "args": [6] },
+        "expectedReturn": 720
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Always return `1` when `n <= 1` so recursion stops safely.",
+    "explanation": "Recursion breaks a problem into smaller calls until reaching a base case.",
+    "solutionReference": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
+    "requiredGameActions": []
+  }
+]

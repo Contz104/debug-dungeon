@@ -1,0 +1,97 @@
+[
+  {
+    "id": "op-01-critical-math",
+    "name": "Critical Damage Multiplier",
+    "description": "Compute total damage from base attack and bonus multiplier.",
+    "concept": "Operators",
+    "difficulty": "Easy",
+    "instructions": "Given `base_atk` and `bonus`, compute `total = base_atk * 2 + bonus`, print `total`, and call `attack(total)`.",
+    "starterCode": "# Compute total = base_atk * 2 + bonus\ntotal = 0\n",
+    "expectedOutput": ["25"],
+    "testCases": [
+      {
+        "label": "Base 10 + Bonus 5",
+        "inputs": { "base_atk": 10, "bonus": 5 },
+        "context": { "playerHp": 100, "enemyHp": 60 },
+        "expectedOutput": ["25"],
+        "expectedVars": { "total": 25 },
+        "expectedActions": [{ "type": "attack", "power": 25 }]
+      },
+      {
+        "label": "Base 14 + Bonus 2",
+        "inputs": { "base_atk": 14, "bonus": 2 },
+        "context": { "playerHp": 100, "enemyHp": 60 },
+        "expectedOutput": ["30"],
+        "expectedVars": { "total": 30 },
+        "expectedActions": [{ "type": "attack", "power": 30 }]
+      }
+    ],
+    "allowedOperations": ["print", "attack"],
+    "hint": "Multiplication (*) happens before addition (+), so `base_atk * 2 + bonus` works directly.",
+    "explanation": "Arithmetic operators follow standard order of operations.",
+    "solutionReference": "total = base_atk * 2 + bonus\nprint(total)\nattack(total)",
+    "requiredGameActions": ["attack"]
+  },
+  {
+    "id": "op-02-potion-split",
+    "name": "Integer Division & Remainder",
+    "description": "Split mana shards evenly and compute leftover shards.",
+    "concept": "Operators",
+    "difficulty": "Normal",
+    "instructions": "Given `shards` and `cost`, compute `potions = shards // cost` and `leftover = shards % cost`. Print `potions` then `leftover`.",
+    "starterCode": "# Use // for integer division and % for remainder\n",
+    "expectedOutput": ["3", "2"],
+    "testCases": [
+      {
+        "label": "17 Shards / Cost 5",
+        "inputs": { "shards": 17, "cost": 5 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["3", "2"],
+        "expectedVars": { "potions": 3, "leftover": 2 }
+      },
+      {
+        "label": "20 Shards / Cost 4",
+        "inputs": { "shards": 20, "cost": 4 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["5", "0"],
+        "expectedVars": { "potions": 5, "leftover": 0 }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "`//` gives the whole number quotient and `%` gives the remainder.",
+    "explanation": "Floor division and modulo are essential for resource, grid, and turn calculations.",
+    "solutionReference": "potions = shards // cost\nleftover = shards % cost\nprint(potions)\nprint(leftover)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "op-03-armor-mitigation",
+    "name": "Net Damage Calculation",
+    "description": "Reduce incoming damage by defense without going below 1.",
+    "concept": "Operators",
+    "difficulty": "Normal",
+    "instructions": "Given `incoming` and `defense`, compute `net = max(1, incoming - defense)` and print `net`.",
+    "starterCode": "# Compute net damage with a minimum of 1\n",
+    "expectedOutput": ["12"],
+    "testCases": [
+      {
+        "label": "Incoming 20 vs Def 8",
+        "inputs": { "incoming": 20, "defense": 8 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["12"],
+        "expectedVars": { "net": 12 }
+      },
+      {
+        "label": "High Defense Floor",
+        "inputs": { "incoming": 5, "defense": 12 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["1"],
+        "expectedVars": { "net": 1 }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `max(1, incoming - defense)` to clamp damage so it never drops below 1.",
+    "explanation": "Clamping values with min/max keeps combat formulas balanced.",
+    "solutionReference": "net = max(1, incoming - defense)\nprint(net)",
+    "requiredGameActions": []
+  }
+]

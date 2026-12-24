@@ -1,0 +1,95 @@
+[
+  {
+    "id": "str-01-normalize-spell",
+    "name": "Normalize Spell Name",
+    "description": "Trim surrounding spaces and convert a spell incantation to uppercase.",
+    "concept": "Strings",
+    "difficulty": "Normal",
+    "instructions": "Given string `raw_spell`, strip leading/trailing spaces and convert it to uppercase in variable `clean_spell`, then print `clean_spell`.",
+    "starterCode": "# Strip spaces and uppercase raw_spell\n",
+    "expectedOutput": ["FIREBALL"],
+    "testCases": [
+      {
+        "label": "Messy Fireball",
+        "inputs": { "raw_spell": "  fireball  " },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["FIREBALL"],
+        "expectedVars": { "clean_spell": "FIREBALL" }
+      },
+      {
+        "label": "Mixed Case Shield",
+        "inputs": { "raw_spell": " RuneShield " },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["RUNESHIELD"],
+        "expectedVars": { "clean_spell": "RUNESHIELD" }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Chain `.strip()` and `.upper()` on `raw_spell`.",
+    "explanation": "Normalizing string inputs prevents case and whitespace mismatches.",
+    "solutionReference": "clean_spell = raw_spell.strip().upper()\nprint(clean_spell)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "str-02-count-vowels",
+    "name": "Count Arcane Vowels",
+    "description": "Count how many vowels (`a, e, i, o, u`) appear in a word.",
+    "concept": "Strings",
+    "difficulty": "Hard",
+    "instructions": "Define `count_vowels(text)` that counts case-insensitive vowels (`a, e, i, o, u`) and returns the integer count.",
+    "starterCode": "def count_vowels(text):\n    # Count a, e, i, o, u regardless of case\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Dungeon",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "count_vowels", "args": ["Dungeon"] },
+        "expectedReturn": 3
+      },
+      {
+        "label": "STARLESS",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "count_vowels", "args": ["STARLESS"] },
+        "expectedReturn": 2
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Convert `text` to `.lower()`, loop over each character `ch`, and check `if ch in \"aeiou\":`.",
+    "explanation": "Strings are iterable sequences of characters that work naturally with `for` and `in`.",
+    "solutionReference": "def count_vowels(text):\n    count = 0\n    for ch in text.lower():\n        if ch in \"aeiou\":\n            count += 1\n    return count",
+    "requiredGameActions": []
+  },
+  {
+    "id": "str-03-palindrome-seal",
+    "name": "Mirror Rune Palindrome",
+    "description": "Check whether a rune string reads identically forwards and backwards.",
+    "concept": "Strings",
+    "difficulty": "Expert",
+    "instructions": "Define `is_palindrome(word)` that returns `True` if `word.lower()` is a palindrome and `False` otherwise.",
+    "starterCode": "def is_palindrome(word):\n    # Return True if word reads the same forwards and backwards\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Level -> True",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "is_palindrome", "args": ["Level"] },
+        "expectedReturn": true
+      },
+      {
+        "label": "Goblin -> False",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "is_palindrome", "args": ["Goblin"] },
+        "expectedReturn": false
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Build the reversed string by prepending characters `rev = ch + rev`, then compare `clean == rev`.",
+    "explanation": "Reversing a string or using two-pointer indices checks symmetry cleanly.",
+    "solutionReference": "def is_palindrome(word):\n    clean = word.lower()\n    rev = \"\"\n    for ch in clean:\n        rev = ch + rev\n    return clean == rev",
+    "requiredGameActions": []
+  }
+]

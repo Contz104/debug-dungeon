@@ -1,0 +1,80 @@
+[
+  {
+    "id": "var-01-weapon-power",
+    "name": "Forge Weapon Power",
+    "description": "Declare an integer variable and strike the monster with it.",
+    "concept": "Variables",
+    "difficulty": "Easy",
+    "instructions": "Create a variable named `damage` with the value `15`, print `damage`, and call `attack(damage)`.",
+    "starterCode": "# Set damage to 15, print it, and call attack(damage)\ndamage = 0\n",
+    "expectedOutput": ["15"],
+    "testCases": [
+      {
+        "label": "Default Strike",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 40 },
+        "expectedOutput": ["15"],
+        "expectedVars": { "damage": 15 },
+        "expectedActions": [{ "type": "attack", "power": 15 }]
+      }
+    ],
+    "allowedOperations": ["print", "attack"],
+    "hint": "Assign `damage = 15`, then call `print(damage)` and `attack(damage)`.",
+    "explanation": "Variables store values so your program can reuse them in outputs and combat actions.",
+    "solutionReference": "damage = 15\nprint(damage)\nattack(damage)",
+    "requiredGameActions": ["attack"]
+  },
+  {
+    "id": "var-02-hero-banner",
+    "name": "Adventurer Data Types",
+    "description": "Combine string, integer, and boolean variables cleanly.",
+    "concept": "Data Types",
+    "difficulty": "Easy",
+    "instructions": "Set `hero = \"Knight\"`, `level = 3`, and `ready = True`. Print `hero` and `ready` on separate lines.",
+    "starterCode": "# Define hero (str), level (int), and ready (bool)\n",
+    "expectedOutput": ["Knight", "True"],
+    "testCases": [
+      {
+        "label": "Verify Data Types",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["Knight", "True"],
+        "expectedVars": { "hero": "Knight", "level": 3, "ready": true }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Strings use quotes like \"Knight\", integers have no quotes, and booleans are True or False.",
+    "explanation": "Strings, integers, and booleans are core data types used to model RPG attributes.",
+    "solutionReference": "hero = \"Knight\"\nlevel = 3\nready = True\nprint(hero)\nprint(ready)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "var-03-swap-runes",
+    "name": "Swap Arcane Runes",
+    "description": "Swap the values of two existing variables `a` and `b`.",
+    "concept": "Variables",
+    "difficulty": "Normal",
+    "instructions": "Given variables `a` and `b`, swap their values so `a` holds the original `b` and `b` holds the original `a`.",
+    "starterCode": "# Swap the values of a and b using a temporary variable\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Swap 10 and 25",
+        "inputs": { "a": 10, "b": 25 },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedVars": { "a": 25, "b": 10 }
+      },
+      {
+        "label": "Swap Fire and Ice",
+        "inputs": { "a": "Fire", "b": "Ice" },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedVars": { "a": "Ice", "b": "Fire" }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Save `a` in a temporary variable `temp = a` before overwriting `a = b`.",
+    "explanation": "Using a temporary variable prevents losing the original value during reassignment.",
+    "solutionReference": "temp = a\na = b\nb = temp",
+    "requiredGameActions": []
+  }
+]

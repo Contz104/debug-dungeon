@@ -1,0 +1,95 @@
+[
+  {
+    "id": "arr-01-loot-total",
+    "name": "Count Dungeon Gold",
+    "description": "Sum all gold values stored in an array/list.",
+    "concept": "Arrays",
+    "difficulty": "Normal",
+    "instructions": "Given a list of integers `loot`, compute the total sum into `total` and print `total`.",
+    "starterCode": "# Sum all numbers in the loot list\ntotal = 0\n",
+    "expectedOutput": ["45"],
+    "testCases": [
+      {
+        "label": "Standard Loot Bag",
+        "inputs": { "loot": [10, 15, 20] },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["45"],
+        "expectedVars": { "total": 45 }
+      },
+      {
+        "label": "Empty Bag",
+        "inputs": { "loot": [] },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["0"],
+        "expectedVars": { "total": 0 }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Iterate with `for coin in loot:` and add each `coin` to `total` (or use `sum(loot)`).",
+    "explanation": "Lists hold ordered sequences of values that can be iterated element by element.",
+    "solutionReference": "total = 0\nfor coin in loot:\n    total += coin\nprint(total)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "arr-02-filter-strong",
+    "name": "Filter Critical Hits",
+    "description": "Build a new list containing only attacks greater than or equal to 10.",
+    "concept": "Arrays",
+    "difficulty": "Hard",
+    "instructions": "Given list `hits`, create a new list `strong` containing only elements `>= 10` in the same order, then print `strong`.",
+    "starterCode": "# Collect hits >= 10 into strong\nstrong = []\n",
+    "expectedOutput": ["[12, 10, 18]"],
+    "testCases": [
+      {
+        "label": "Mixed Hit List",
+        "inputs": { "hits": [4, 12, 9, 10, 18] },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["[12, 10, 18]"],
+        "expectedVars": { "strong": [12, 10, 18] }
+      },
+      {
+        "label": "All Weak Hits",
+        "inputs": { "hits": [2, 5, 7] },
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "expectedOutput": ["[]"],
+        "expectedVars": { "strong": [] }
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Loop over `hits`, check `if h >= 10:`, and call `strong.append(h)`.",
+    "explanation": "Filtering builds a subset list using a condition inside a loop.",
+    "solutionReference": "strong = []\nfor h in hits:\n    if h >= 10:\n        strong.append(h)\nprint(strong)",
+    "requiredGameActions": []
+  },
+  {
+    "id": "arr-03-max-threat",
+    "name": "Find Strongest Monster",
+    "description": "Locate the largest value in a non-empty list without mutating it.",
+    "concept": "Arrays",
+    "difficulty": "Hard",
+    "instructions": "Define `find_max(nums)` that returns the largest number in `nums`.",
+    "starterCode": "def find_max(nums):\n    # Return the maximum number in nums\n    pass\n",
+    "expectedOutput": [],
+    "testCases": [
+      {
+        "label": "Positive Threats",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "find_max", "args": [[7, 22, 14, 9]] },
+        "expectedReturn": 22
+      },
+      {
+        "label": "Negative Values",
+        "inputs": {},
+        "context": { "playerHp": 100, "enemyHp": 50 },
+        "invokeFunction": { "name": "find_max", "args": [[-10, -3, -25]] },
+        "expectedReturn": -3
+      }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Initialize `best = nums[0]` and update `best` whenever a larger element is found.",
+    "explanation": "Initializing with `nums[0]` ensures the algorithm works even when all numbers are negative.",
+    "solutionReference": "def find_max(nums):\n    best = nums[0]\n    for n in nums:\n        if n > best:\n            best = n\n    return best",
+    "requiredGameActions": []
+  }
+]
