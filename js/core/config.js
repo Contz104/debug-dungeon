@@ -8,8 +8,8 @@ export const APP_META = Object.freeze({
   studio: 'Starless Studio',
   developer: 'CONTZ104',
   tagline: 'Every Error Has a Source. Every Source Has a Solution.',
-  version: '0.4.0',
-  phase: 'PHASE 04 — CODING CHALLENGE ENGINE FOUNDATION',
+  version: '0.5.0',
+  phase: 'PHASE 05 — TURN-BASED COMBAT SYSTEM FOUNDATION',
   saveSchemaVersion: 1,
 });
 
@@ -68,7 +68,7 @@ export const ROADMAP_PHASES = Object.freeze([
   { id: '02', name: 'Starless Sprite Forge Foundation', status: 'done', summary: 'Original pixel-art import, metadata format, animation preview, sprite-sheet assembly & export.' },
   { id: '03', name: 'Main Game Foundation & Navigation', status: 'done', summary: 'Main menu, 12-screen router, GameState, coding mode selection, player profile & persistent settings.' },
   { id: '04', name: 'Coding Challenge Engine Foundation', status: 'done', summary: '24 JSON challenges, Shared Program IR, restricted Python parser/interpreter, validator & dev tester.' },
-  { id: '05', name: 'Programming Engine & Veteran Mode', status: 'pending', summary: 'Custom restricted Python-style parser, safe interpreter, code editor & test-case validator.' },
+  { id: '05', name: 'Turn-Based Combat System Foundation', status: 'done', summary: 'Player/monster combat stats, damage/crit/defend/heal engine, basic AI, CombatManager, UI & bounded log.' },
   { id: '06', name: 'Apprentice Mode & Visual Coding', status: 'pending', summary: 'Scratch-inspired drag-and-drop block editor compiling to the shared program representation.' },
   { id: '07', name: 'Monster & Challenge Database', status: 'pending', summary: 'Themed monsters, floor-tiered challenges, controlled variations & original pixel sprites.' },
   { id: '08', name: 'Roguelike Reward System', status: 'pending', summary: '3-4 unique randomized rewards, rarity tiers, inventory, equipment, skills & relics.' },

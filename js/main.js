@@ -17,6 +17,7 @@ import {
 import { PlayerProfileStore } from './progression/playerProfile.js';
 import { ScreenManager } from './ui/screenManager.js';
 import { GameController } from './ui/gameController.js';
+import { CombatController } from './combat/combat-controller.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -38,6 +39,12 @@ const controller = new GameController({
   screenManager,
 });
 
+const combatController = new CombatController({
+  eventBus,
+  gameState,
+  screenManager,
+});
+
 function bootstrap() {
   const headerCanvas = document.getElementById('dd-header-emblem');
   if (headerCanvas) {
@@ -49,6 +56,7 @@ function bootstrap() {
     renderPixelMatrix(menuCrest, DEBUG_DUNGEON_CREST_16X16, EMBLEM_PALETTE, 5);
   }
 
+  combatController.init();
   controller.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
 }
@@ -68,5 +76,6 @@ export {
   gameState,
   screenManager,
   controller,
+  combatController,
   bootstrap,
 };

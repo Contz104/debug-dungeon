@@ -1,0 +1,102 @@
+/**
+ * DEBUG DUNGEON — Player Combat Statistics & Health Management (Phase 05)
+ * Ready for future equipment, relic, and skill modifiers.
+ */
+
+import { BASE_CHARACTER_STATS } from '../core/config.js';
+
+export const PLAYER_STATUS = Object.freeze({
+  READY: 'ready',
+  DEFENDING: 'defending',
+  DEFEATED: 'defeated',
+});
+
+export function createPlayerCombatant(overrides = {}) {
+  const maxHp = Math.max(1, Number(overrides.maxHp ?? BASE_CHARACTER_STATS.maxHp));
+  const rawHp = Number(overrides.hp ?? maxHp);
+  const hp = Math.max(0, Math.min(maxHp, rawHp));
+
+  return {
+    name: String(overrides.name || 'Adventurer'),
+    portraitId: overrides.portraitId || 'arcane-knight',
+    hp,
+    maxHp,
+    attack: Math.max(1, Number(overrides.attack ?? BASE_CHARACTER_STATS.attack)),
+    defense: Math.max(0, Number(overrides.defense ?? BASE_CHARACTER_STATS.defense)),
+    critChance: Math.max(0, Math.min(1, Number(overrides.critChance ?? BASE_CHARACTER_STATS.critChance))),
+    critDamage: Math.max(1, Number(overrides.critDamage ?? 1.5)),
+    status: hp <= 0 ? PLAYER_STATUS.DEFEATED : PLAYER_STATUS.READY,
+    defending: false,
+    defenseBonus: 0,
+    availableActions: ['attack', 'defend', 'heal'],
+    modifiers: {
+      attackBonus: Number(overrides.modifiers?.attackBonus ?? 0),
+      defenseBonus: Number(overrides.modifiers?.defenseBonus ?? 0),
+      critChanceBonus: Number(overrides.modifiers?.critChanceBonus ?? 0),
+    },
+  };
+}
+
+export function isPlayerAlive(player) {
+  return Boolean(player && player.hp > 0 && player.status !== PLAYER_STATUS.DEFEATED);
+}
+
+export function getEffectivePlayerStats(player) {
+  return {
+    attack: Math.max(1, player.attack + (player.modifiers?.attackBonus || 0)),
+    defense: Math.max(0, player.defense + (player.modifiers?.defenseBonus || 0) + (player.defending ? player.defenseBonus : 0)),
+    critChance: Math.max(0, Math.min(1, player.critChance + (player.modifiers?.critChanceBonus || 0))),
+    critDamage: player.critDamage,
+  };
+}
+
+export function applyPlayerDamage(player, amount) {
+  const dmg = Math.max(0, Math.floor(Number(amount) || 0));
+  const before = player.hp;
+  player.hp = Math.max(0, player.hp - dmg);
+  if (player.hp === 0) {
+    player.status = PLAYER_STATUS.DEFEATED;
+    player.defending = false;
+    player.defenseBonus = 0;
+  }
+  return {
+    damageApplied: before - player.hp,
+    remainingHp: player.hp,
+    defeated: player.hp === 0,
+  };
+}
+
+export function applyPlayerHeal(player, amount) {
+  if (!isPlayerAlive(player)) {
+    return { healed: 0, currentHp: player.hp, blockedReason: 'dead' };
+  }
+  const healAmt = Math.max(0, Math.floor(Number(amount) || 0));
+  const before = player.hp;
+  player.hp = Math.min(player.maxHp, player.hp + healAmt);
+  return {
+    healed: player.hp - before,
+    currentHp: player.hp,
+    blockedReason: null,
+  };
+}
+
+export function applyPlayerDefend(player) {
+  if (!isPlayerAlive(player)) {
+    return { applied: false, defenseBonus: 0 };
+  }
+  // Non-stacking temporary defensive boost for the upcoming monster turn
+  const bonus = Math.max(4, Math.ceil(player.defense * 0.75));
+  player.defending = true;
+  player.defenseBonus = bonus;
+  player.status = PLAYER_STATUS.DEFENDING;
+  return { applied: true, defenseBonus: bonus };
+}
+
+export function clearPlayerDefend(player) {
+  if (!player) return;
+  player.defending = false;
+  player.defenseBonus = 0;
+  if (player.hp > 0) {
+    player.status = PLAYER_STATUS.READY;
+  }
+}

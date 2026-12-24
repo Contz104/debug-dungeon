@@ -310,21 +310,123 @@
         </div>
       </section>
 
-      <!-- 5. COMBAT (DEVELOPMENT PLACEHOLDER) -->
+      <!-- 5. COMBAT (PHASE 05 — TURN-BASED COMBAT FOUNDATION) -->
       <section id="screen-combat" class="dd-screen" aria-labelledby="heading-combat" aria-hidden="true">
         <div class="dd-screen-bar">
-          <h2 id="heading-combat" class="dd-section-title">Combat Arena</h2>
-          <button type="button" class="pixel-btn" data-navigate="dungeon">Back to Dungeon</button>
+          <div class="dd-scale-controls">
+            <h2 id="heading-combat" class="dd-section-title">Combat Arena</h2>
+            <span id="dd-combat-turn-badge" class="pixel-badge pixel-badge--gold">TURN 1 · PLAYER TURN</span>
+          </div>
+          <div class="dd-scale-controls">
+            <select id="dd-combat-monster-select" class="pixel-select" style="max-width: 230px;" aria-label="Select test monster"></select>
+            <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-combat-start">Start Battle</button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="dungeon">Dungeon</button>
+          </div>
         </div>
-        <div class="dd-placeholder-banner">
-          DEVELOPMENT PLACEHOLDER (PHASE 04–06): Turn-based programming combat, monster turns, restricted Python interpreter (Veteran), and visual block engine (Apprentice) are not yet implemented.
-        </div>
-        <article class="pixel-panel">
-          <div class="dd-stat-row"><span>Selected Coding Mode</span><strong id="dd-combat-mode-readout" class="text-purple">--</strong></div>
-          <div class="dd-stat-row"><span>Player HP</span><strong id="dd-combat-hp-readout" class="text-crimson">100 / 100 HP</strong></div>
-          <div class="dd-stat-row"><span>Current Monster Slot</span><strong class="text-muted">null (Phase 04/07)</strong></div>
-          <div class="dd-stat-row"><span>Current Challenge Slot</span><strong class="text-muted">null (Phase 05/07)</strong></div>
+
+        <!-- Victory / Defeat Result Banner -->
+        <article id="dd-combat-result-panel" class="pixel-panel pixel-panel--gold hidden">
+          <div class="dd-screen-bar">
+            <div>
+              <h3 id="dd-combat-result-title" class="dd-section-title">VICTORY</h3>
+              <p id="dd-combat-result-summary" class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-top: 6px;"></p>
+            </div>
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-combat-rematch">Fight Again</button>
+              <button type="button" class="pixel-btn" data-navigate="dungeon">Return to Dungeon</button>
+            </div>
+          </div>
         </article>
+
+        <!-- Combat Arena: Player vs Monster -->
+        <div class="dd-combat-arena">
+          <div class="dd-combatant dd-combatant--player">
+            <div class="dd-combatant__head">
+              <div class="dd-combatant__sprite">
+                <canvas id="dd-c-player-canvas" class="pixel-canvas" width="64" height="64" aria-label="Player Sprite"></canvas>
+              </div>
+              <div class="dd-combatant__info">
+                <span id="dd-c-player-name" class="dd-combatant__name">Adventurer</span>
+                <span id="dd-c-player-stats" class="font-mono text-muted" style="font-size: var(--dd-text-xs);">ATK 10 · DEF 5 · CRIT 5%</span>
+                <span id="dd-c-player-feedback" class="dd-combat-float">READY</span>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs);">
+              <span>PLAYER HP</span>
+              <strong id="dd-c-player-hp-text" class="text-emerald">100 / 100 HP</strong>
+            </div>
+            <div class="pixel-bar" role="progressbar" aria-label="Player HP">
+              <div id="dd-c-player-hp-fill" class="pixel-bar__fill pixel-bar__fill--emerald" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="dd-combatant dd-combatant--monster">
+            <div class="dd-combatant__head">
+              <div class="dd-combatant__sprite">
+                <canvas id="dd-c-monster-canvas" class="pixel-canvas" width="64" height="64" aria-label="Monster Sprite"></canvas>
+              </div>
+              <div class="dd-combatant__info">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span id="dd-c-monster-name" class="dd-combatant__name">Syntax Slime</span>
+                  <span id="dd-c-monster-type" class="pixel-badge pixel-badge--crimson">SYNTAX</span>
+                </div>
+                <span id="dd-c-monster-stats" class="font-mono text-muted" style="font-size: var(--dd-text-xs);">ATK 9 · DEF 2</span>
+                <span id="dd-c-monster-feedback" class="dd-combat-float">ACTIVE</span>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs);">
+              <span>MONSTER HP</span>
+              <strong id="dd-c-monster-hp-text" class="text-crimson">45 / 45 HP</strong>
+            </div>
+            <div class="pixel-bar" role="progressbar" aria-label="Monster HP">
+              <div id="dd-c-monster-hp-fill" class="pixel-bar__fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Challenge Workspace + Combat Log -->
+        <div class="dd-combat-stage">
+          <article class="pixel-panel pixel-panel--purple" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+            <div class="dd-section-header">
+              <h3 id="dd-combat-ch-name" class="dd-section-title">Loading Challenge...</h3>
+              <span id="dd-combat-validation-status" class="pixel-badge">AWAITING SOLUTION</span>
+            </div>
+
+            <div class="dd-stat-row" style="padding: 4px 0;">
+              <span>Mode: <strong id="dd-combat-mode-readout" class="text-purple">--</strong> · <span id="dd-combat-hp-readout" class="text-emerald">100/100 HP</span></span>
+              <strong id="dd-combat-ch-meta" class="text-gold">--</strong>
+            </div>
+
+            <p id="dd-combat-ch-instructions" style="font-size: var(--dd-text-sm);"></p>
+            <p class="font-mono text-muted" style="font-size: var(--dd-text-xs);">
+              Allowed functions: <strong id="dd-combat-ch-allowed" class="text-purple">--</strong>
+            </p>
+
+            <div id="dd-combat-error-box" class="dd-combat-error hidden"></div>
+
+            <textarea id="dd-combat-code" class="dd-combat-editor" spellcheck="false" aria-label="Combat coding solution input"></textarea>
+
+            <div class="dd-scale-controls">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-combat-submit">Execute Solution</button>
+              <button type="button" class="pixel-btn" id="dd-btn-combat-reset-code">Reset Code</button>
+              <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-btn-combat-hint">Hint</button>
+              <select id="dd-combat-stance" class="pixel-select" style="max-width: 190px;" aria-label="Default stance for non-action challenges">
+                <option value="attack">Stance: Attack</option>
+                <option value="defend">Stance: Defend</option>
+                <option value="heal">Stance: Heal</option>
+              </select>
+            </div>
+            <p id="dd-combat-hint-text" class="hidden font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+          </article>
+
+          <article class="pixel-panel" style="display: flex; flex-direction: column; gap: var(--dd-space-2);">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Combat Log</h3>
+              <span class="pixel-badge">LIVE</span>
+            </div>
+            <div id="dd-combat-log-list" class="dd-combat-log" aria-live="polite"></div>
+          </article>
+        </div>
       </section>
 
       <!-- 6. REWARD (DEVELOPMENT PLACEHOLDER) -->

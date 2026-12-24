@@ -1,0 +1,383 @@
+/**
+ * DEBUG DUNGEON — Turn-Based Combat Manager (Phase 05)
+ * Connects Phase 04 Coding Challenge Engine validation with turn-based RPG combat.
+ */
+
+import { runChallenge } from '../coding-engine/challenge-runner.js';
+import { parsePythonToSharedProgram } from '../coding-engine/python-parser.js';
+import { compileBlocksToSharedProgram } from '../coding-engine/shared-program.js';
+import { executeSharedProgram } from '../coding-engine/python-interpreter.js';
+import {
+  createPlayerCombatant,
+  isPlayerAlive,
+  clearPlayerDefend,
+} from './player-combat.js';
+import {
+  createMonsterCombatant,
+  isMonsterAlive,
+} from './monster-combat.js';
+import { chooseMonsterAction } from './monster-ai.js';
+import {
+  selectPrimaryAction,
+  resolvePlayerCombatAction,
+  resolveMonsterCombatAction,
+} from './combat-actions.js';
+import { CombatLog } from './combat-log.js';
+import { COMBAT_OUTCOMES, createCombatResult } from './combat-results.js';
+import { COMBAT_PHASES, CombatStateMachine } from './combat-state.js';
+
+export class CombatManager {
+  constructor({ eventBus = null, rng = Math.random, maxLogEntries = 50 } = {}) {
+    this.eventBus = eventBus;
+    this.rng = rng;
+    this.stateMachine = new CombatStateMachine();
+    this.log = new CombatLog(maxLogEntries);
+
+    this.player = null;
+    this.monster = null;
+    this.codingMode = 'veteran';
+    this.challengePool = [];
+    this.challengeCursor = 0;
+    this.currentChallenge = null;
+
+    this.lastValidation = null;
+    this.lastPlayerFeedback = null;
+    this.lastMonsterFeedback = null;
+    this.result = null;
+
+    this.metrics = {
+      totalDamageDealt: 0,
+      totalDamageTaken: 0,
+      challengesSolved: 0,
+      challengesFailed: 0,
+      criticalHits: 0,
+    };
+  }
+
+  startCombat({
+    player = {},
+    monster = 'syntax-slime',
+    codingMode = 'veteran',
+    challenge = null,
+    challengePool = [],
+  } = {}) {
+    this.player = createPlayerCombatant(player);
+    this.monster = createMonsterCombatant(monster);
+    this.codingMode = codingMode;
+    this.challengePool = Array.isArray(challengePool) ? challengePool.slice() : [];
+    this.challengeCursor = 0;
+    this.currentChallenge = challenge || this.challengePool[0] || null;
+
+    this.lastValidation = null;
+    this.lastPlayerFeedback = null;
+    this.lastMonsterFeedback = null;
+    this.result = null;
+    this.metrics = {
+      totalDamageDealt: 0,
+      totalDamageTaken: 0,
+      challengesSolved: 0,
+      challengesFailed: 0,
+      criticalHits: 0,
+    };
+
+    this.log.clear();
+    this.stateMachine.beginCombat();
+
+    this.log.add({
+      turn: this.stateMachine.turnNumber,
+      type: 'system',
+      message: `Combat started! ${this.player.name} encounters ${this.monster.name} (${this.monster.hp} HP).`,
+    });
+
+    this._emit('combat:started');
+    return this.getSnapshot();
+  }
+
+  setChallenge(challenge) {
+    this.currentChallenge = challenge;
+    this.lastValidation = null;
+    this._emit('combat:updated');
+  }
+
+  _pickNextChallenge() {
+    if (this.challengePool.length === 0) return;
+    this.challengeCursor = (this.challengeCursor + 1) % this.challengePool.length;
+    this.currentChallenge = this.challengePool[this.challengeCursor];
+  }
+
+  /**
+   * Core Turn Flow:
+   * Validate code/blocks via Phase 04 engine -> Resolve player action -> Check victory
+   * -> Resolve single monster turn -> Expire temporary defend -> Check defeat -> Next turn.
+   */
+  submitSolution({ code = '', blocks = null, intendedAction = 'attack', limits = {} } = {}) {
+    if (this.stateMachine.isEnded()) {
+      return {
+        accepted: false,
+        reason: 'Combat has already ended.',
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    if (!this.stateMachine.canAcceptPlayerAction()) {
+      return {
+        accepted: false,
+        reason: 'Cannot execute another action during this turn.',
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    if (!isPlayerAlive(this.player)) {
+      return {
+        accepted: false,
+        reason: 'Defeated player cannot execute combat actions.',
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    if (!this.currentChallenge) {
+      return {
+        accepted: false,
+        reason: 'No active coding challenge assigned for this turn.',
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    const turn = this.stateMachine.turnNumber;
+    this.log.add({
+      turn,
+      type: 'challenge',
+      message: `${this.player.name} submitted a solution for "${this.currentChallenge.name}".`,
+    });
+
+    // Step 5: Phase 04 Coding Challenge Engine validates BEFORE any combat action executes
+    const validation = runChallenge({
+      challenge: this.currentChallenge,
+      codingMode: this.codingMode,
+      code,
+      blocks,
+      limits,
+    });
+    this.lastValidation = validation;
+
+    if (!validation.success) {
+      this.metrics.challengesFailed += 1;
+      const errSummary = validation.feedback?.category || 'Validation Failed';
+      this.log.add({
+        turn,
+        type: 'error',
+        message: `Challenge failed (${errSummary}): ${validation.feedback?.message || 'Try again.'}`,
+      });
+      this._emit('combat:updated');
+      return {
+        accepted: false,
+        reason: 'Challenge validation failed.',
+        validation,
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    // Lock turn to prevent duplicate player actions
+    this.stateMachine.markPlayerActed();
+    this.metrics.challengesSolved += 1;
+    this.log.add({
+      turn,
+      type: 'success',
+      message: `Challenge solved (${validation.passed}/${validation.total} tests passed)!`,
+    });
+
+    // Step 6 & 7: Resolve Player Combat Action
+    // When a validated challenge uses live combat queries (no external puzzle inputs),
+    // evaluate once against live player/monster HP so conditional combat logic reacts to the real battle.
+    let effectiveActions = validation.generatedGameActions;
+    const firstTc = this.currentChallenge.testCases?.[0];
+    const hasCustomInputs = firstTc?.inputs && Object.keys(firstTc.inputs).length > 0;
+    const usesLiveQueries =
+      !hasCustomInputs &&
+      Array.isArray(this.currentChallenge.allowedOperations) &&
+      (this.currentChallenge.allowedOperations.includes('get_player_hp') ||
+        this.currentChallenge.allowedOperations.includes('get_enemy_hp'));
+
+    if (usesLiveQueries) {
+      try {
+        const liveProgram =
+          this.codingMode === 'apprentice' && Array.isArray(blocks)
+            ? compileBlocksToSharedProgram(blocks)
+            : parsePythonToSharedProgram(code);
+        const liveExec = executeSharedProgram(liveProgram, {
+          context: { playerHp: this.player.hp, enemyHp: this.monster.hp },
+          allowedFunctions: this.currentChallenge.allowedOperations,
+          limits,
+        });
+        if (liveExec.actions.length > 0) {
+          effectiveActions = liveExec.actions;
+        }
+      } catch {
+        // Fallback safely to validated actions
+      }
+    }
+
+    const action = selectPrimaryAction(effectiveActions, intendedAction);
+    const playerOutcome = resolvePlayerCombatAction({
+      player: this.player,
+      monster: this.monster,
+      action,
+      rng: this.rng,
+    });
+    this.lastPlayerFeedback = playerOutcome;
+
+    if (playerOutcome.type === 'attack') {
+      this.metrics.totalDamageDealt += playerOutcome.damage;
+      if (playerOutcome.isCritical) {
+        this.metrics.criticalHits += 1;
+        this.log.add({
+          turn,
+          type: 'crit',
+          message: `CRITICAL HIT! ${this.player.name} struck ${this.monster.name} for ${playerOutcome.damage} damage!`,
+        });
+      } else {
+        this.log.add({
+          turn,
+          type: 'player',
+          message: `${this.player.name} attacked ${this.monster.name} for ${playerOutcome.damage} damage.`,
+        });
+      }
+    } else if (playerOutcome.type === 'defend') {
+      this.log.add({
+        turn,
+        type: 'player',
+        message: `${this.player.name} raised a defensive guard (+${playerOutcome.defenseBonus} DEF & damage mitigation for next enemy turn).`,
+      });
+    } else if (playerOutcome.type === 'heal') {
+      this.log.add({
+        turn,
+        type: 'heal',
+        message: `${this.player.name} healed for +${playerOutcome.healed} HP (${this.player.hp}/${this.player.maxHp} HP).`,
+      });
+    }
+
+    // Step 8: Check Monster Defeat (Victory)
+    if (!isMonsterAlive(this.monster)) {
+      clearPlayerDefend(this.player);
+      this.stateMachine.transition(COMBAT_PHASES.VICTORY);
+      this.log.add({
+        turn,
+        type: 'victory',
+        message: `${this.monster.name} was defeated! Victory achieved in ${turn} turn(s).`,
+      });
+      this.result = createCombatResult({
+        outcome: COMBAT_OUTCOMES.VICTORY,
+        turnsTaken: turn,
+        ...this.metrics,
+        monster: this.monster,
+        player: this.player,
+        codingMode: this.codingMode,
+      });
+      this._emit('combat:ended');
+      return {
+        accepted: true,
+        validation,
+        playerOutcome,
+        monsterOutcome: null,
+        result: this.result,
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    // Step 9: Monster Turn (strictly once per turn)
+    this.stateMachine.transition(COMBAT_PHASES.MONSTER_TURN);
+    this.stateMachine.markMonsterActed();
+
+    const aiDecision = chooseMonsterAction(this.monster, this.player, turn);
+    const monsterOutcome = resolveMonsterCombatAction({
+      monster: this.monster,
+      player: this.player,
+      aiAction: aiDecision,
+      rng: this.rng,
+    });
+    this.lastMonsterFeedback = monsterOutcome;
+
+    if (monsterOutcome.type === 'defend') {
+      this.log.add({
+        turn,
+        type: 'monster',
+        message: `${this.monster.name} used ${monsterOutcome.name} (+${monsterOutcome.defenseBonus} DEF).`,
+      });
+    } else if (monsterOutcome.type === 'attack' || monsterOutcome.type === 'special') {
+      this.metrics.totalDamageTaken += monsterOutcome.damage;
+      const guardedNote = monsterOutcome.blockedByDefend ? ' (reduced by Defend!)' : '';
+      this.log.add({
+        turn,
+        type: 'monster',
+        message: `${this.monster.name} used ${monsterOutcome.name} and dealt ${monsterOutcome.damage} damage${guardedNote}.`,
+      });
+    }
+
+    // Expire player's temporary defensive stance right after monster's turn (prevents permanent stacking)
+    clearPlayerDefend(this.player);
+
+    // Step 10: Check Player Defeat
+    if (!isPlayerAlive(this.player)) {
+      this.stateMachine.transition(COMBAT_PHASES.DEFEAT);
+      this.log.add({
+        turn,
+        type: 'defeat',
+        message: `${this.player.name} fell in battle on Turn ${turn}.`,
+      });
+      this.result = createCombatResult({
+        outcome: COMBAT_OUTCOMES.DEFEAT,
+        turnsTaken: turn,
+        ...this.metrics,
+        monster: this.monster,
+        player: this.player,
+        codingMode: this.codingMode,
+      });
+      this._emit('combat:ended');
+      return {
+        accepted: true,
+        validation,
+        playerOutcome,
+        monsterOutcome,
+        result: this.result,
+        snapshot: this.getSnapshot(),
+      };
+    }
+
+    // Step 11: Advance to next turn & rotate challenge
+    this.stateMachine.advanceTurn();
+    this._pickNextChallenge();
+    this._emit('combat:updated');
+
+    return {
+      accepted: true,
+      validation,
+      playerOutcome,
+      monsterOutcome,
+      result: null,
+      snapshot: this.getSnapshot(),
+    };
+  }
+
+  getSnapshot() {
+    return {
+      phase: this.stateMachine.phase,
+      turnNumber: this.stateMachine.turnNumber,
+      codingMode: this.codingMode,
+      player: this.player ? { ...this.player } : null,
+      monster: this.monster ? { ...this.monster } : null,
+      currentChallenge: this.currentChallenge,
+      lastValidation: this.lastValidation,
+      lastPlayerFeedback: this.lastPlayerFeedback,
+      lastMonsterFeedback: this.lastMonsterFeedback,
+      log: this.log.getEntries(),
+      result: this.result,
+      metrics: { ...this.metrics },
+    };
+  }
+
+  _emit(eventName) {
+    if (this.eventBus) {
+      this.eventBus.emit(eventName, this.getSnapshot());
+    }
+  }
+}

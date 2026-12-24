@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DEBUG DUNGEON — COMBAT ARENA FOUNDATION STYLES
-   Reserved & structured for Phase 04 (Combat Engine) & Phase 07-09
+   DEBUG DUNGEON — TURN-BASED COMBAT ARENA STYLES (PHASE 05)
+   Dark Fantasy Pixel Art (Obsidian Black, Muted Gold, Mystic Purple)
    ========================================================================== */
 
 .dd-combat-stage {
@@ -11,8 +11,10 @@
 
 .dd-combat-arena {
   background:
-    linear-gradient(180deg, rgba(13, 13, 20, 0.92) 0%, rgba(28, 28, 43, 0.95) 68%, rgba(18, 16, 26, 0.98) 100%);
+    radial-gradient(circle at 50% 0%, rgba(124, 78, 227, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(13, 13, 20, 0.94) 0%, rgba(28, 28, 43, 0.96) 72%, rgba(16, 14, 22, 0.98) 100%);
   border: 2px solid var(--dd-gold-600);
+  box-shadow: var(--dd-shadow-pixel);
   padding: var(--dd-space-4);
   display: grid;
   grid-template-columns: 1fr;
@@ -25,7 +27,7 @@
   flex-direction: column;
   gap: var(--dd-space-2);
   padding: var(--dd-space-3);
-  background: rgba(7, 7, 11, 0.65);
+  background: rgba(7, 7, 11, 0.78);
   border: 2px solid var(--dd-grey-700);
 }
 
@@ -42,12 +44,131 @@
   border-left: 4px solid var(--dd-gold-400);
 }
 
+.dd-combatant__head {
+  display: flex;
+  align-items: center;
+  gap: var(--dd-space-3);
+}
+
+.dd-combatant__sprite {
+  width: 76px;
+  height: 76px;
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-600);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dd-combatant__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dd-combatant__name {
+  font-family: var(--dd-font-pixel);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-gold-300);
+}
+
+.dd-combat-float {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-family: var(--dd-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--dd-grey-600);
+  background: var(--dd-obsidian-900);
+  color: var(--dd-ink-secondary);
+}
+
+.dd-combat-float--dmg {
+  border-color: var(--dd-crimson-500);
+  color: var(--dd-crimson-400);
+  background: rgba(217, 72, 84, 0.16);
+}
+
+.dd-combat-float--crit {
+  border-color: var(--dd-gold-400);
+  color: var(--dd-gold-300);
+  background: rgba(200, 164, 93, 0.24);
+}
+
+.dd-combat-float--heal {
+  border-color: var(--dd-emerald-500);
+  color: var(--dd-emerald-400);
+  background: rgba(61, 184, 122, 0.16);
+}
+
+.dd-combat-float--def {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+  background: rgba(124, 78, 227, 0.18);
+}
+
+.dd-combat-editor {
+  width: 100%;
+  min-height: 150px;
+  padding: var(--dd-space-3);
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-600);
+  color: var(--dd-ink-primary);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-sm);
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 4;
+}
+
+.dd-combat-error {
+  padding: var(--dd-space-3);
+  border: 2px solid var(--dd-crimson-500);
+  background: rgba(217, 72, 84, 0.14);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-primary);
+}
+
 .dd-combat-log {
   background: var(--dd-obsidian-950);
   border: 2px solid var(--dd-grey-700);
   padding: var(--dd-space-3);
   font-family: var(--dd-font-mono);
   font-size: var(--dd-text-xs);
-  max-height: 200px;
+  max-height: 220px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dd-combat-log-row {
+  padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(92, 92, 120, 0.28);
+  color: var(--dd-ink-secondary);
+}
+
+.dd-combat-log-row--crit,
+.dd-combat-log-row--victory {
+  color: var(--dd-gold-300);
+  font-weight: 700;
+}
+
+.dd-combat-log-row--heal,
+.dd-combat-log-row--success {
+  color: var(--dd-emerald-400);
+}
+
+.dd-combat-log-row--monster,
+.dd-combat-log-row--error,
+.dd-combat-log-row--defeat {
+  color: var(--dd-crimson-400);
+}
+
+.dd-combat-log-row--player {
+  color: var(--dd-cyan-400);
 }
