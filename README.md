@@ -4,7 +4,7 @@
 
 - **Developer:** CONTZ104
 - **Studio:** Starless Studio
-- **Genre:** Endless Programming Roguelike RPG
+- **Genre:** Endless Coding Roguelike RPG
 - **Platform:** Website First (Desktop, Laptop, Tablet, Mobile Browser) with Android APK Packaging Readiness
 - **Technology:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON
 - **Visual Style:** Dark Fantasy Pixel Art (Obsidian Black, Muted Gold, Mystic Purple)
