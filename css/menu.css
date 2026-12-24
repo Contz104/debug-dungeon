@@ -1,0 +1,263 @@
+/* ==========================================================================
+   DEBUG DUNGEON — APP SHELL & MENU LAYOUTS
+   ========================================================================== */
+
+.dd-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Persistent Top Header */
+.dd-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--dd-z-sticky);
+  background: rgba(13, 13, 20, 0.94);
+  border-bottom: 2px solid var(--dd-gold-600);
+  padding: var(--dd-space-3) var(--dd-space-4);
+  backdrop-filter: blur(6px);
+}
+
+.dd-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-3);
+}
+
+.dd-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-3);
+}
+
+.dd-brand__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--dd-space-3);
+}
+
+.dd-brand__emblem {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--dd-gold-500);
+  background: var(--dd-obsidian-800);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--dd-shadow-pixel-sm);
+}
+
+.dd-brand__title {
+  font-family: var(--dd-font-pixel);
+  font-size: 0.95rem;
+  color: var(--dd-gold-400);
+  text-shadow: 2px 2px 0 #040407;
+}
+
+.dd-brand__subtitle {
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-muted);
+}
+
+/* Primary Screen Navigation */
+.dd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-2);
+}
+
+.dd-nav .pixel-btn {
+  flex: 1 1 auto;
+  padding: var(--dd-space-2) var(--dd-space-3);
+  font-size: var(--dd-text-xs);
+}
+
+/* Main Content Stage */
+.dd-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--dd-space-4);
+}
+
+.dd-screen {
+  display: none;
+  flex-direction: column;
+  gap: var(--dd-space-5);
+}
+
+.dd-screen--active {
+  display: flex;
+}
+
+/* Hero Banner */
+.dd-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-4);
+  background:
+    linear-gradient(135deg, rgba(124, 78, 227, 0.14) 0%, rgba(13, 13, 20, 0.96) 55%, rgba(200, 164, 93, 0.12) 100%);
+}
+
+.dd-hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dd-space-2);
+}
+
+.dd-hero__heading {
+  font-family: var(--dd-font-pixel);
+  font-size: var(--dd-text-xl);
+  color: var(--dd-gold-300);
+  text-shadow: 3px 3px 0 #040407;
+}
+
+.dd-hero__tagline {
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-sm);
+  color: var(--dd-purple-400);
+}
+
+.dd-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-3);
+}
+
+/* Modular Grid Primitives */
+.dd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-4);
+}
+
+.dd-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+  margin-bottom: var(--dd-space-3);
+  padding-bottom: var(--dd-space-2);
+  border-bottom: 1px solid var(--dd-grey-700);
+}
+
+.dd-section-title {
+  font-family: var(--dd-font-pixel);
+  font-size: var(--dd-text-sm);
+  color: var(--dd-gold-400);
+}
+
+/* Swatches & Token Cards */
+.dd-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: var(--dd-space-3);
+}
+
+.dd-swatch {
+  background: var(--dd-obsidian-900);
+  border: 2px solid var(--dd-grey-700);
+  padding: var(--dd-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+}
+
+.dd-swatch__chip {
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dd-swatch__name {
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  font-weight: 700;
+  color: var(--dd-ink-primary);
+}
+
+.dd-swatch__hex {
+  font-family: var(--dd-font-mono);
+  font-size: 0.7rem;
+  color: var(--dd-ink-muted);
+}
+
+/* Architecture Roadmap List */
+.dd-phase-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-3);
+}
+
+.dd-phase-card {
+  background: var(--dd-obsidian-900);
+  border: 2px solid var(--dd-grey-700);
+  padding: var(--dd-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+}
+
+.dd-phase-card--current {
+  border-color: var(--dd-gold-500);
+  background: rgba(200, 164, 93, 0.06);
+}
+
+.dd-phase-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+}
+
+/* Diagnostics / Event Log */
+.dd-log-box {
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-700);
+  padding: var(--dd-space-3);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dd-log-entry {
+  display: flex;
+  gap: var(--dd-space-2);
+  border-bottom: 1px dashed rgba(92, 92, 120, 0.3);
+  padding-bottom: 4px;
+}
+
+.dd-log-entry__time {
+  color: var(--dd-ink-muted);
+  flex-shrink: 0;
+}
+
+/* Footer */
+.dd-footer {
+  border-top: 2px solid var(--dd-grey-700);
+  background: var(--dd-obsidian-900);
+  padding: var(--dd-space-4);
+  margin-top: auto;
+}
+
+.dd-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-muted);
+}

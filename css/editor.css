@@ -1,0 +1,54 @@
+/* ==========================================================================
+   DEBUG DUNGEON — CODING WORKSPACE FOUNDATION STYLES
+   Shared tokens for Phase 05 (Veteran Editor) & Phase 06 (Apprentice Blocks)
+   ========================================================================== */
+
+:root {
+  /* Apprentice Visual Block Category Tokens */
+  --dd-block-variables: #d97a36;
+  --dd-block-operators: #3db87a;
+  --dd-block-logic: #4aa8d8;
+  --dd-block-conditions: #c8a45d;
+  --dd-block-loops: #b58932;
+  --dd-block-functions: #7c4ee3;
+  --dd-block-output: #5c7be3;
+  --dd-block-combat: #d94854;
+
+  /* Veteran Syntax Highlight Tokens */
+  --dd-syntax-keyword: #a27bf7;
+  --dd-syntax-string: #66d99e;
+  --dd-syntax-number: #dfc07b;
+  --dd-syntax-func: #7bc7ee;
+  --dd-syntax-comment: #7e7b8a;
+  --dd-syntax-error: #f06e79;
+}
+
+.dd-workspace-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-3);
+  background: var(--dd-obsidian-900);
+  border: 2px solid var(--dd-grey-600);
+  padding: var(--dd-space-3);
+}
+
+.dd-code-surface {
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-700);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-sm);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.dd-console-output {
+  background: #050509;
+  border: 2px solid var(--dd-grey-700);
+  padding: var(--dd-space-3);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-secondary);
+  min-height: 96px;
+  max-height: 220px;
+  overflow-y: auto;
+}

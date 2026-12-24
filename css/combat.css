@@ -1,0 +1,53 @@
+/* ==========================================================================
+   DEBUG DUNGEON — COMBAT ARENA FOUNDATION STYLES
+   Reserved & structured for Phase 04 (Combat Engine) & Phase 07-09
+   ========================================================================== */
+
+.dd-combat-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-4);
+}
+
+.dd-combat-arena {
+  background:
+    linear-gradient(180deg, rgba(13, 13, 20, 0.92) 0%, rgba(28, 28, 43, 0.95) 68%, rgba(18, 16, 26, 0.98) 100%);
+  border: 2px solid var(--dd-gold-600);
+  padding: var(--dd-space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dd-space-4);
+  position: relative;
+}
+
+.dd-combatant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  padding: var(--dd-space-3);
+  background: rgba(7, 7, 11, 0.65);
+  border: 2px solid var(--dd-grey-700);
+}
+
+.dd-combatant--player {
+  border-left: 4px solid var(--dd-emerald-500);
+}
+
+.dd-combatant--monster {
+  border-left: 4px solid var(--dd-crimson-500);
+}
+
+.dd-combatant--boss {
+  border-color: var(--dd-purple-500);
+  border-left: 4px solid var(--dd-gold-400);
+}
+
+.dd-combat-log {
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-700);
+  padding: var(--dd-space-3);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  max-height: 200px;
+  overflow-y: auto;
+}

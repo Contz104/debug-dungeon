@@ -1,0 +1,466 @@
+/* ==========================================================================
+   DEBUG DUNGEON — MASTER DESIGN SYSTEM
+   Starless Studio (CONTZ104)
+   Visual Style: Dark Fantasy Pixel Art (Obsidian Black, Muted Gold, Mystic Purple)
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Palette — Obsidian Black & Muted Gold */
+  --dd-obsidian-950: #07070b;
+  --dd-obsidian-900: #0d0d14;
+  --dd-obsidian-800: #14141f;
+  --dd-obsidian-700: #1c1c2b;
+  --dd-obsidian-600: #262638;
+
+  --dd-gold-600: #8c6b2d;
+  --dd-gold-500: #c8a45d;
+  --dd-gold-400: #dfc07b;
+  --dd-gold-300: #f2dda4;
+
+  /* Supporting Accent — Mystic Purple */
+  --dd-purple-700: #3d2278;
+  --dd-purple-600: #5933ad;
+  --dd-purple-500: #7c4ee3;
+  --dd-purple-400: #a27bf7;
+
+  /* Neutrals — Dark Grey & Parchment Ink */
+  --dd-grey-700: #2d2d3d;
+  --dd-grey-600: #3e3e54;
+  --dd-grey-500: #5c5c78;
+  --dd-grey-400: #8a8aa8;
+  --dd-grey-300: #b8b8cf;
+  --dd-ink-primary: #eae6dc;
+  --dd-ink-secondary: #b5b0a6;
+  --dd-ink-muted: #7e7b8a;
+
+  /* Selective Semantic Accents */
+  --dd-crimson-600: #9e2a35;
+  --dd-crimson-500: #d94854;
+  --dd-crimson-400: #f06e79;
+
+  --dd-emerald-600: #248052;
+  --dd-emerald-500: #3db87a;
+  --dd-emerald-400: #66d99e;
+
+  --dd-cyan-600: #2c789e;
+  --dd-cyan-500: #4aa8d8;
+  --dd-cyan-400: #7bc7ee;
+
+  --dd-amber-500: #d98c36;
+
+  /* Roguelike Rarity Tokens */
+  --dd-rarity-common: #9a9ab0;
+  --dd-rarity-uncommon: #3db87a;
+  --dd-rarity-rare: #4aa8d8;
+  --dd-rarity-epic: #a27bf7;
+  --dd-rarity-legendary: #dfc07b;
+
+  /* Typography */
+  --dd-font-pixel: "Press Start 2P", "Courier New", monospace;
+  --dd-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --dd-font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Type Scale (Mobile-First Readable) */
+  --dd-text-xs: 0.75rem;
+  --dd-text-sm: 0.875rem;
+  --dd-text-base: 1rem;
+  --dd-text-lg: 1.125rem;
+  --dd-text-xl: 1.375rem;
+  --dd-text-2xl: 1.75rem;
+
+  /* Spacing Scale (4px Pixel Grid) */
+  --dd-space-1: 4px;
+  --dd-space-2: 8px;
+  --dd-space-3: 12px;
+  --dd-space-4: 16px;
+  --dd-space-5: 20px;
+  --dd-space-6: 24px;
+  --dd-space-8: 32px;
+  --dd-space-10: 40px;
+
+  /* Pixel Borders & Elevation */
+  --dd-border-px: 2px;
+  --dd-border-color: var(--dd-grey-600);
+  --dd-border-gold: var(--dd-gold-600);
+  --dd-border-purple: var(--dd-purple-600);
+  --dd-shadow-pixel: 4px 4px 0px #040407;
+  --dd-shadow-pixel-sm: 2px 2px 0px #040407;
+  --dd-glow-gold: 0 0 12px rgba(200, 164, 93, 0.25);
+  --dd-glow-purple: 0 0 14px rgba(124, 78, 227, 0.3);
+
+  /* Touch & Interactive Constraints (Android APK / Mobile Friendly) */
+  --dd-touch-min: 44px;
+  --dd-safe-top: env(safe-area-inset-top, 0px);
+  --dd-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --dd-safe-left: env(safe-area-inset-left, 0px);
+  --dd-safe-right: env(safe-area-inset-right, 0px);
+
+  /* Z-Index Layers */
+  --dd-z-base: 1;
+  --dd-z-sticky: 20;
+  --dd-z-overlay: 50;
+  --dd-z-modal: 100;
+  --dd-z-toast: 200;
+}
+
+/* ==========================================================================
+   BASE RESET & PIXEL RENDERING DEFAULTS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--dd-obsidian-950);
+  color: var(--dd-ink-primary);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--dd-font-ui);
+  font-size: var(--dd-text-base);
+  line-height: 1.55;
+  background-color: var(--dd-obsidian-950);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(124, 78, 227, 0.12), transparent 42%),
+    radial-gradient(circle at 80% 100%, rgba(200, 164, 93, 0.08), transparent 45%),
+    linear-gradient(180deg, var(--dd-obsidian-950) 0%, var(--dd-obsidian-900) 100%);
+  color: var(--dd-ink-primary);
+  padding-top: var(--dd-safe-top);
+  padding-bottom: var(--dd-safe-bottom);
+  padding-left: var(--dd-safe-left);
+  padding-right: var(--dd-safe-right);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol, pre, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--dd-gold-400);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--dd-gold-400);
+  outline-offset: 2px;
+}
+
+/* Crisp Pixel-Art Image & Canvas Rendering */
+.pixel-art,
+.pixel-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY HELPERS
+   ========================================================================== */
+
+.font-pixel {
+  font-family: var(--dd-font-pixel);
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.font-mono {
+  font-family: var(--dd-font-mono);
+}
+
+.text-gold {
+  color: var(--dd-gold-400);
+}
+
+.text-purple {
+  color: var(--dd-purple-400);
+}
+
+.text-crimson {
+  color: var(--dd-crimson-400);
+}
+
+.text-emerald {
+  color: var(--dd-emerald-400);
+}
+
+.text-cyan {
+  color: var(--dd-cyan-400);
+}
+
+.text-muted {
+  color: var(--dd-ink-muted);
+}
+
+.text-secondary {
+  color: var(--dd-ink-secondary);
+}
+
+/* ==========================================================================
+   CORE PIXEL UI PRIMITIVES
+   ========================================================================== */
+
+.pixel-panel {
+  background: var(--dd-obsidian-800);
+  border: var(--dd-border-px) solid var(--dd-border-color);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.04),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.45),
+    var(--dd-shadow-pixel);
+  padding: var(--dd-space-4);
+}
+
+.pixel-panel--gold {
+  border-color: var(--dd-gold-600);
+  box-shadow:
+    inset 2px 2px 0 rgba(223, 192, 123, 0.14),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    var(--dd-shadow-pixel),
+    var(--dd-glow-gold);
+}
+
+.pixel-panel--purple {
+  border-color: var(--dd-purple-600);
+  box-shadow:
+    inset 2px 2px 0 rgba(162, 123, 247, 0.16),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    var(--dd-shadow-pixel),
+    var(--dd-glow-purple);
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dd-space-2);
+  min-height: var(--dd-touch-min);
+  padding: var(--dd-space-2) var(--dd-space-4);
+  background: var(--dd-obsidian-700);
+  color: var(--dd-ink-primary);
+  border: var(--dd-border-px) solid var(--dd-grey-500);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.07),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    var(--dd-shadow-pixel-sm);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 80ms steps(2), background-color 120ms ease, border-color 120ms ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pixel-btn--gold {
+  background: linear-gradient(180deg, #9d7732 0%, #6e511e 100%);
+  border-color: var(--dd-gold-400);
+  color: #fff8e6;
+}
+
+.pixel-btn--purple {
+  background: linear-gradient(180deg, var(--dd-purple-500) 0%, var(--dd-purple-700) 100%);
+  border-color: var(--dd-purple-400);
+  color: #f6f1ff;
+}
+
+.pixel-btn--danger {
+  background: linear-gradient(180deg, var(--dd-crimson-500) 0%, var(--dd-crimson-600) 100%);
+  border-color: var(--dd-crimson-400);
+  color: #fff1f2;
+}
+
+.pixel-btn--ghost {
+  background: transparent;
+  border-color: var(--dd-grey-600);
+  box-shadow: none;
+}
+
+.pixel-btn--active {
+  background: var(--dd-obsidian-600);
+  border-color: var(--dd-gold-500);
+  color: var(--dd-gold-300);
+}
+
+/* Badges & Status Pills */
+.pixel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dd-space-1);
+  padding: 3px 8px;
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--dd-grey-500);
+  background: var(--dd-obsidian-700);
+  color: var(--dd-ink-secondary);
+}
+
+.pixel-badge--gold {
+  border-color: var(--dd-gold-500);
+  color: var(--dd-gold-300);
+  background: rgba(200, 164, 93, 0.14);
+}
+
+.pixel-badge--purple {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+  background: rgba(124, 78, 227, 0.16);
+}
+
+.pixel-badge--emerald {
+  border-color: var(--dd-emerald-500);
+  color: var(--dd-emerald-400);
+  background: rgba(61, 184, 122, 0.14);
+}
+
+.pixel-badge--crimson {
+  border-color: var(--dd-crimson-500);
+  color: var(--dd-crimson-400);
+  background: rgba(217, 72, 84, 0.14);
+}
+
+/* Progress / Stat Bars */
+.pixel-bar {
+  width: 100%;
+  height: 16px;
+  background: var(--dd-obsidian-950);
+  border: 2px solid var(--dd-grey-600);
+  position: relative;
+  overflow: hidden;
+}
+
+.pixel-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--dd-crimson-500);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.22);
+  transition: width 200ms steps(8);
+}
+
+.pixel-bar__fill--gold {
+  background: var(--dd-gold-500);
+}
+
+.pixel-bar__fill--purple {
+  background: var(--dd-purple-500);
+}
+
+.pixel-bar__fill--emerald {
+  background: var(--dd-emerald-500);
+}
+
+/* Form Controls */
+.pixel-input,
+.pixel-select {
+  min-height: var(--dd-touch-min);
+  width: 100%;
+  padding: var(--dd-space-2) var(--dd-space-3);
+  background: var(--dd-obsidian-900);
+  border: 2px solid var(--dd-grey-600);
+  color: var(--dd-ink-primary);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-sm);
+}
+
+.pixel-input:focus,
+.pixel-select:focus {
+  border-color: var(--dd-gold-500);
+}
+
+/* Rarity Border Utilities */
+.rarity-common { border-color: var(--dd-rarity-common); color: var(--dd-rarity-common); }
+.rarity-uncommon { border-color: var(--dd-rarity-uncommon); color: var(--dd-rarity-uncommon); }
+.rarity-rare { border-color: var(--dd-rarity-rare); color: var(--dd-rarity-rare); }
+.rarity-epic { border-color: var(--dd-rarity-epic); color: var(--dd-rarity-epic); }
+.rarity-legendary { border-color: var(--dd-rarity-legendary); color: var(--dd-rarity-legendary); }
+
+/* Accessibility Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Toast Notification Region */
+.dd-toast-stack {
+  position: fixed;
+  right: var(--dd-space-4);
+  bottom: calc(var(--dd-space-4) + var(--dd-safe-bottom));
+  z-index: var(--dd-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.dd-toast {
+  pointer-events: auto;
+  background: var(--dd-obsidian-800);
+  border: 2px solid var(--dd-gold-500);
+  box-shadow: var(--dd-shadow-pixel);
+  padding: var(--dd-space-3) var(--dd-space-4);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

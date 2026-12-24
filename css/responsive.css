@@ -1,0 +1,90 @@
+/* ==========================================================================
+   DEBUG DUNGEON — MOBILE-FIRST RESPONSIVE FOUNDATION
+   Targets: Mobile Browser, Tablet, Laptop, Desktop & Android APK WebView
+   ========================================================================== */
+
+/* Hover feedback strictly gated to devices with true hover pointers */
+@media (hover: hover) and (pointer: fine) {
+  .pixel-btn:hover:not(:disabled) {
+    border-color: var(--dd-gold-400);
+    background-color: var(--dd-obsidian-600);
+  }
+
+  .pixel-btn--gold:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  .pixel-btn--purple:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  .pixel-btn--danger:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+}
+
+/* Small Tablet / Landscape Mobile (>= 640px) */
+@media (min-width: 640px) {
+  .dd-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dd-phase-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dd-combat-arena {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dd-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Laptop / Tablet Landscape (>= 1024px) */
+@media (min-width: 1024px) {
+  .dd-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dd-nav {
+    flex-wrap: nowrap;
+  }
+
+  .dd-nav .pixel-btn {
+    flex: 0 0 auto;
+  }
+
+  .dd-stage {
+    padding: var(--dd-space-6);
+  }
+
+  .dd-hero__heading {
+    font-size: var(--dd-text-2xl);
+  }
+
+  .dd-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dd-phase-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dd-combat-stage {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Desktop Wide (>= 1280px) */
+@media (min-width: 1280px) {
+  .dd-brand__title {
+    font-size: 1.05rem;
+  }
+}

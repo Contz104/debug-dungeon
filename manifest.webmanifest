@@ -1,0 +1,10 @@
+{
+  "name": "DEBUG DUNGEON",
+  "short_name": "DebugDungeon",
+  "description": "Endless Programming Roguelike RPG by Starless Studio (CONTZ104). Every Error Has a Source. Every Source Has a Solution.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07070b",
+  "theme_color": "#07070b"
+}

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   DEBUG DUNGEON — STARLESS SPRITE FORGE FOUNDATION STYLES
+   Pixel-perfect canvas preview & checkerboard transparency primitives
+   ========================================================================== */
+
+.dd-pixel-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: var(--dd-space-4);
+  border: 2px solid var(--dd-grey-600);
+  background-color: var(--dd-obsidian-950);
+  overflow: auto;
+}
+
+.dd-pixel-viewport--checker {
+  background-color: #161622;
+  background-image:
+    linear-gradient(45deg, #222234 25%, transparent 25%),
+    linear-gradient(-45deg, #222234 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222234 75%),
+    linear-gradient(-45deg, transparent 75%, #222234 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dd-pixel-viewport--light {
+  background-color: #d6d2c4;
+}
+
+.dd-pixel-viewport--dark {
+  background-color: #07070b;
+}
+
+.dd-scale-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-2);
+  align-items: center;
+}

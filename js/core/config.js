@@ -1,0 +1,88 @@
+/**
+ * DEBUG DUNGEON — Core Configuration & Domain Constants
+ * Developer: CONTZ104 | Studio: Starless Studio
+ */
+
+export const APP_META = Object.freeze({
+  title: 'DEBUG DUNGEON',
+  studio: 'Starless Studio',
+  developer: 'CONTZ104',
+  tagline: 'Every Error Has a Source. Every Source Has a Solution.',
+  version: '0.1.0',
+  phase: 'PHASE 01 — PROJECT FOUNDATION',
+  saveSchemaVersion: 1,
+});
+
+export const DESIGN_TOKENS = Object.freeze({
+  palette: Object.freeze([
+    { name: 'Obsidian 950', token: '--dd-obsidian-950', hex: '#07070b', role: 'Deep Void Background' },
+    { name: 'Obsidian 800', token: '--dd-obsidian-800', hex: '#14141f', role: 'Primary Panel Surface' },
+    { name: 'Muted Gold 500', token: '--dd-gold-500', hex: '#c8a45d', role: 'Primary Brand Accent' },
+    { name: 'Muted Gold 300', token: '--dd-gold-300', hex: '#f2dda4', role: 'Title Highlight' },
+    { name: 'Mystic Purple 500', token: '--dd-purple-500', hex: '#7c4ee3', role: 'Supporting Arcane Accent' },
+    { name: 'Dark Grey 600', token: '--dd-grey-600', hex: '#3e3e54', role: 'Pixel Frame Border' },
+    { name: 'Crimson 500', token: '--dd-crimson-500', hex: '#d94854', role: 'HP / Damage / Error' },
+    { name: 'Emerald 500', token: '--dd-emerald-500', hex: '#3db87a', role: 'Heal / Pass / Uncommon' },
+    { name: 'Cyan 500', token: '--dd-cyan-500', hex: '#4aa8d8', role: 'Info / Rare Accent' },
+  ]),
+  rarities: Object.freeze([
+    { id: 'common', label: 'Common', colorVar: '--dd-rarity-common' },
+    { id: 'uncommon', label: 'Uncommon', colorVar: '--dd-rarity-uncommon' },
+    { id: 'rare', label: 'Rare', colorVar: '--dd-rarity-rare' },
+    { id: 'epic', label: 'Epic', colorVar: '--dd-rarity-epic' },
+    { id: 'legendary', label: 'Legendary', colorVar: '--dd-rarity-legendary' },
+  ]),
+});
+
+export const CODING_MODES = Object.freeze({
+  APPRENTICE: 'apprentice',
+  VETERAN: 'veteran',
+});
+
+export const BASE_CHARACTER_STATS = Object.freeze({
+  maxHp: 100,
+  hp: 100,
+  attack: 10,
+  defense: 5,
+  critChance: 0.05,
+  startingWeapon: 'Basic Weapon',
+  startingSkill: 'Basic Attack',
+});
+
+export const EXECUTION_LIMITS = Object.freeze({
+  maxInstructions: 2000,
+  maxLoopIterations: 500,
+  maxCallDepth: 32,
+  timeoutMs: 1000,
+});
+
+export const BREAKPOINTS = Object.freeze([
+  { id: 'mobile', label: 'Mobile', minWidth: 0 },
+  { id: 'tablet', label: 'Tablet', minWidth: 640 },
+  { id: 'laptop', label: 'Laptop', minWidth: 1024 },
+  { id: 'desktop', label: 'Desktop', minWidth: 1280 },
+]);
+
+export const ROADMAP_PHASES = Object.freeze([
+  { id: '01', name: 'Project Foundation', status: 'in_progress', summary: 'Website shell, modular architecture, Dark Fantasy Pixel design system, responsive foundation & docs.' },
+  { id: '02', name: 'Starless Sprite Forge Foundation', status: 'pending', summary: 'Original pixel-art import, metadata format, animation preview, sprite-sheet assembly & export.' },
+  { id: '03', name: 'Main Menu & Character System', status: 'pending', summary: 'Main menu, base adventurer character stats, and Apprentice vs Veteran coding mode selection.' },
+  { id: '04', name: 'Combat Engine', status: 'pending', summary: 'Turn-based combat loop, HP/Attack/Defense resolution, monster turns, combat log, victory & defeat.' },
+  { id: '05', name: 'Programming Engine & Veteran Mode', status: 'pending', summary: 'Custom restricted Python-style parser, safe interpreter, code editor & test-case validator.' },
+  { id: '06', name: 'Apprentice Mode & Visual Coding', status: 'pending', summary: 'Scratch-inspired drag-and-drop block editor compiling to the shared program representation.' },
+  { id: '07', name: 'Monster & Challenge Database', status: 'pending', summary: 'Themed monsters, floor-tiered challenges, controlled variations & original pixel sprites.' },
+  { id: '08', name: 'Roguelike Reward System', status: 'pending', summary: '3-4 unique randomized rewards, rarity tiers, inventory, equipment, skills & relics.' },
+  { id: '09', name: 'Endless Dungeon System', status: 'pending', summary: 'Endless floor scaling, bosses every 10 floors, run termination & Run Summary.' },
+  { id: '10', name: 'Save, Statistics & Polish', status: 'pending', summary: 'Versioned LocalStorage save, statistics, Codex, achievements, settings & original audio.' },
+  { id: '11', name: 'Testing & Website Release', status: 'pending', summary: 'Cross-mode fairness testing, mobile/desktop QA, optimization & production build verification.' },
+]);
+
+export function resolveViewportCategory(width) {
+  let matched = BREAKPOINTS[0];
+  for (const bp of BREAKPOINTS) {
+    if (width >= bp.minWidth) {
+      matched = bp;
+    }
+  }
+  return matched;
+}

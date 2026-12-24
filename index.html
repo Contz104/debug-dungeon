@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070b" />
+  <meta
+    name="description"
+    content="DEBUG DUNGEON — Endless Programming Roguelike RPG by Starless Studio (CONTZ104). Every Error Has a Source. Every Source Has a Solution."
+  />
+  <title>DEBUG DUNGEON — Starless Studio</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Optional SIL OFL 1.1 pixel & monospace typography with crisp offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Dark Fantasy Pixel Art Design System -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/menu.css" />
+  <link rel="stylesheet" href="./css/combat.css" />
+  <link rel="stylesheet" href="./css/editor.css" />
+  <link rel="stylesheet" href="./css/sprite-forge.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="dd-app">
+    <header class="dd-header" role="banner">
+      <div class="dd-header__inner">
+        <div class="dd-brand">
+          <div class="dd-brand__identity">
+            <div class="dd-brand__emblem" aria-hidden="true">
+              <canvas id="dd-header-emblem" class="pixel-canvas" width="32" height="32"></canvas>
+            </div>
+            <div>
+              <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
+              <p class="dd-brand__subtitle">Starless Studio · CONTZ104 · Phase 01 Foundation</p>
+            </div>
+          </div>
+          <span class="pixel-badge pixel-badge--gold">v0.1.0</span>
+        </div>
+
+        <nav class="dd-nav" aria-label="Foundation Navigation">
+          <button type="button" class="pixel-btn" data-nav="overview">Overview</button>
+          <button type="button" class="pixel-btn" data-nav="design-system">Design System</button>
+          <button type="button" class="pixel-btn" data-nav="architecture">Architecture</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dd-stage" id="dd-stage" role="main">
+      <!-- SCREEN 1: FOUNDATION OVERVIEW -->
+      <section
+        id="screen-overview"
+        class="dd-screen"
+        aria-labelledby="heading-overview"
+      >
+        <div class="pixel-panel pixel-panel--gold dd-hero">
+          <div class="dd-hero__eyebrow">
+            <span class="pixel-badge pixel-badge--gold">PHASE 01 — PROJECT FOUNDATION</span>
+            <span class="pixel-badge pixel-badge--purple">ENDLESS PROGRAMMING ROGUELIKE RPG</span>
+          </div>
+          <h2 id="heading-overview" class="dd-hero__heading">DEBUG DUNGEON</h2>
+          <p class="dd-hero__tagline">Every Error Has a Source. Every Source Has a Solution.</p>
+          <p class="text-secondary">
+            Modular HTML5, CSS3, and ES Module foundation for DEBUG DUNGEON. Core runtime
+            architecture, Dark Fantasy Pixel Art tokens, nearest-neighbor canvas utilities, and
+            mobile-first responsive rules are active and verified. Gameplay modules will be
+            mounted sequentially across Phases 02–11.
+          </p>
+          <div class="dd-hero__actions">
+            <button type="button" class="pixel-btn pixel-btn--gold" data-navigate="design-system">
+              Inspect Design System
+            </button>
+            <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="architecture">
+              Inspect Architecture &amp; Roadmap
+            </button>
+            <button type="button" class="pixel-btn" id="dd-btn-emit-ping">
+              Test EventBus Ping
+            </button>
+          </div>
+        </div>
+
+        <div class="dd-grid dd-grid--3">
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Viewport Telemetry</h3>
+              <span class="pixel-badge pixel-badge--emerald">LIVE</span>
+            </div>
+            <p class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
+              Breakpoint: <strong id="dd-viewport-bp" class="text-gold">--</strong><br />
+              Width: <strong id="dd-viewport-width" class="text-gold">--</strong><br />
+              Pixel Ratio: <strong id="dd-viewport-dpr" class="text-purple">--</strong>
+            </p>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Baseline Adventurer</h3>
+              <span class="pixel-badge">CONFIG LOCKED</span>
+            </div>
+            <p id="dd-baseline-stats" class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
+              --
+            </p>
+            <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: 8px;">
+              Fairness invariant: Apprentice &amp; Veteran modes share identical combat, monsters, and rewards.
+            </p>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Interpreter Sandbox</h3>
+              <span class="pixel-badge pixel-badge--crimson">NO EVAL</span>
+            </div>
+            <p id="dd-security-limits" class="font-mono text-secondary" style="font-size: var(--dd-text-sm);">
+              --
+            </p>
+            <p class="text-muted" style="font-size: var(--dd-text-xs); margin-top: 8px;">
+              Security budgets defined in <code>js/core/config.js</code> for Phase 05–06 shared interpreter.
+            </p>
+          </article>
+        </div>
+
+        <article class="pixel-panel">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">Core EventBus Diagnostic Log</h3>
+            <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-btn-reset-state">
+              Reset Foundation State
+            </button>
+          </div>
+          <div id="dd-event-log" class="dd-log-box" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <!-- SCREEN 2: DESIGN SYSTEM & PIXEL FOUNDATION -->
+      <section
+        id="screen-design-system"
+        class="dd-screen"
+        aria-labelledby="heading-design"
+        aria-hidden="true"
+      >
+        <article class="pixel-panel pixel-panel--gold">
+          <div class="dd-section-header">
+            <h2 id="heading-design" class="dd-section-title">Dark Fantasy Pixel Color Identity</h2>
+            <span class="pixel-badge pixel-badge--gold">OBSIDIAN · GOLD · MYSTIC PURPLE</span>
+          </div>
+          <div id="dd-palette-grid" class="dd-swatch-grid"></div>
+        </article>
+
+        <div class="dd-grid dd-grid--2">
+          <article class="pixel-panel pixel-panel--purple">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">Nearest-Neighbor Pixel Renderer</h3>
+              <span id="dd-pixel-scale-label" class="pixel-badge pixel-badge--purple">6x</span>
+            </div>
+            <div id="dd-pixel-viewport" class="dd-pixel-viewport dd-pixel-viewport--checker">
+              <canvas id="dd-pixel-preview-canvas" class="pixel-canvas" aria-label="Original Debug Dungeon Pixel Crest"></canvas>
+            </div>
+            <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
+              <button type="button" class="pixel-btn" data-scale="2">2x</button>
+              <button type="button" class="pixel-btn" data-scale="4">4x</button>
+              <button type="button" class="pixel-btn" data-scale="6">6x</button>
+              <button type="button" class="pixel-btn" data-scale="8">8x</button>
+              <button type="button" class="pixel-btn" data-backdrop="checker">Checker</button>
+              <button type="button" class="pixel-btn" data-backdrop="dark">Obsidian</button>
+              <button type="button" class="pixel-btn" data-backdrop="light">Light</button>
+            </div>
+          </article>
+
+          <article class="pixel-panel">
+            <div class="dd-section-header">
+              <h3 class="dd-section-title">UI Primitives &amp; Rarity Tokens</h3>
+              <span class="pixel-badge">TOUCH-READY ≥ 44PX</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--dd-space-4);">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                  <span class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">Sample HP Bar Primitive</span>
+                  <span id="dd-sample-hp-label" class="font-mono text-gold" style="font-size: var(--dd-text-xs);">100 / 100 HP</span>
+                </div>
+                <div class="pixel-bar" role="progressbar" aria-label="Sample HP Bar">
+                  <div id="dd-sample-hp-fill" class="pixel-bar__fill" style="width: 100%;"></div>
+                </div>
+                <div class="dd-scale-controls" style="margin-top: var(--dd-space-2);">
+                  <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-sample-dmg">-20 HP</button>
+                  <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-sample-heal">+20 HP</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">
+                  Roguelike Rarity Badges
+                </p>
+                <div class="dd-scale-controls">
+                  <span class="pixel-badge rarity-common">Common</span>
+                  <span class="pixel-badge rarity-uncommon">Uncommon</span>
+                  <span class="pixel-badge rarity-rare">Rare</span>
+                  <span class="pixel-badge rarity-epic">Epic</span>
+                  <span class="pixel-badge rarity-legendary">Legendary</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: ARCHITECTURE & ROADMAP -->
+      <section
+        id="screen-architecture"
+        class="dd-screen"
+        aria-labelledby="heading-architecture"
+        aria-hidden="true"
+      >
+        <article class="pixel-panel pixel-panel--gold">
+          <div class="dd-section-header">
+            <h2 id="heading-architecture" class="dd-section-title">Shared Coding &amp; Modular Pipeline</h2>
+            <span class="pixel-badge pixel-badge--purple">ES MODULES · JSON</span>
+          </div>
+          <pre class="dd-code-surface" style="padding: var(--dd-space-3); color: var(--dd-gold-300);">Player Input (Apprentice Visual Blocks | Veteran Python-Style Code)
+  -&gt; Mode-Specific Editor (js/visual-editor/ | js/coding-engine/)
+  -&gt; Shared Program Representation (AST / IR)
+  -&gt; Restricted Safe Interpreter (No eval / No Function)
+  -&gt; Test Case Validator
+  -&gt; Turn-Based Combat Engine (js/combat/)
+  -&gt; Battle Result &amp; Roguelike Rewards (js/rewards/)</pre>
+        </article>
+
+        <article class="pixel-panel">
+          <div class="dd-section-header">
+            <h3 class="dd-section-title">Development Roadmap (Phases 01–11)</h3>
+            <span class="pixel-badge pixel-badge--gold">PHASE 01 ACTIVE</span>
+          </div>
+          <div id="dd-roadmap-list" class="dd-phase-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="dd-footer" role="contentinfo">
+      <div class="dd-footer__inner">
+        <span>DEBUG DUNGEON — Starless Studio (CONTZ104)</span>
+        <span>Every Error Has a Source. Every Source Has a Solution.</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="dd-toast-stack" class="dd-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
