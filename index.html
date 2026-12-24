@@ -39,7 +39,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.10.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.11.0</p>
             </div>
           </div>
           <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
@@ -48,6 +48,7 @@
         <nav class="dd-nav" aria-label="Game Quick Navigation">
           <button type="button" class="pixel-btn" data-nav="main-menu">Menu</button>
           <button type="button" class="pixel-btn" data-nav="mode-selection">Start Run</button>
+          <button type="button" class="pixel-btn" data-nav="skills">Skills</button>
           <button type="button" class="pixel-btn" data-nav="player-profile">Profile</button>
           <button type="button" class="pixel-btn" data-nav="settings">Settings</button>
         </nav>
@@ -85,6 +86,9 @@
             </button>
             <button type="button" class="pixel-btn pixel-btn--purple" data-navigate="player-profile" data-i18n="menuProfile">
               Player Profile
+            </button>
+            <button type="button" class="pixel-btn" data-navigate="skills">
+              Skills &amp; Builds
             </button>
             <button type="button" class="pixel-btn" data-navigate="statistics" data-i18n="menuStatistics">
               Statistics
@@ -430,6 +434,7 @@
 
             <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
               <button type="button" class="pixel-btn" data-navigate="inventory">Inventory</button>
+              <button type="button" class="pixel-btn" data-navigate="skills">Skills &amp; Builds</button>
               <button type="button" class="pixel-btn" data-navigate="combat">Sandbox Arena</button>
               <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="run-summary">Run Summary</button>
             </div>
@@ -596,6 +601,16 @@
               </select>
             </div>
             <p id="dd-combat-hint-text" class="hidden font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; justify-content: space-between; font-family: var(--dd-font-mono); font-size: var(--dd-text-xs);">
+                <span class="text-secondary">ACTIVE SKILLS (SOLVE CHALLENGE TO CAST)</span>
+                <strong id="dd-combat-energy-text" class="text-purple">50 / 50 ENERGY (+10/turn)</strong>
+              </div>
+              <div class="pixel-bar" role="progressbar" aria-label="Skill Energy">
+                <div id="dd-combat-energy-fill" class="pixel-bar__fill pixel-bar__fill--purple" style="width: 100%;"></div>
+              </div>
+              <div id="dd-combat-skills-bar" class="dd-combat-consumables"></div>
+            </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
               <span class="font-mono text-secondary" style="font-size: var(--dd-text-xs);">QUICK CONSUMABLES</span>
               <div id="dd-combat-consumables-bar" class="dd-combat-consumables"></div>
@@ -934,6 +949,55 @@
             <div id="dd-postrun-unlocks" class="dd-unlock-list"></div>
           </article>
         </div>
+      </section>
+
+      <!-- 13. SKILLS, ABILITIES & BUILD SYSTEM (PHASE 11) -->
+      <section id="screen-skills" class="dd-screen" aria-labelledby="heading-skills" aria-hidden="true">
+        <div class="dd-screen-bar">
+          <div class="dd-scale-controls">
+            <h2 id="heading-skills" class="dd-section-title">Skills &amp; Builds</h2>
+            <span id="dd-skills-sp-avail" class="pixel-badge pixel-badge--gold">AVAILABLE SP: 3</span>
+            <span id="dd-skills-sp-spent" class="pixel-badge pixel-badge--purple">SPENT: 0 / 3</span>
+          </div>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--danger" id="dd-btn-skill-respec">Respec Skills</button>
+            <button type="button" class="pixel-btn" data-navigate="inventory">Inventory</button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="main-menu" data-i18n="backToMenu">
+              Back to Main Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Build Presets & Equipped Loadout -->
+        <article class="pixel-panel pixel-panel--gold" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+          <div class="dd-screen-bar">
+            <h3 class="dd-section-title">Build Presets</h3>
+            <div class="dd-scale-controls">
+              <select id="dd-build-preset-select" class="pixel-select" style="max-width: 220px;" aria-label="Select Build Preset"></select>
+              <input type="text" id="dd-build-name-input" class="pixel-input" style="max-width: 170px;" maxlength="28" placeholder="Preset Name..." aria-label="Build Preset Name" />
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-build-create">New Build</button>
+              <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-build-rename">Rename</button>
+            </div>
+          </div>
+          <div class="dd-stat-row"><span>Equipped Active Skills</span><strong id="dd-build-active-list" class="text-gold">None equipped (0/4)</strong></div>
+          <div class="dd-stat-row"><span>Equipped Passive / Utility Skills</span><strong id="dd-build-passive-list" class="text-purple">None equipped (0/6)</strong></div>
+        </article>
+
+        <!-- 4-Branch Skill Tree + Inspector -->
+        <article class="pixel-panel" style="display: flex; flex-direction: column; gap: var(--dd-space-3);">
+          <div class="dd-scale-controls" role="tablist" aria-label="Skill Tree Branches">
+            <button type="button" class="pixel-btn pixel-btn--active" data-skill-branch="offense">Offense</button>
+            <button type="button" class="pixel-btn" data-skill-branch="defense">Defense</button>
+            <button type="button" class="pixel-btn" data-skill-branch="arcane">Arcane</button>
+            <button type="button" class="pixel-btn" data-skill-branch="survival">Survival</button>
+          </div>
+          <p id="dd-skill-branch-desc" class="font-mono text-secondary" style="font-size: var(--dd-text-xs);"></p>
+
+          <div class="dd-profile-grid">
+            <div id="dd-skill-tree-view" class="dd-skill-tree"></div>
+            <div id="dd-skill-inspector" class="pixel-panel pixel-panel--purple" style="display: flex; flex-direction: column; gap: var(--dd-space-2);"></div>
+          </div>
+        </article>
       </section>
 
       <!-- 12. CREDITS -->

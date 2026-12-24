@@ -30,6 +30,7 @@ export class CombatController {
     runManager = null,
     equipmentManager = null,
     consumableManager = null,
+    skillManager = null,
   }) {
     this.eventBus = eventBus;
     this.gameState = gameState;
@@ -39,6 +40,8 @@ export class CombatController {
     this.runManager = runManager;
     this.equipmentManager = equipmentManager;
     this.consumableManager = consumableManager;
+    this.skillManager = skillManager;
+    this.selectedSkillId = null;
     this.activeRunEncounter = null;
     this.combatManager = new CombatManager({ eventBus });
     this.encounterCatalog = new EncounterCatalog();
@@ -232,12 +235,26 @@ export class CombatController {
   _getCombinedModifiers({ playerHp = 100, maxHp = 100 } = {}) {
     const eqMods = this.equipmentManager ? this.equipmentManager.getModifiers({ playerHp, maxHp }) : null;
     const relMods = this.rewardManager ? this.rewardManager.getCombatModifiers({ playerHp, maxHp }) : null;
+    const ownedRelics = this.rewardManager ? this.rewardManager.relicManager.getOwnedRelics() : [];
+    const pasMods = this.skillManager
+      ? this.skillManager.getPassiveModifiers({ playerHp, maxHp, ownedRelicCount: ownedRelics.length })
+      : null;
     const consBuffs = this.consumableManager ? this.consumableManager.getActiveBuffs() : [];
     return calculatePlayerStats({
       equipmentModifiers: eqMods,
       relicModifiers: relMods,
+      passiveSkillModifiers: pasMods,
       consumableBuffs: consBuffs,
     }).modifiers;
+  }
+
+  _getSynergyContext({ playerHp = 100, maxHp = 100 } = {}) {
+    return {
+      equipmentMods: this.equipmentManager ? this.equipmentManager.getModifiers({ playerHp, maxHp }) : null,
+      relicMods: this.rewardManager ? this.rewardManager.getCombatModifiers({ playerHp, maxHp }) : null,
+      equippedSlots: this.equipmentManager ? this.equipmentManager.getEquipped() : null,
+      ownedRelics: this.rewardManager ? this.rewardManager.relicManager.getOwnedRelics() : [],
+    };
   }
 
   async _launchRunBattle(encounter, runState) {
@@ -276,7 +293,10 @@ export class CombatController {
       challengePool: pool,
       modifierProvider: ({ playerHp, maxHp: mh }) => this._getCombinedModifiers({ playerHp, maxHp: mh }),
       abilityRegistry: this.encounterCatalog.abilityRegistry,
+      skillManager: this.skillManager,
+      synergyContextProvider: (hpInfo) => this._getSynergyContext(hpInfo),
     });
+    this.selectedSkillId = null;
 
     if (snap.currentChallenge) {
       this._setEditorCode(snap.currentChallenge.starterCode);
@@ -331,7 +351,10 @@ export class CombatController {
       challengePool: pool,
       modifierProvider: ({ playerHp, maxHp }) => this._getCombinedModifiers({ playerHp, maxHp }),
       abilityRegistry: this.encounterCatalog.abilityRegistry,
+      skillManager: this.skillManager,
+      synergyContextProvider: (hpInfo) => this._getSynergyContext(hpInfo),
     });
+    this.selectedSkillId = null;
 
     if (snap.currentChallenge) {
       this._setEditorCode(snap.currentChallenge.starterCode);
@@ -346,7 +369,14 @@ export class CombatController {
     const outcome = this.combatManager.submitSolution({
       code,
       intendedAction: this.intendedAction,
+      selectedSkillId: this.selectedSkillId,
     });
+
+    if (outcome.accepted) {
+      this.selectedSkillId = null;
+    } else if (outcome.reason && !outcome.validation) {
+      showToast(outcome.reason);
+    }
 
     const afterSnap = outcome.snapshot;
     if (outcome.accepted && afterSnap.currentChallenge && afterSnap.currentChallenge.id !== beforeChallengeId) {
@@ -385,7 +415,7 @@ export class CombatController {
     this._setText('dd-c-player-hp-text', `${snap.player.hp} / ${snap.player.maxHp} HP`);
     this._setText(
       'dd-c-player-stats',
-      `ATK ${effAtk} · DEF ${effDef}${snap.player.defending ? ` (+${snap.player.defenseBonus})` : ''} · CRIT ${Math.round(effCrit * 100)}%`
+      `ATK ${effAtk} · DEF ${effDef}${snap.player.defending ? ` (+${snap.player.defenseBonus})` : ''}${snap.player.shield > 0 ? ` · SHIELD ${snap.player.shield}` : ''} · CRIT ${Math.round(effCrit * 100)}%`
     );
     const pFill = document.getElementById('dd-c-player-hp-fill');
     if (pFill) pFill.style.width = `${Math.round((snap.player.hp / snap.player.maxHp) * 100)}%`;
@@ -558,6 +588,61 @@ export class CombatController {
         row.textContent = `[T${entry.turn}] ${entry.message}`;
         logEl.appendChild(row);
       }
+    }
+
+    this.renderActiveSkillsBar();
+  }
+
+  renderActiveSkillsBar() {
+    if (!this.skillManager) return;
+    const energyState = this.skillManager.resourceManager.getState();
+    this._setText(
+      'dd-combat-energy-text',
+      `${energyState.currentEnergy} / ${energyState.maxEnergy} ENERGY (+${energyState.regenPerTurn}/turn)`
+    );
+    const eFill = document.getElementById('dd-combat-energy-fill');
+    if (eFill) {
+      eFill.style.width = `${Math.round((energyState.currentEnergy / Math.max(1, energyState.maxEnergy)) * 100)}%`;
+    }
+
+    const bar = document.getElementById('dd-combat-skills-bar');
+    if (!bar) return;
+    bar.innerHTML = '';
+
+    const activeSkills = this.skillManager.getEquippedActiveSkills();
+    if (activeSkills.length === 0) {
+      bar.innerHTML = '<span class="font-mono text-muted" style="font-size: var(--dd-text-xs);">No active skills equipped — unlock &amp; equip skills in the Skills &amp; Builds screen.</span>';
+      return;
+    }
+
+    // Clear selection if selected skill is no longer ready
+    if (this.selectedSkillId && !activeSkills.some((s) => s.id === this.selectedSkillId && s.isReady)) {
+      this.selectedSkillId = null;
+    }
+
+    for (const s of activeSkills) {
+      const selected = this.selectedSkillId === s.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = selected
+        ? 'pixel-btn pixel-btn--gold pixel-btn--active'
+        : s.isReady
+          ? 'pixel-btn pixel-btn--purple'
+          : 'pixel-btn pixel-btn--ghost';
+      btn.style.fontSize = 'var(--dd-text-xs)';
+      btn.disabled = !s.isReady;
+      const cdNote = s.remainingCooldown > 0 ? ` [CD ${s.remainingCooldown}t]` : ` [${s.energyCost}E]`;
+      btn.textContent = `${selected ? '★ ' : ''}${s.name}${cdNote}`;
+      btn.addEventListener('click', () => {
+        this.selectedSkillId = selected ? null : s.id;
+        this.renderActiveSkillsBar();
+        showToast(
+          this.selectedSkillId
+            ? `Channelling "${s.name}" — solve the challenge to cast it!`
+            : 'Cancelled skill channel (normal combat action).'
+        );
+      });
+      bar.appendChild(btn);
     }
   }
 

@@ -23,6 +23,7 @@ export class RunManager {
     inventoryManager = null,
     equipmentManager = null,
     consumableManager = null,
+    skillManager = null,
   }) {
     this.eventBus = eventBus;
     this.encounterCatalog = encounterCatalog;
@@ -32,6 +33,7 @@ export class RunManager {
     this.inventoryManager = inventoryManager;
     this.equipmentManager = equipmentManager;
     this.consumableManager = consumableManager;
+    this.skillManager = skillManager;
 
     this.floorManager = new FloorManager();
     this.bossScheduler = new BossScheduler();
@@ -252,6 +254,18 @@ export class RunManager {
 
     const adv = this.floorManager.advanceFloor();
     if (!adv.ok) return adv;
+
+    // Apply Survival Utility skill (Camp Recovery) on floor advance cleanly
+    if (this.skillManager) {
+      const pasMods = this.skillManager.getPassiveModifiers({
+        playerHp: this.runState.playerHp,
+        maxHp: this.runState.playerMaxHp,
+      });
+      if (pasMods.floorAdvanceHealRatio > 0 && this.runState.playerHp < this.runState.playerMaxHp) {
+        const healAmt = Math.max(1, Math.round(this.runState.playerMaxHp * pasMods.floorAdvanceHealRatio));
+        this.runState.playerHp = Math.min(this.runState.playerMaxHp, this.runState.playerHp + healAmt);
+      }
+    }
 
     if (this.profileStore) {
       const prof = this.profileStore.getProfile();

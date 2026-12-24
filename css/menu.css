@@ -750,6 +750,89 @@
   border: 1px solid var(--dd-grey-700);
 }
 
+/* ==========================================================================
+   PHASE 11 — SKILLS, 4-TIER SKILL TREES & BUILD PRESETS UI
+   ========================================================================== */
+
+.dd-skill-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-3);
+}
+
+.dd-skill-tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  padding: var(--dd-space-3);
+  background: var(--dd-obsidian-950);
+  border: 1px solid var(--dd-grey-700);
+  border-left: 3px solid var(--dd-purple-500);
+}
+
+.dd-skill-tier:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -14px;
+  width: 2px;
+  height: 14px;
+  background: var(--dd-gold-600);
+}
+
+.dd-skill-tier__label {
+  font-family: var(--dd-font-pixel);
+  font-size: 0.65rem;
+  color: var(--dd-gold-400);
+  letter-spacing: 0.08em;
+}
+
+.dd-skill-tier__nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--dd-space-2);
+}
+
+.dd-skill-node {
+  background: var(--dd-obsidian-900);
+  border: 2px solid var(--dd-grey-600);
+  padding: var(--dd-space-2) var(--dd-space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--dd-ink-primary);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  min-height: 76px;
+}
+
+.dd-skill-node--locked {
+  opacity: 0.58;
+  border-style: dashed;
+}
+
+.dd-skill-node--available {
+  border-color: var(--dd-purple-400);
+}
+
+.dd-skill-node--unlocked,
+.dd-skill-node--upgradeable {
+  border-color: var(--dd-gold-500);
+}
+
+.dd-skill-node--maxed {
+  border-color: var(--dd-emerald-500);
+}
+
+.dd-skill-node--selected {
+  border-color: var(--dd-gold-300);
+  box-shadow: var(--dd-glow-gold);
+}
+
 .dd-stat-row {
   display: flex;
   justify-content: space-between;

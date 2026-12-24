@@ -230,7 +230,8 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
   const bossIntroJs = fs.readFileSync(path.join(ROOT, 'js/monsters/boss-introduction.js'), 'utf8');
   const dungeonMgrJs = fs.readFileSync(path.join(ROOT, 'js/dungeon/dungeon-manager.js'), 'utf8');
   const invCtrlJs = fs.readFileSync(path.join(ROOT, 'js/inventory/inventory-controller.js'), 'utf8');
-  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}\n${dungeonMgrJs}\n${invCtrlJs}`;
+  const skillsCtrlJs = fs.readFileSync(path.join(ROOT, 'js/skills/skills-controller.js'), 'utf8');
+  const wiredJs = `${mainJs}\n${controllerJs}\n${combatControllerJs}\n${bossIntroJs}\n${dungeonMgrJs}\n${invCtrlJs}\n${skillsCtrlJs}`;
   const manifestRaw = fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8');
   const manifest = JSON.parse(manifestRaw);
 
@@ -252,7 +253,7 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
   const buttonTags = [...html.matchAll(/<button\b([^>]*)>/g)].map((m) => m[1]);
   assert.ok(buttonTags.length >= 10);
   for (const attrs of buttonTags) {
-    const hasWiredData = /data-(?:nav|navigate|scale|backdrop|select-mode|portrait-id|codex-cat|inv-cat)="[^"]+"/.test(attrs);
+    const hasWiredData = /data-(?:nav|navigate|scale|backdrop|select-mode|portrait-id|codex-cat|inv-cat|skill-branch)="[^"]+"/.test(attrs);
     const idMatch = attrs.match(/id="([^"]+)"/);
     const hasWiredId = idMatch ? wiredJs.includes(idMatch[1]) : false;
     assert.equal(

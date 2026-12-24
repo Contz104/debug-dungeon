@@ -8,15 +8,17 @@
 import { BASE_CHARACTER_STATS } from '../core/config.js';
 import { createEmptyModifiers } from '../rewards/relic-effects.js';
 import { createEmptyEquipmentModifiers } from './equipment-effects.js';
+import { createEmptyPassiveModifiers } from '../skills/passive-skill-manager.js';
 
 /**
- * Pure centralized calculator returning { base, equipment, relics, consumableBuffs, modifiers, final }.
+ * Pure centralized calculator returning { base, equipment, relics, passives, consumableBuffs, modifiers, final }.
  * The `modifiers` object matches Phase 05 CombatManager's `modifierProvider` contract 100%.
  */
 export function calculatePlayerStats({
   baseStats = BASE_CHARACTER_STATS,
   equipmentModifiers = null,
   relicModifiers = null,
+  passiveSkillModifiers = null,
   consumableBuffs = [],
   debuffs = [],
   defending = false,
@@ -32,6 +34,7 @@ export function calculatePlayerStats({
 
   const eq = { ...createEmptyEquipmentModifiers(), ...(equipmentModifiers || {}) };
   const rel = { ...createEmptyModifiers(), ...(relicModifiers || {}) };
+  const pas = { ...createEmptyPassiveModifiers(), ...(passiveSkillModifiers || {}) };
 
   const consBonus = {
     attack: 0,
@@ -58,15 +61,15 @@ export function calculatePlayerStats({
   }
 
   const modifiers = {
-    attackBonus: eq.attackBonus + rel.attackBonus + consBonus.attack,
-    defenseBonus: eq.defenseBonus + rel.defenseBonus + consBonus.defense,
-    maxHpBonus: eq.maxHpBonus + rel.maxHpBonus + consBonus.maxHp,
-    critChanceBonus: Number((eq.critChanceBonus + rel.critChanceBonus + consBonus.critChance).toFixed(4)),
-    critDamageBonus: Number((eq.critDamageBonus + rel.critDamageBonus + consBonus.critDamage).toFixed(3)),
-    healMultiplier: Number((rel.healMultiplier + eq.healMultiplierBonus).toFixed(3)),
-    goldMultiplier: Number((rel.goldMultiplier + eq.goldMultiplierBonus).toFixed(3)),
+    attackBonus: eq.attackBonus + rel.attackBonus + pas.attackBonus + consBonus.attack,
+    defenseBonus: eq.defenseBonus + rel.defenseBonus + pas.defenseBonus + consBonus.defense,
+    maxHpBonus: eq.maxHpBonus + rel.maxHpBonus + pas.maxHpBonus + consBonus.maxHp,
+    critChanceBonus: Number((eq.critChanceBonus + rel.critChanceBonus + pas.critChanceBonus + consBonus.critChance).toFixed(4)),
+    critDamageBonus: Number((eq.critDamageBonus + rel.critDamageBonus + pas.critDamageBonus + consBonus.critDamage).toFixed(3)),
+    healMultiplier: Number((rel.healMultiplier + eq.healMultiplierBonus + pas.healMultiplierBonus).toFixed(3)),
+    goldMultiplier: Number((rel.goldMultiplier + eq.goldMultiplierBonus + pas.goldMultiplierBonus).toFixed(3)),
     attackDamageMultiplier: Number((rel.attackDamageMultiplier + eq.attackDamageMultiplierBonus).toFixed(3)),
-    defendBonusExtra: eq.defendBonusExtra + rel.defendBonusExtra,
+    defendBonusExtra: eq.defendBonusExtra + rel.defendBonusExtra + pas.defendBonusExtra,
   };
 
   const activeDebuffs = Array.isArray(debuffs) ? debuffs : [];
@@ -93,6 +96,7 @@ export function calculatePlayerStats({
     base,
     equipment: eq,
     relics: rel,
+    passives: pas,
     consumableBuffs: consBonus,
     modifiers,
     final,

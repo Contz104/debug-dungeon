@@ -45,6 +45,8 @@ export class CombatManager {
     this.currentChallenge = null;
     this.modifierProvider = null;
     this.abilityRegistry = null;
+    this.skillManager = null;
+    this.synergyContextProvider = null;
 
     this.lastValidation = null;
     this.lastPlayerFeedback = null;
@@ -69,11 +71,24 @@ export class CombatManager {
     challengePool = [],
     modifierProvider = null,
     abilityRegistry = null,
+    skillManager = null,
+    synergyContextProvider = null,
   } = {}) {
     this.modifierProvider = typeof modifierProvider === 'function' ? modifierProvider : null;
     this.abilityRegistry = abilityRegistry || null;
+    this.skillManager = skillManager || null;
+    this.synergyContextProvider = typeof synergyContextProvider === 'function' ? synergyContextProvider : null;
     this.player = createPlayerCombatant(player);
     this._syncDynamicModifiers();
+
+    if (this.skillManager) {
+      const synCtx = this.synergyContextProvider ? this.synergyContextProvider() : {};
+      this.skillManager.startCombatSession({
+        playerHp: this.player.hp,
+        maxHp: this.player.maxHp,
+        ownedRelicCount: Array.isArray(synCtx?.ownedRelics) ? synCtx.ownedRelics.length : 0,
+      });
+    }
 
     // Preserve pre-constructed Elite / Mini Boss / Boss combatants cleanly
     if (monster && typeof monster === 'object' && monster.tier && monster.status) {
@@ -149,7 +164,7 @@ export class CombatManager {
    * Validate code/blocks via Phase 04 engine -> Resolve player action -> Check victory
    * -> Resolve single monster turn -> Expire temporary defend -> Check defeat -> Next turn.
    */
-  submitSolution({ code = '', blocks = null, intendedAction = 'attack', limits = {} } = {}) {
+  submitSolution({ code = '', blocks = null, intendedAction = 'attack', selectedSkillId = null, limits = {} } = {}) {
     if (this.stateMachine.isEnded()) {
       return {
         accepted: false,
@@ -180,6 +195,24 @@ export class CombatManager {
         reason: 'No active coding challenge assigned for this turn.',
         snapshot: this.getSnapshot(),
       };
+    }
+
+    // Pre-check active skill readiness (cooldown/energy) BEFORE locking the turn
+    if (selectedSkillId && this.skillManager) {
+      const build = this.skillManager.buildManager.getActiveBuild();
+      const skillCheck = this.skillManager.activeSkillManager.canUseSkill(selectedSkillId, {
+        player: this.player,
+        monster: this.monster,
+        combatEnded: this.stateMachine.isEnded(),
+        equippedActiveIds: build.activeSkillIds,
+      });
+      if (!skillCheck.ok) {
+        return {
+          accepted: false,
+          reason: skillCheck.reason,
+          snapshot: this.getSnapshot(),
+        };
+      }
     }
 
     const turn = this.stateMachine.turnNumber;
@@ -259,16 +292,55 @@ export class CombatManager {
     // Refresh conditional relic/buff modifiers dynamically against live HP before resolving turn
     this._syncDynamicModifiers();
 
-    const action = selectPrimaryAction(effectiveActions, intendedAction);
-    const playerOutcome = resolvePlayerCombatAction({
-      player: this.player,
-      monster: this.monster,
-      action,
-      rng: this.rng,
-    });
+    let playerOutcome;
+    if (selectedSkillId && this.skillManager) {
+      const synCtx = this.synergyContextProvider ? this.synergyContextProvider({ playerHp: this.player.hp, maxHp: this.player.maxHp }) : {};
+      const skillOutcome = this.skillManager.executeActiveSkill({
+        skillId: selectedSkillId,
+        player: this.player,
+        monster: this.monster,
+        combatEnded: false,
+        equipmentMods: synCtx?.equipmentMods || null,
+        relicMods: synCtx?.relicMods || null,
+        equippedSlots: synCtx?.equippedSlots || null,
+        ownedRelics: synCtx?.ownedRelics || [],
+        rng: this.rng,
+      });
+      if (!skillOutcome.executed) {
+        // Fallback safely to normal action if skill unexpectedly refused after validation
+        const action = selectPrimaryAction(effectiveActions, intendedAction);
+        playerOutcome = resolvePlayerCombatAction({
+          player: this.player,
+          monster: this.monster,
+          action,
+          rng: this.rng,
+        });
+      } else {
+        playerOutcome = skillOutcome;
+      }
+    } else {
+      const action = selectPrimaryAction(effectiveActions, intendedAction);
+      playerOutcome = resolvePlayerCombatAction({
+        player: this.player,
+        monster: this.monster,
+        action,
+        rng: this.rng,
+      });
+    }
     this.lastPlayerFeedback = playerOutcome;
 
-    if (playerOutcome.type === 'attack') {
+    if (playerOutcome.type === 'skill') {
+      this.metrics.totalDamageDealt += playerOutcome.damage || 0;
+      if (playerOutcome.isCritical) this.metrics.criticalHits += 1;
+      const synNote = playerOutcome.synergyTriggers?.length
+        ? ` [${playerOutcome.synergyTriggers.join('; ')}]`
+        : '';
+      this.log.add({
+        turn,
+        type: playerOutcome.isCritical ? 'crit' : playerOutcome.healed > 0 && !playerOutcome.damage ? 'heal' : 'player',
+        message: `${playerOutcome.summary}${synNote}`,
+      });
+    } else if (playerOutcome.type === 'attack') {
       this.metrics.totalDamageDealt += playerOutcome.damage;
       if (playerOutcome.isCritical) {
         this.metrics.criticalHits += 1;
@@ -437,7 +509,10 @@ export class CombatManager {
       };
     }
 
-    // Step 11: Advance to next turn & rotate challenge
+    // Step 11: Advance to next turn, tick skill cooldowns/energy, & rotate challenge
+    if (this.skillManager) {
+      this.skillManager.endCombatTurn();
+    }
     this.stateMachine.advanceTurn();
     this._pickNextChallenge();
     this._emit('combat:updated');

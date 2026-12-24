@@ -8,8 +8,8 @@ export const APP_META = Object.freeze({
   studio: 'Starless Studio',
   developer: 'CONTZ104',
   tagline: 'Every Error Has a Source. Every Source Has a Solution.',
-  version: '0.10.0',
-  phase: 'PHASE 10 — INVENTORY, EQUIPMENT & ITEM MANAGEMENT',
+  version: '0.11.0',
+  phase: 'PHASE 11 — SKILLS, ABILITIES & BUILD SYSTEM',
   saveSchemaVersion: 2,
 });
 
@@ -74,7 +74,7 @@ export const ROADMAP_PHASES = Object.freeze([
   { id: '08', name: 'Endless Dungeon Generation & Progression', status: 'done', summary: 'Unlimited floors, seeded PRNG, 6 environments, Boss scheduling, smooth scaling, special encounters & RunState.' },
   { id: '09', name: 'Permanent Progression & Player Profile', status: 'done', summary: 'Player Profile v2, unlimited XP/levels, Codex Shards, milestones, unlocks, titles & visual cosmetics.' },
   { id: '10', name: 'Inventory, Equipment & Item Management', status: 'done', summary: '7 equipment slots, 12 weapons, 12 armour, 8 accessories, consumables, centralized stat calculator & UI.' },
-  { id: '11', name: 'Testing & Website Release', status: 'pending', summary: 'Cross-mode fairness testing, mobile/desktop QA, optimization & production build verification.' },
+  { id: '11', name: 'Skills, Abilities & Build System', status: 'done', summary: '12 active, 12 passive & 4 utility skills, 4x4 skill trees, Energy/cooldowns, synergies & build presets.' },
 ]);
 
 export function resolveViewportCategory(width) {

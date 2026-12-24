@@ -1,0 +1,62 @@
+[
+  {
+    "id": "util-gilded-syntax",
+    "name": "Gilded Syntax",
+    "description": "Utility: Increases Gold rewards harvested from defeated monsters by +15% per rank.",
+    "category": "utility",
+    "branch": "offense",
+    "tier": 3,
+    "rarity": "rare",
+    "requiredLevel": 1,
+    "skillPointCost": 1,
+    "maxRank": 2,
+    "prerequisites": ["pas-lethal-precision"],
+    "effect": { "goldMultiplierPerRank": 0.15 },
+    "icon": "GOLD+"
+  },
+  {
+    "id": "util-scavenger-cache",
+    "name": "Scavenger Cache",
+    "description": "Utility: +10% Gold rewards and +2 Defense from efficient dungeon salvaging.",
+    "category": "utility",
+    "branch": "defense",
+    "tier": 3,
+    "rarity": "rare",
+    "requiredLevel": 1,
+    "skillPointCost": 1,
+    "maxRank": 2,
+    "prerequisites": ["pas-fortified-stance"],
+    "effect": { "goldMultiplierPerRank": 0.1, "defensePerRank": 2 },
+    "icon": "CACHE"
+  },
+  {
+    "id": "util-codex-insight",
+    "name": "Codex Insight",
+    "description": "Utility: +10% Gold rewards and +10 Max Skill Energy per rank.",
+    "category": "utility",
+    "branch": "arcane",
+    "tier": 3,
+    "rarity": "rare",
+    "requiredLevel": 1,
+    "skillPointCost": 1,
+    "maxRank": 2,
+    "prerequisites": ["pas-quick-compile"],
+    "effect": { "goldMultiplierPerRank": 0.1, "maxEnergyPerRank": 10 },
+    "icon": "INSIG"
+  },
+  {
+    "id": "util-camp-recovery",
+    "name": "Camp Recovery",
+    "description": "Utility: Automatically restores 10% Max HP upon advancing to the next dungeon floor.",
+    "category": "utility",
+    "branch": "survival",
+    "tier": 3,
+    "rarity": "rare",
+    "requiredLevel": 1,
+    "skillPointCost": 1,
+    "maxRank": 2,
+    "prerequisites": ["pas-restorative-flow"],
+    "effect": { "floorAdvanceHealRatioPerRank": 0.1 },
+    "icon": "CAMP"
+  }
+]

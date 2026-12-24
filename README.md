@@ -110,7 +110,7 @@ npx serve . -l 8080
 ### Running Automated Tests
 
 ```bash
-node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs
+node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs tests/phase04.test.mjs tests/phase05.test.mjs tests/phase06.test.mjs tests/phase07.test.mjs tests/phase08.test.mjs tests/phase09.test.mjs tests/phase10.test.mjs tests/phase11.test.mjs
 ```
 
 ---
@@ -190,8 +190,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 07 — Elite Enemies & Boss Battle System:** Complete.
 - **Phase 08 — Endless Dungeon Generation & Progression:** Complete.
 - **Phase 09 — Permanent Progression & Player Profile:** Complete.
-- **Phase 10 — Inventory, Equipment & Item Management:** Complete (v0.10.0 — 24-slot run inventory with stacking/filtering/sorting, 7 equipment slots, 12 weapons, 12 armour pieces, 8 accessories, 6 consumables, centralized Stat Calculator integrating Equipment + Relics + Buffs into Combat, Equipment Comparison & Inspector UI, Phase 06 Reward integration, and strict Run vs. Permanent Profile separation), awaiting developer confirmation before starting Phase 11.
-- **Phase 11 — Next Phase:** Queued.
+- **Phase 10 — Inventory, Equipment & Item Management:** Complete.
+- **Phase 11 — Skills, Abilities & Build System:** Complete (v0.11.0 — 12 active skills, 12 passive skills, 4 utility skills, 4-branch × 4-tier skill trees with prerequisites, dedicated Skill Point manager, Skill Energy & cooldown managers, single-pass Equipment/Relic/Passive Synergy engine, multi-preset Build Manager with in-combat lock, full Combat & Boss integration preserving Phase 04 coding challenges, and responsive Skills & Builds UI), awaiting developer confirmation before starting Phase 12.
+- **Phase 12 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

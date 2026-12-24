@@ -22,6 +22,8 @@ export const GAME_SCREENS = Object.freeze([
   'credits',
 ]);
 
+export const AUXILIARY_SCREENS = Object.freeze(['skills']);
+
 export const RUN_STATUS = Object.freeze({
   IDLE: 'idle',
   PREPARING: 'preparing',
@@ -90,7 +92,7 @@ export class GameStateStore {
   }
 
   setScreen(screenId) {
-    if (!GAME_SCREENS.includes(screenId)) {
+    if (!GAME_SCREENS.includes(screenId) && !AUXILIARY_SCREENS.includes(screenId)) {
       throw new RangeError(`Unknown game screen: "${screenId}".`);
     }
     return this._store.patch({ currentScreen: screenId }, `screen:${screenId}`);

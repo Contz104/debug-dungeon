@@ -4,7 +4,7 @@
  */
 
 import { CODING_MODES } from '../core/config.js';
-import { GAME_SCREENS } from '../core/gameState.js';
+import { GAME_SCREENS, AUXILIARY_SCREENS } from '../core/gameState.js';
 import { applyTranslations } from '../core/i18n.js';
 import { renderPortrait, PORTRAIT_CATALOG } from '../core/pixelPortraits.js';
 import { showToast } from './toast.js';
@@ -58,8 +58,8 @@ export class GameController {
   }
 
   init() {
-    // Register all 12 screens with ScreenManager
-    for (const screenId of GAME_SCREENS) {
+    // Register all 12 core screens + auxiliary screens (e.g. Phase 11 Skills & Builds) with ScreenManager
+    for (const screenId of [...GAME_SCREENS, ...AUXILIARY_SCREENS]) {
       const el = document.getElementById(`screen-${screenId}`);
       const navBtn = document.querySelector(`[data-nav="${screenId}"]`);
       if (el) {

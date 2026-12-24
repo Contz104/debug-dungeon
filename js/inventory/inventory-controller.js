@@ -20,6 +20,7 @@ export class InventoryController {
     runManager,
     combatController,
     gameState,
+    skillManager = null,
   }) {
     this.eventBus = eventBus;
     this.inventoryManager = inventoryManager;
@@ -29,6 +30,7 @@ export class InventoryController {
     this.runManager = runManager;
     this.combatController = combatController;
     this.gameState = gameState;
+    this.skillManager = skillManager;
 
     this.activeCategory = 'all';
     this.sortBy = 'rarity-desc';
@@ -116,10 +118,15 @@ export class InventoryController {
     const { playerHp, maxHp } = this._getCurrentHpPair();
     const eqMods = this.equipmentManager.getModifiers({ playerHp, maxHp });
     const relMods = this.rewardManager ? this.rewardManager.getCombatModifiers({ playerHp, maxHp }) : null;
+    const ownedRelicCount = this.rewardManager ? this.rewardManager.relicManager.getOwnedRelics().length : 0;
+    const pasMods = this.skillManager
+      ? this.skillManager.getPassiveModifiers({ playerHp, maxHp, ownedRelicCount })
+      : null;
     return calculatePlayerStats({
       baseStats: BASE_CHARACTER_STATS,
       equipmentModifiers: eqMods,
       relicModifiers: relMods,
+      passiveSkillModifiers: pasMods,
       consumableBuffs: this.consumableManager.getActiveBuffs(),
     });
   }

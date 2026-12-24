@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "branches": [
+    {
+      "id": "offense",
+      "name": "Offense",
+      "accent": "#d94854",
+      "description": "High-output strikes, multi-hit combos, critical scaling, and execution mastery.",
+      "tiers": [
+        { "tier": 1, "nodes": ["act-power-strike", "pas-keen-edge"] },
+        { "tier": 2, "nodes": ["act-double-slash", "pas-lethal-precision"] },
+        { "tier": 3, "nodes": ["act-critical-execution", "util-gilded-syntax"] },
+        { "tier": 4, "nodes": ["pas-execution-mastery"] }
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "Defense",
+      "accent": "#4aa8d8",
+      "description": "Absorptive shields, fortified guard stances, counter-strikes, and juggernaut vitality.",
+      "tiers": [
+        { "tier": 1, "nodes": ["act-iron-guard", "pas-obsidian-skin"] },
+        { "tier": 2, "nodes": ["act-aegis-barrier", "pas-fortified-stance"] },
+        { "tier": 3, "nodes": ["act-bastion-counter", "util-scavenger-cache"] },
+        { "tier": 4, "nodes": ["pas-juggernaut-core"] }
+      ]
+    },
+    {
+      "id": "arcane",
+      "name": "Arcane",
+      "accent": "#7c4ee3",
+      "description": "Armor-piercing spells, energy mastery, cooldown acceleration, and relic resonance.",
+      "tiers": [
+        { "tier": 1, "nodes": ["act-arcane-bolt", "pas-mana-conduit"] },
+        { "tier": 2, "nodes": ["act-overclock-surge", "pas-quick-compile"] },
+        { "tier": 3, "nodes": ["act-relic-resonance", "util-codex-insight"] },
+        { "tier": 4, "nodes": ["pas-relic-attunement"] }
+      ]
+    },
+    {
+      "id": "survival",
+      "name": "Survival",
+      "accent": "#3db87a",
+      "description": "Sustained healing, zero-cost energy recovery, low-HP comebacks, and floor recovery.",
+      "tiers": [
+        { "tier": 1, "nodes": ["act-mending-pulse", "pas-vital-kernel"] },
+        { "tier": 2, "nodes": ["act-focus-channel", "pas-restorative-flow"] },
+        { "tier": 3, "nodes": ["act-last-stand-nova", "util-camp-recovery"] },
+        { "tier": 4, "nodes": ["pas-undying-protocol"] }
+      ]
+    }
+  ]
+}

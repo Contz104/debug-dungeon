@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "maxEquippedActiveSkills": 4,
+  "maxEquippedPassiveSkills": 6,
+  "maxBuildPresets": 6,
+  "startingSkillPoints": 3,
+  "skillPointsPerLevel": 1,
+  "baseMaxEnergy": 50,
+  "baseEnergyRegenPerTurn": 10,
+  "defaultPresetName": "Balanced Adventurer"
+}

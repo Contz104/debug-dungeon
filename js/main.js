@@ -30,6 +30,7 @@ import {
   ConsumableManager,
   InventoryController,
 } from './inventory/index.js';
+import { SkillManager, SkillsController } from './skills/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -68,6 +69,11 @@ const consumableManager = new ConsumableManager({
   eventBus,
 });
 
+const skillManager = new SkillManager({
+  eventBus,
+  profileStore,
+});
+
 const combatController = new CombatController({
   eventBus,
   gameState,
@@ -76,6 +82,7 @@ const combatController = new CombatController({
   settingsManager,
   equipmentManager,
   consumableManager,
+  skillManager,
 });
 
 const progressionManager = new ProgressionManager({
@@ -92,6 +99,7 @@ const runManager = new RunManager({
   inventoryManager,
   equipmentManager,
   consumableManager,
+  skillManager,
 });
 combatController.runManager = runManager;
 
@@ -102,6 +110,15 @@ const inventoryController = new InventoryController({
   consumableManager,
   rewardManager,
   runManager,
+  combatController,
+  gameState,
+  skillManager,
+});
+
+const skillsController = new SkillsController({
+  eventBus,
+  skillManager,
+  profileStore,
   combatController,
   gameState,
 });
@@ -146,6 +163,7 @@ function bootstrap() {
 
   rewardController.init();
   inventoryController.init();
+  skillsController.init();
   combatController.init();
   dungeonController.init();
   postRunController.init();
@@ -179,5 +197,7 @@ export {
   equipmentManager,
   consumableManager,
   inventoryController,
+  skillManager,
+  skillsController,
   bootstrap,
 };

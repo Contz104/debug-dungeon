@@ -28,7 +28,9 @@ export function createPlayerCombatant(overrides = {}) {
     status: hp <= 0 ? PLAYER_STATUS.DEFEATED : PLAYER_STATUS.READY,
     defending: false,
     defenseBonus: 0,
+    shield: Math.max(0, Number(overrides.shield ?? 0)),
     debuffs: [],
+    skillBuffs: [],
     availableActions: ['attack', 'defend', 'heal'],
     modifiers: {
       attackBonus: Number(overrides.modifiers?.attackBonus ?? 0),
@@ -48,17 +50,20 @@ export function isPlayerAlive(player) {
 
 export function getEffectivePlayerStats(player) {
   const debuffs = Array.isArray(player.debuffs) ? player.debuffs : [];
+  const skillBuffs = Array.isArray(player.skillBuffs) ? player.skillBuffs : [];
   const atkPenalty = debuffs
     .filter((d) => d.stat === 'attack')
     .reduce((sum, d) => sum + (Number(d.value) || 0), 0);
   const defPenalty = debuffs
     .filter((d) => d.stat === 'defense')
     .reduce((sum, d) => sum + (Number(d.value) || 0), 0);
+  const skillAtkBoost = skillBuffs.reduce((sum, b) => sum + (Number(b.attackBonus) || 0), 0);
+  const skillCritBoost = skillBuffs.reduce((sum, b) => sum + (Number(b.critChanceBonus) || 0), 0);
 
   return {
-    attack: Math.max(1, player.attack + (player.modifiers?.attackBonus || 0) - atkPenalty),
+    attack: Math.max(1, player.attack + (player.modifiers?.attackBonus || 0) + skillAtkBoost - atkPenalty),
     defense: Math.max(0, player.defense + (player.modifiers?.defenseBonus || 0) + (player.defending ? player.defenseBonus : 0) - defPenalty),
-    critChance: Math.max(0, Math.min(1, player.critChance + (player.modifiers?.critChanceBonus || 0))),
+    critChance: Math.max(0, Math.min(1, player.critChance + (player.modifiers?.critChanceBonus || 0) + skillCritBoost)),
     critDamage: Math.max(1, player.critDamage + (player.modifiers?.critDamageBonus || 0)),
     healMultiplier: Math.max(0.5, Number(player.modifiers?.healMultiplier ?? 1)),
     attackDamageMultiplier: Math.max(0.5, Number(player.modifiers?.attackDamageMultiplier ?? 1)),
@@ -67,23 +72,39 @@ export function getEffectivePlayerStats(player) {
 }
 
 export function tickPlayerDebuffs(player) {
-  if (!player || !Array.isArray(player.debuffs)) return;
-  player.debuffs = player.debuffs
-    .map((d) => ({ ...d, remainingTurns: d.remainingTurns - 1 }))
-    .filter((d) => d.remainingTurns > 0);
+  if (!player) return;
+  if (Array.isArray(player.debuffs)) {
+    player.debuffs = player.debuffs
+      .map((d) => ({ ...d, remainingTurns: d.remainingTurns - 1 }))
+      .filter((d) => d.remainingTurns > 0);
+  }
+  if (Array.isArray(player.skillBuffs)) {
+    player.skillBuffs = player.skillBuffs
+      .map((b) => ({ ...b, remainingTurns: b.remainingTurns - 1 }))
+      .filter((b) => b.remainingTurns > 0);
+  }
 }
 
 export function applyPlayerDamage(player, amount) {
-  const dmg = Math.max(0, Math.floor(Number(amount) || 0));
+  let dmg = Math.max(0, Math.floor(Number(amount) || 0));
+  let absorbedByShield = 0;
+  if (player.shield > 0 && dmg > 0) {
+    absorbedByShield = Math.min(player.shield, dmg);
+    player.shield -= absorbedByShield;
+    dmg -= absorbedByShield;
+  }
   const before = player.hp;
   player.hp = Math.max(0, player.hp - dmg);
   if (player.hp === 0) {
     player.status = PLAYER_STATUS.DEFEATED;
     player.defending = false;
     player.defenseBonus = 0;
+    player.shield = 0;
   }
   return {
     damageApplied: before - player.hp,
+    absorbedByShield,
+    remainingShield: player.shield || 0,
     remainingHp: player.hp,
     defeated: player.hp === 0,
   };
