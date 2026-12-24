@@ -12,6 +12,10 @@ export const CHALLENGE_PACK_FILES = Object.freeze([
   'arrays.json',
   'strings.json',
   'algorithms.json',
+  'expansion-basics.json',
+  'expansion-loops-funcs.json',
+  'expansion-arrays-combat.json',
+  'expansion-problem-advanced.json',
 ]);
 
 export const VALID_DIFFICULTIES = Object.freeze(['Easy', 'Normal', 'Hard', 'Expert']);
@@ -27,6 +31,12 @@ export const VALID_CONCEPTS = Object.freeze([
   'Arrays',
   'Strings',
   'Basic Algorithms',
+  'Basic Logic',
+  'Arithmetic',
+  'Arrays and Lists',
+  'Problem Solving',
+  'Combat Logic',
+  'Advanced Logic',
 ]);
 
 const REQUIRED_FIELDS = [

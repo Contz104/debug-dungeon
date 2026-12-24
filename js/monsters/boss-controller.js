@@ -54,6 +54,7 @@ export class EncounterCatalog {
     this.abilityRegistry = new AbilityRegistry();
     this.eliteManager = new EliteManager();
     this.bossManager = new BossManager();
+    this._expandedMonsters = new Map();
     this.loaded = false;
   }
 
@@ -67,19 +68,54 @@ export class EncounterCatalog {
         return res.json();
       });
 
-    const [abilities, elites, miniBosses, bosses] = await Promise.all([
+    const [abilities, elites, miniBosses, bosses, expanded] = await Promise.all([
       fetcher('boss-abilities/abilities.json'),
       fetcher('monsters/elites/elites.json'),
       fetcher('monsters/minibosses/minibosses.json'),
       fetcher('bosses/bosses.json'),
+      fetcher('monsters/expanded/monsters.json').catch(() => []),
     ]);
 
     this.abilityRegistry.setAbilities(abilities);
     this.eliteManager.setElites(elites);
     this.eliteManager.setMiniBosses(miniBosses);
     this.bossManager.setBosses(bosses);
+    this.setExpandedMonsters(expanded);
     this.loaded = true;
     return true;
+  }
+
+  setExpandedMonsters(list = []) {
+    this._expandedMonsters = new Map();
+    for (const m of Array.isArray(list) ? list : []) {
+      if (m && typeof m.id === 'string') {
+        this._expandedMonsters.set(m.id, { ...m });
+      }
+    }
+  }
+
+  getExpandedMonsters({ category = null } = {}) {
+    const all = Array.from(this._expandedMonsters.values()).map((m) => ({ ...m }));
+    if (!category) return all;
+    return all.filter((m) => m.category === category);
+  }
+
+  getExpandedMonsterById(id) {
+    const m = this._expandedMonsters.get(id);
+    return m ? { ...m } : null;
+  }
+
+  getExpandedMonstersForFloor(floor = 1, { eliteOnly = false, normalOnly = false } = {}) {
+    const f = Math.max(1, Math.floor(Number(floor) || 1));
+    return this.getExpandedMonsters().filter((m) => {
+      const minF = m.floorRange?.min ?? 1;
+      const maxF = m.floorRange?.max ?? 999;
+      if (f < minF || f > maxF) return false;
+      const isEliteTier = m.category === 'Elite' || m.category === 'Rare Encounter';
+      if (eliteOnly) return isEliteTier;
+      if (normalOnly) return !isEliteTier;
+      return true;
+    });
   }
 
   getEnemyDefinition(id) {
@@ -87,6 +123,7 @@ export class EncounterCatalog {
       this.bossManager.getBossById(id) ||
       this.eliteManager.getMiniBossById(id) ||
       this.eliteManager.getEliteById(id) ||
+      this.getExpandedMonsterById(id) ||
       null
     );
   }
@@ -97,6 +134,33 @@ export class EncounterCatalog {
     }
     if (this.eliteManager.getMiniBossById(id) || this.eliteManager.getEliteById(id)) {
       return this.eliteManager.createCombatant(id);
+    }
+    const exp = this.getExpandedMonsterById(id);
+    if (exp) {
+      const isEliteTier = exp.category === 'Elite' || exp.category === 'Rare Encounter';
+      return {
+        id: exp.id,
+        name: exp.name,
+        type: exp.type || exp.category || 'Syntax',
+        category: exp.category,
+        description: exp.description,
+        tier: isEliteTier ? 'elite' : 'normal',
+        maxHp: exp.maxHp,
+        hp: exp.maxHp,
+        attack: exp.attack,
+        defense: exp.defense,
+        attackBehaviour: exp.attackBehaviour || 'balanced',
+        abilityIds: Array.isArray(exp.abilityIds) ? exp.abilityIds.slice() : [],
+        difficulty: exp.difficulty || 'Normal',
+        rewardConfig: exp.rewardConfig ? { ...exp.rewardConfig } : { monsterRarity: isEliteTier ? 'elite' : 'normal' },
+        status: 'active',
+        defending: false,
+        defenseBonus: 0,
+        defendedLastTurn: false,
+        cooldowns: Object.create(null),
+        tempBuffs: [],
+        triggeredPhases: [1],
+      };
     }
     return null;
   }

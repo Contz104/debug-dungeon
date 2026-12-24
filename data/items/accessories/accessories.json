@@ -104,5 +104,29 @@
     "specialEffect": { "type": "heal_percent", "value": 0.25, "label": "+25% Healing & +30% Gold" },
     "stackLimit": 1,
     "icon": "HEART"
+  },
+  {
+    "id": "acc-memory-band",
+    "name": "Memory Chamber Band",
+    "description": "A serene emerald ring enhancing resilience and healing output.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "rare",
+    "stats": { "defense": 3, "maxHp": 20, "healMultiplier": 0.15 },
+    "specialEffect": { "type": "heal_percent", "value": 0.15, "label": "+15% Healing Bonus" },
+    "stackLimit": 1,
+    "icon": "BAND"
+  },
+  {
+    "id": "acc-core-capacitor",
+    "name": "Abyssal Core Capacitor",
+    "description": "A scorching obsidian amulet charging attacks with volatile critical force.",
+    "category": "accessories",
+    "slot": "accessory",
+    "rarity": "legendary",
+    "stats": { "attack": 7, "critChance": 0.12, "critDamage": 0.2 },
+    "specialEffect": null,
+    "stackLimit": 1,
+    "icon": "CAPAC"
   }
 ]

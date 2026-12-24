@@ -1,0 +1,418 @@
+[
+  {
+    "id": "evt-mysterious-traveller",
+    "name": "Mysterious Traveller",
+    "category": "Mysterious Encounters",
+    "description": "A cloaked wanderer offers a sealed debug satchel in exchange for a fair sum of gold.",
+    "icon": "TRAVEL",
+    "floorRange": { "min": 2, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-trav-buy",
+        "label": "Trade 25 Gold for Supplies",
+        "requirements": { "gold": 25 },
+        "effectText": "Spend 25 Gold to receive 1 Greater Healing Potion and 1 Overclock Draught.",
+        "consequences": { "goldCost": 25 },
+        "rewards": { "items": [{ "id": "cons-greater-healing-potion", "quantity": 1 }, { "id": "cons-overclock-draught", "quantity": 1 }] }
+      },
+      {
+        "id": "evt-trav-chat",
+        "label": "Share Dungeon Notes (Free)",
+        "requirements": null,
+        "effectText": "No cost. Gain +15 Gold and +5% Crit Chance for 2 battles.",
+        "consequences": {},
+        "rewards": { "gold": 15, "tempBuff": { "name": "Traveller's Tip", "stat": "critChance", "value": 0.05, "durationBattles": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-forgotten-programmer",
+    "name": "Forgotten Programmer",
+    "category": "Mysterious Encounters",
+    "description": "An astral shade hunched over a glowing obsidian keyboard offers to refactor your stance.",
+    "icon": "SHADE",
+    "floorRange": { "min": 3, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-prog-atk",
+        "label": "Learn Offensive Refactor",
+        "requirements": null,
+        "effectText": "Gain +2 permanent Attack for this run.",
+        "consequences": {},
+        "rewards": { "runUpgrade": { "name": "Astral Refactor", "stat": "attack", "value": 2 } }
+      },
+      {
+        "id": "evt-prog-def",
+        "label": "Learn Defensive Refactor",
+        "requirements": null,
+        "effectText": "Gain +2 permanent Defense for this run.",
+        "consequences": {},
+        "rewards": { "runUpgrade": { "name": "Guard Refactor", "stat": "defense", "value": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-abandoned-research-station",
+    "name": "Abandoned Research Station",
+    "category": "Mysterious Encounters",
+    "description": "Dusty terminals blink softly beside a locked storage crate and an active energy coil.",
+    "icon": "LAB",
+    "floorRange": { "min": 2, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-lab-salvage",
+        "label": "Salvage Crate Safely",
+        "requirements": null,
+        "effectText": "Receive 1 Small Healing Potion and +20 Gold.",
+        "consequences": {},
+        "rewards": { "gold": 20, "items": [{ "id": "cons-small-healing-potion", "quantity": 1 }] }
+      },
+      {
+        "id": "evt-lab-coil",
+        "label": "Absorb Energy Coil (-10 HP)",
+        "requirements": { "minHp": 12 },
+        "effectText": "Pay 10 HP (non-lethal) to gain +4 Attack for the next 3 battles.",
+        "consequences": { "hpCost": 10 },
+        "rewards": { "tempBuff": { "name": "Coil Surge", "stat": "attack", "value": 4, "durationBattles": 3 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-echoing-terminal-ghost",
+    "name": "Echoing Terminal Ghost",
+    "category": "Mysterious Encounters",
+    "description": "A translucent echo repeats lines from an ancient run, gesturing toward a forgotten chest.",
+    "icon": "ECHO",
+    "floorRange": { "min": 4, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-echo-listen",
+        "label": "Decrypt the Echo",
+        "requirements": null,
+        "effectText": "Gain +10% Crit Chance for 2 battles and +25 Gold.",
+        "consequences": {},
+        "rewards": { "gold": 25, "tempBuff": { "name": "Echo Insight", "stat": "critChance", "value": 0.1, "durationBattles": 2 } }
+      },
+      {
+        "id": "evt-echo-offer",
+        "label": "Offer 30 Gold for Relic",
+        "requirements": { "gold": 30 },
+        "effectText": "Spend 30 Gold to claim a random unowned Relic.",
+        "consequences": { "goldCost": 30 },
+        "rewards": { "randomRelic": true }
+      }
+    ]
+  },
+  {
+    "id": "evt-corrupted-treasure",
+    "name": "Corrupted Treasure",
+    "category": "Risk and Reward",
+    "description": "A violet-crusted coffer overflows with gilded coins, radiating volatile corruption.",
+    "icon": "CURSED",
+    "floorRange": { "min": 3, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-ctreas-grab",
+        "label": "Plunder Full Coffer (-15% HP)",
+        "requirements": null,
+        "effectText": "Take 15% current HP damage (never lethal) for +75 Gold and a random Relic.",
+        "consequences": { "hpPercentCost": 0.15 },
+        "rewards": { "gold": 75, "randomRelic": true }
+      },
+      {
+        "id": "evt-ctreas-safe",
+        "label": "Take Loose Outer Coins",
+        "requirements": null,
+        "effectText": "Safe option: collect +25 Gold with zero HP loss.",
+        "consequences": {},
+        "rewards": { "gold": 25 }
+      }
+    ]
+  },
+  {
+    "id": "evt-unstable-data-core",
+    "name": "Unstable Data Core",
+    "category": "Risk and Reward",
+    "description": "A pulsing crystalline reactor crackles with raw attack power.",
+    "icon": "CORE",
+    "floorRange": { "min": 4, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-core-overclock",
+        "label": "Overclock Weapon (-18 HP)",
+        "requirements": { "minHp": 20 },
+        "effectText": "Pay 18 HP (never lethal) for +3 permanent Attack this run.",
+        "consequences": { "hpCost": 18 },
+        "rewards": { "runUpgrade": { "name": "Data Core Overclock", "stat": "attack", "value": 3 } }
+      },
+      {
+        "id": "evt-core-vent",
+        "label": "Vent Core Safely",
+        "requirements": null,
+        "effectText": "No HP lost. Recover 15 HP and gain 1 Critical Focus Potion.",
+        "consequences": {},
+        "rewards": { "healFlat": 15, "items": [{ "id": "cons-critical-focus-potion", "quantity": 1 }] }
+      }
+    ]
+  },
+  {
+    "id": "evt-ancient-repository",
+    "name": "Ancient Repository",
+    "category": "Risk and Reward",
+    "description": "Shelves of gold-bound modules offer either a relic pull or defensive reinforcement.",
+    "icon": "REPO",
+    "floorRange": { "min": 5, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-repo-pull",
+        "label": "Pull Relic Archive (35 Gold)",
+        "requirements": { "gold": 35 },
+        "effectText": "Spend 35 Gold to acquire a random unowned Relic.",
+        "consequences": { "goldCost": 35 },
+        "rewards": { "randomRelic": true }
+      },
+      {
+        "id": "evt-repo-fortify",
+        "label": "Clone Defense Schema (Free)",
+        "requirements": null,
+        "effectText": "Gain +12 permanent Max HP for this run.",
+        "consequences": {},
+        "rewards": { "runUpgrade": { "name": "Repository Fortification", "stat": "maxHp", "value": 12 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-blood-signed-compiler",
+    "name": "Blood-Signed Compiler",
+    "category": "Risk and Reward",
+    "description": "An ancient crimson altar offers rare gear in exchange for vitality.",
+    "icon": "ALTAR",
+    "floorRange": { "min": 6, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-altar-sign",
+        "label": "Sign Vitality Pact (-20% HP)",
+        "requirements": null,
+        "effectText": "Pay 20% current HP (non-lethal) to receive a random Equipment drop and +40 Gold.",
+        "consequences": { "hpPercentCost": 0.2 },
+        "rewards": { "gold": 40, "randomEquipment": true }
+      },
+      {
+        "id": "evt-altar-leave",
+        "label": "Decline and Rest",
+        "requirements": null,
+        "effectText": "Stay safe and restore 20 HP.",
+        "consequences": {},
+        "rewards": { "healFlat": 20 }
+      }
+    ]
+  },
+  {
+    "id": "evt-forgotten-rest-area",
+    "name": "Forgotten Rest Area",
+    "category": "Recovery",
+    "description": "A hidden sanctuary untouched by monsters, radiating calm golden warmth.",
+    "icon": "REST",
+    "floorRange": { "min": 1, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-frest-sleep",
+        "label": "Deep Recovery",
+        "requirements": null,
+        "effectText": "Restore 45% of your Maximum HP.",
+        "consequences": {},
+        "rewards": { "healPercent": 0.45 }
+      },
+      {
+        "id": "evt-frest-sharpen",
+        "label": "Hone Gear & Stretch",
+        "requirements": null,
+        "effectText": "Restore 20% Max HP and gain +3 Attack for 2 battles.",
+        "consequences": {},
+        "rewards": { "healPercent": 0.2, "tempBuff": { "name": "Honed Focus", "stat": "attack", "value": 3, "durationBattles": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-healing-terminal",
+    "name": "Healing Terminal",
+    "category": "Recovery",
+    "description": "An intact emerald restoration console with a working med-dispenser.",
+    "icon": "MED",
+    "floorRange": { "min": 2, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-term-patch",
+        "label": "Run Med-Patch Routine",
+        "requirements": null,
+        "effectText": "Restore 40 HP immediately.",
+        "consequences": {},
+        "rewards": { "healFlat": 40 }
+      },
+      {
+        "id": "evt-term-dispense",
+        "label": "Dispense Field Potions",
+        "requirements": null,
+        "effectText": "Gain 2 Small Healing Potions for your inventory.",
+        "consequences": {},
+        "rewards": { "items": [{ "id": "cons-small-healing-potion", "quantity": 2 }] }
+      }
+    ]
+  },
+  {
+    "id": "evt-lost-supply-cache",
+    "name": "Lost Supply Cache",
+    "category": "Recovery",
+    "description": "A Starless expedition footlocker packed with elixirs and intact rations.",
+    "icon": "SUPPLY",
+    "floorRange": { "min": 1, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-sup-elixirs",
+        "label": "Collect Combat Elixirs",
+        "requirements": null,
+        "effectText": "Receive 1 Defensive Elixir and 1 Syntax Salve.",
+        "consequences": {},
+        "rewards": { "items": [{ "id": "cons-defensive-elixir", "quantity": 1 }, { "id": "item-syntax-salve", "quantity": 1 }] }
+      },
+      {
+        "id": "evt-sup-rations",
+        "label": "Eat Rations & Pocket Gold",
+        "requirements": null,
+        "effectText": "Restore 30 HP and collect +25 Gold.",
+        "consequences": {},
+        "rewards": { "healFlat": 30, "gold": 25 }
+      }
+    ]
+  },
+  {
+    "id": "evt-obsidian-hot-spring",
+    "name": "Obsidian Hot Spring",
+    "category": "Recovery",
+    "description": "Mineral-rich steam rises from a calm pool warmed by deep server vents.",
+    "icon": "SPRING",
+    "floorRange": { "min": 3, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-spring-soak",
+        "label": "Soak in the Spring",
+        "requirements": null,
+        "effectText": "Restore 50% Max HP and gain +4 Defense for 2 battles.",
+        "consequences": {},
+        "rewards": { "healPercent": 0.5, "tempBuff": { "name": "Mineral Ward", "stat": "defense", "value": 4, "durationBattles": 2 } }
+      },
+      {
+        "id": "evt-spring-bottle",
+        "label": "Bottle Spring Tonic",
+        "requirements": null,
+        "effectText": "Gain 1 Greater Healing Potion and +10 Max HP for this run.",
+        "consequences": {},
+        "rewards": { "items": [{ "id": "cons-greater-healing-potion", "quantity": 1 }], "runUpgrade": { "name": "Spring Vitality", "stat": "maxHp", "value": 10 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-logic-trial",
+    "name": "Logic Trial",
+    "category": "Special Challenges",
+    "description": "Two glowing logic gates ask you to pick the safer or higher-stakes proof.",
+    "icon": "LOGIC",
+    "floorRange": { "min": 2, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-logic-bold",
+        "label": "Attempt High-Stakes Proof (-10 HP)",
+        "requirements": { "minHp": 12 },
+        "effectText": "Pay 10 HP for +5% permanent Crit Chance this run and +30 Gold.",
+        "consequences": { "hpCost": 10 },
+        "rewards": { "gold": 30, "runUpgrade": { "name": "Logic Precision", "stat": "critChance", "value": 0.05 } }
+      },
+      {
+        "id": "evt-logic-standard",
+        "label": "Complete Standard Proof (Free)",
+        "requirements": null,
+        "effectText": "No risk. Gain +25 Gold and 1 Critical Focus Potion.",
+        "consequences": {},
+        "rewards": { "gold": 25, "items": [{ "id": "cons-critical-focus-potion", "quantity": 1 }] }
+      }
+    ]
+  },
+  {
+    "id": "evt-debugging-trial",
+    "name": "Debugging Trial",
+    "category": "Special Challenges",
+    "description": "A broken rune-pillar leaks mana. Patching it carefully yields clean rewards.",
+    "icon": "DEBUG",
+    "floorRange": { "min": 3, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-dbg-patch",
+        "label": "Patch the Pillar Carefully",
+        "requirements": null,
+        "effectText": "Gain +2 permanent Attack and +20 Gold.",
+        "consequences": {},
+        "rewards": { "gold": 20, "runUpgrade": { "name": "Clean Patch", "stat": "attack", "value": 2 } }
+      },
+      {
+        "id": "evt-dbg-harvest",
+        "label": "Harvest Core Components",
+        "requirements": null,
+        "effectText": "Gain a random Equipment item for your inventory.",
+        "consequences": {},
+        "rewards": { "randomEquipment": true }
+      }
+    ]
+  },
+  {
+    "id": "evt-corrupted-code-challenge",
+    "name": "Corrupted Code Challenge",
+    "category": "Special Challenges",
+    "description": "A glitched monolith dares you to stabilize its memory stack for rare loot.",
+    "icon": "GLITCH",
+    "floorRange": { "min": 5, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-glitch-stabilize",
+        "label": "Stabilize Stack (-12 HP)",
+        "requirements": { "minHp": 15 },
+        "effectText": "Pay 12 HP to claim a random unowned Relic and +35 Gold.",
+        "consequences": { "hpCost": 12 },
+        "rewards": { "gold": 35, "randomRelic": true }
+      },
+      {
+        "id": "evt-glitch-bypass",
+        "label": "Safely Bypass Monolith",
+        "requirements": null,
+        "effectText": "Avoid damage and gain +3 Defense for 2 battles.",
+        "consequences": {},
+        "rewards": { "tempBuff": { "name": "Safe Bypass", "stat": "defense", "value": 3, "durationBattles": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "evt-recursive-riddle-gate",
+    "name": "Recursive Riddle Gate",
+    "category": "Special Challenges",
+    "description": "An archway etched with base cases offers a blessing to those who respect termination.",
+    "icon": "GATE",
+    "floorRange": { "min": 4, "max": 999 },
+    "choices": [
+      {
+        "id": "evt-gate-base",
+        "label": "Invoke Base Case Blessing",
+        "requirements": null,
+        "effectText": "Restore 25 HP and gain +2 permanent Defense for this run.",
+        "consequences": {},
+        "rewards": { "healFlat": 25, "runUpgrade": { "name": "Base Case Shield", "stat": "defense", "value": 2 } }
+      },
+      {
+        "id": "evt-gate-recurse",
+        "label": "Dive Deeper for Gold (+45 Gold)",
+        "requirements": null,
+        "effectText": "Collect +45 Gold and 1 Logic Crystal.",
+        "consequences": {},
+        "rewards": { "gold": 45, "items": [{ "id": "item-logic-crystal", "quantity": 1 }] }
+      }
+    ]
+  }
+]

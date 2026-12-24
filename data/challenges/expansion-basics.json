@@ -1,0 +1,263 @@
+[
+  {
+    "id": "exp-bl-01-truth-gate",
+    "name": "Boolean Torch Gate",
+    "category": "Basic Logic",
+    "concept": "Basic Logic",
+    "difficulty": "Easy",
+    "description": "Combine two boolean flags with `and` to unlock the dungeon door.",
+    "instructions": "Given booleans `has_key` and `is_ready`, set `can_open = has_key and is_ready` and print `can_open`.",
+    "starterCode": "# Set can_open using 'and', then print it\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["True"],
+    "testCases": [
+      { "label": "Both True", "inputs": { "has_key": true, "is_ready": true }, "expectedOutput": ["True"], "expectedVars": { "can_open": true } },
+      { "label": "Missing Key", "inputs": { "has_key": false, "is_ready": true }, "expectedOutput": ["False"], "expectedVars": { "can_open": false } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `can_open = has_key and is_ready` and `print(can_open)`.",
+    "explanation": "Logical `and` returns True only when both conditions are True.",
+    "solutionReference": "can_open = has_key and is_ready\nprint(can_open)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 4 }
+  },
+  {
+    "id": "exp-bl-02-escape-hatch",
+    "name": "Emergency Hatch Logic",
+    "category": "Basic Logic",
+    "concept": "Basic Logic",
+    "difficulty": "Easy",
+    "description": "Use logical `or` to check whether either safety route is open.",
+    "instructions": "Given booleans `left_clear` and `right_clear`, set `safe = left_clear or right_clear` and print `safe`.",
+    "starterCode": "# Set safe using 'or', then print safe\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["True"],
+    "testCases": [
+      { "label": "Left Clear", "inputs": { "left_clear": true, "right_clear": false }, "expectedOutput": ["True"], "expectedVars": { "safe": true } },
+      { "label": "Blocked Both", "inputs": { "left_clear": false, "right_clear": false }, "expectedOutput": ["False"], "expectedVars": { "safe": false } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Logical `or` is True if at least one operand is True.",
+    "explanation": "Logical `or` succeeds whenever one or both inputs are True.",
+    "solutionReference": "safe = left_clear or right_clear\nprint(safe)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 4 }
+  },
+  {
+    "id": "exp-bl-03-invert-trap",
+    "name": "Invert Trap Sensor",
+    "category": "Basic Logic",
+    "concept": "Basic Logic",
+    "difficulty": "Easy",
+    "description": "Negate a boolean trap flag using `not`.",
+    "instructions": "Given boolean `trap_active`, set `passable = not trap_active` and print `passable`.",
+    "starterCode": "# Negate trap_active using 'not'\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["True"],
+    "testCases": [
+      { "label": "Trap Off", "inputs": { "trap_active": false }, "expectedOutput": ["True"], "expectedVars": { "passable": true } },
+      { "label": "Trap On", "inputs": { "trap_active": true }, "expectedOutput": ["False"], "expectedVars": { "passable": false } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Write `passable = not trap_active` then `print(passable)`.",
+    "explanation": "The `not` operator flips True to False and False to True.",
+    "solutionReference": "passable = not trap_active\nprint(passable)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 4 }
+  },
+  {
+    "id": "exp-bl-04-shield-check",
+    "name": "Dual Barrier Check",
+    "category": "Basic Logic",
+    "concept": "Basic Logic",
+    "difficulty": "Normal",
+    "description": "Verify that armour is positive AND not broken.",
+    "instructions": "Given `armor` (int) and `broken` (bool), set `valid = armor > 0 and not broken` and print `valid`.",
+    "starterCode": "# Check armor > 0 and not broken\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["True"],
+    "testCases": [
+      { "label": "Intact Armor", "inputs": { "armor": 10, "broken": false }, "expectedOutput": ["True"], "expectedVars": { "valid": true } },
+      { "label": "Broken Armor", "inputs": { "armor": 10, "broken": true }, "expectedOutput": ["False"], "expectedVars": { "valid": false } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Combine comparison `armor > 0` with `and not broken`.",
+    "explanation": "Compound boolean expressions let RPG systems evaluate multi-factor status rules.",
+    "solutionReference": "valid = armor > 0 and not broken\nprint(valid)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-var-01-gold-stash",
+    "name": "Count Gold Pouch",
+    "category": "Variables",
+    "concept": "Variables",
+    "difficulty": "Easy",
+    "description": "Add bonus coins to a starting gold variable.",
+    "instructions": "Set `gold = 50`, add `25` to `gold`, and print `gold`.",
+    "starterCode": "# Start at 50, add 25, print gold\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["75"],
+    "testCases": [
+      { "label": "Gold Total", "inputs": {}, "expectedOutput": ["75"], "expectedVars": { "gold": 75 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Set `gold = 50`, then `gold = gold + 25` (or `gold += 25`), then `print(gold)`.",
+    "explanation": "Variables can be updated in place as resources change during a run.",
+    "solutionReference": "gold = 50\ngold += 25\nprint(gold)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 5 }
+  },
+  {
+    "id": "exp-var-02-guild-tag",
+    "name": "Craft Adventurer Tag",
+    "category": "Variables",
+    "concept": "Variables",
+    "difficulty": "Easy",
+    "description": "Store two text values and combine them into one title string.",
+    "instructions": "Set `prefix = \"Starless\"` and `role = \"Mage\"`. Set `tag = prefix + \" \" + role` and print `tag`.",
+    "starterCode": "# Combine prefix and role with a space\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["Starless Mage"],
+    "testCases": [
+      { "label": "Combined Tag", "inputs": {}, "expectedOutput": ["Starless Mage"], "expectedVars": { "tag": "Starless Mage" } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `+` to join strings with `\" \"` in between.",
+    "explanation": "String concatenation joins text variables into readable labels.",
+    "solutionReference": "prefix = \"Starless\"\nrole = \"Mage\"\ntag = prefix + \" \" + role\nprint(tag)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 5 }
+  },
+  {
+    "id": "exp-var-03-mana-drain",
+    "name": "Track Remaining Energy",
+    "category": "Variables",
+    "concept": "Variables",
+    "difficulty": "Easy",
+    "description": "Subtract spell cost from starting energy.",
+    "instructions": "Given `energy` and `cost`, set `left = energy - cost` and print `left`.",
+    "starterCode": "# Subtract cost from energy\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["35"],
+    "testCases": [
+      { "label": "50 - 15", "inputs": { "energy": 50, "cost": 15 }, "expectedOutput": ["35"], "expectedVars": { "left": 35 } },
+      { "label": "30 - 20", "inputs": { "energy": 30, "cost": 20 }, "expectedOutput": ["10"], "expectedVars": { "left": 10 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Compute `left = energy - cost` and print `left`.",
+    "explanation": "Tracking remaining resource values prevents overspending in combat.",
+    "solutionReference": "left = energy - cost\nprint(left)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 5 }
+  },
+  {
+    "id": "exp-var-04-triple-stat",
+    "name": "Compute Total Power",
+    "category": "Variables",
+    "concept": "Variables",
+    "difficulty": "Normal",
+    "description": "Sum three separate RPG attributes into one total score.",
+    "instructions": "Given `atk`, `defn`, and `bonus`, set `score = atk + defn + bonus` and print `score`.",
+    "starterCode": "# Sum atk, defn, and bonus into score\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["30"],
+    "testCases": [
+      { "label": "15+10+5", "inputs": { "atk": 15, "defn": 10, "bonus": 5 }, "expectedOutput": ["30"], "expectedVars": { "score": 30 } },
+      { "label": "8+4+12", "inputs": { "atk": 8, "defn": 4, "bonus": 12 }, "expectedOutput": ["24"], "expectedVars": { "score": 24 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Add all three input variables and assign to `score`.",
+    "explanation": "Aggregating multiple variables models total combat power.",
+    "solutionReference": "score = atk + defn + bonus\nprint(score)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-ar-01-crit-multiplier",
+    "name": "Double Strike Math",
+    "category": "Arithmetic",
+    "concept": "Arithmetic",
+    "difficulty": "Easy",
+    "description": "Multiply base attack by 2 and add flat weapon bonus.",
+    "instructions": "Given `base` and `weapon`, compute `dmg = base * 2 + weapon`, print `dmg`, and call `attack(dmg)`.",
+    "starterCode": "# Compute dmg = base * 2 + weapon\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["26"],
+    "testCases": [
+      { "label": "Base 10 + Weapon 6", "inputs": { "base": 10, "weapon": 6 }, "expectedOutput": ["26"], "expectedVars": { "dmg": 26 }, "expectedActions": [{ "type": "attack", "power": 26 }] }
+    ],
+    "allowedOperations": ["print", "attack"],
+    "hint": "Multiplication happens before addition: `dmg = base * 2 + weapon`.",
+    "explanation": "Operator precedence evaluates `*` before `+` cleanly.",
+    "solutionReference": "dmg = base * 2 + weapon\nprint(dmg)\nattack(dmg)",
+    "requiredGameActions": ["attack"],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-ar-02-floor-division",
+    "name": "Split Loot Evenly",
+    "category": "Arithmetic",
+    "concept": "Arithmetic",
+    "difficulty": "Easy",
+    "description": "Use integer floor division `//` to split gold across party members.",
+    "instructions": "Given `total_gold` and `heroes`, compute `share = total_gold // heroes` and print `share`.",
+    "starterCode": "# Use // for integer division\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["12"],
+    "testCases": [
+      { "label": "50 // 4", "inputs": { "total_gold": 50, "heroes": 4 }, "expectedOutput": ["12"], "expectedVars": { "share": 12 } },
+      { "label": "35 // 3", "inputs": { "total_gold": 35, "heroes": 3 }, "expectedOutput": ["11"], "expectedVars": { "share": 11 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `//` instead of `/` to discard remainders cleanly.",
+    "explanation": "Integer division `//` returns whole-number shares without decimals.",
+    "solutionReference": "share = total_gold // heroes\nprint(share)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 5 }
+  },
+  {
+    "id": "exp-ar-03-modulo-cycle",
+    "name": "Boss Turn Remainder",
+    "category": "Arithmetic",
+    "concept": "Arithmetic",
+    "difficulty": "Normal",
+    "description": "Use modulo `%` to find the remainder of a floor number divided by 10.",
+    "instructions": "Given `floor_num`, set `rem = floor_num % 10` and print `rem`.",
+    "starterCode": "# Compute remainder using %\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["7"],
+    "testCases": [
+      { "label": "Floor 27", "inputs": { "floor_num": 27 }, "expectedOutput": ["7"], "expectedVars": { "rem": 7 } },
+      { "label": "Floor 30", "inputs": { "floor_num": 30 }, "expectedOutput": ["0"], "expectedVars": { "rem": 0 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Modulo `%` returns the remainder after division.",
+    "explanation": "Modulo is essential for scheduling Bosses every 10 floors.",
+    "solutionReference": "rem = floor_num % 10\nprint(rem)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-ar-04-net-damage",
+    "name": "Clamped Net Damage",
+    "category": "Arithmetic",
+    "concept": "Arithmetic",
+    "difficulty": "Normal",
+    "description": "Ensure damage after armor never drops below 1 using `max()`.",
+    "instructions": "Given `atk` and `armor`, set `net = max(1, atk - armor)` and print `net`.",
+    "starterCode": "# Clamp atk - armor to at least 1\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["8"],
+    "testCases": [
+      { "label": "14 vs 6", "inputs": { "atk": 14, "armor": 6 }, "expectedOutput": ["8"], "expectedVars": { "net": 8 } },
+      { "label": "5 vs 20", "inputs": { "atk": 5, "armor": 20 }, "expectedOutput": ["1"], "expectedVars": { "net": 1 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use the built-in `max(1, atk - armor)` function.",
+    "explanation": "Clamping values with `max()` prevents negative damage bugs in RPG combat.",
+    "solutionReference": "net = max(1, atk - armor)\nprint(net)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 7 }
+  }
+]

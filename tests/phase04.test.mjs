@@ -31,7 +31,7 @@ async function loadLocalChallenges() {
 test('Challenge database loads >= 20 valid challenges covering all 10 concepts & 4 difficulties', async () => {
   const challenges = await loadLocalChallenges();
   assert.ok(challenges.length >= 24, `Expected >= 24 challenges, got ${challenges.length}`);
-  assert.equal(CHALLENGE_PACK_FILES.length, 8);
+  assert.ok(CHALLENGE_PACK_FILES.length >= 8);
 
   const manager = new ChallengeManager(challenges);
   assert.equal(manager.getCount(), challenges.length);

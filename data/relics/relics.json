@@ -224,5 +224,105 @@
     "bossExclusive": true,
     "bossId": "boss-algorithm-king",
     "icon": "SCEPTR"
+  },
+  {
+    "id": "relic-bit-amulet",
+    "name": "Bitwise Amulet",
+    "description": "A tarnished bronze talisman granting +2 Attack and crisp precision.",
+    "rarity": "common",
+    "effectType": "attack_flat",
+    "effectValue": 2,
+    "triggerCondition": null,
+    "icon": "AMULET"
+  },
+  {
+    "id": "relic-cache-stone",
+    "name": "Cache Stone",
+    "description": "A smooth obsidian pebble reinforcing maximum health by +20 Max HP.",
+    "rarity": "common",
+    "effectType": "max_hp_flat",
+    "effectValue": 20,
+    "triggerCondition": null,
+    "icon": "STONE"
+  },
+  {
+    "id": "relic-iron-bracket",
+    "name": "Iron Bracket",
+    "description": "Reinforced steel braces adding +3 flat Defense.",
+    "rarity": "uncommon",
+    "effectType": "defense_flat",
+    "effectValue": 3,
+    "triggerCondition": null,
+    "icon": "BRACKT"
+  },
+  {
+    "id": "relic-merchant-ledger",
+    "name": "Merchant's Ledger",
+    "description": "Expands all gold rewards earned across dungeon floors by +35%.",
+    "rarity": "rare",
+    "effectType": "gold_percent",
+    "effectValue": 0.35,
+    "triggerCondition": null,
+    "icon": "LEDGER"
+  },
+  {
+    "id": "relic-crystal-flask",
+    "name": "Crystal Mend Flask",
+    "description": "Amplifies all healing spells, actions, and potions by +35%.",
+    "rarity": "rare",
+    "effectType": "heal_percent",
+    "effectValue": 0.35,
+    "triggerCondition": null,
+    "icon": "FLASK"
+  },
+  {
+    "id": "relic-fortress-seal",
+    "name": "Fortress Seal",
+    "description": "Grants +6 extra Defense whenever you take a Defend stance.",
+    "rarity": "rare",
+    "effectType": "defend_bonus_flat",
+    "effectValue": 6,
+    "triggerCondition": null,
+    "icon": "FSEAL"
+  },
+  {
+    "id": "relic-pristine-blade",
+    "name": "Pristine Blade Charm",
+    "description": "Grants +8 Attack while you remain at full HP.",
+    "rarity": "epic",
+    "effectType": "attack_flat",
+    "effectValue": 8,
+    "triggerCondition": "hp_full",
+    "icon": "PBLADE"
+  },
+  {
+    "id": "relic-desperate-ward",
+    "name": "Desperate Ward",
+    "description": "Grants +7 Defense when your HP drops to 50% or lower.",
+    "rarity": "epic",
+    "effectType": "defense_flat",
+    "effectValue": 7,
+    "triggerCondition": "hp_lte_50",
+    "icon": "DWARD"
+  },
+  {
+    "id": "relic-phantom-precision",
+    "name": "Phantom Precision Core",
+    "description": "Grants +12% Critical Chance and +25% Critical Damage.",
+    "rarity": "legendary",
+    "effectType": "crit_combo",
+    "effectValue": { "critChance": 0.12, "critDamage": 0.25 },
+    "triggerCondition": null,
+    "icon": "PHANTM"
+  },
+  {
+    "id": "relic-starless-keystone",
+    "name": "Starless Keystone",
+    "description": "Mythic relic radiating +25% Attack Action Damage across endless floors.",
+    "rarity": "mythic",
+    "effectType": "attack_action_percent",
+    "effectValue": 0.25,
+    "triggerCondition": null,
+    "icon": "KEYSTN"
   }
 ]

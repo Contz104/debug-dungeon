@@ -1,0 +1,223 @@
+[
+  {
+    "id": "exp-arr-01-count-items",
+    "name": "Inventory Count",
+    "category": "Arrays and Lists",
+    "concept": "Arrays and Lists",
+    "difficulty": "Easy",
+    "description": "Count how many items are in a list using `len()`.",
+    "instructions": "Given list `bag`, set `count = len(bag)` and print `count`.",
+    "starterCode": "# Find number of elements in bag\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["4"],
+    "testCases": [
+      { "label": "4 Items", "inputs": { "bag": ["sword", "helm", "potion", "ring"] }, "expectedOutput": ["4"], "expectedVars": { "count": 4 } },
+      { "label": "Empty Bag", "inputs": { "bag": [] }, "expectedOutput": ["0"], "expectedVars": { "count": 0 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Call `len(bag)` to count items in a list.",
+    "explanation": "Measuring list lengths drives inventory capacity and combat wave counts.",
+    "solutionReference": "count = len(bag)\nprint(count)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-arr-02-sum-loot",
+    "name": "Sum Loot List",
+    "category": "Arrays and Lists",
+    "concept": "Arrays and Lists",
+    "difficulty": "Easy",
+    "description": "Compute the total gold value of a list of coin bags.",
+    "instructions": "Given integer list `coins`, set `total = sum(coins)` and print `total`.",
+    "starterCode": "# Sum all integers in coins\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["45"],
+    "testCases": [
+      { "label": "3 Bags", "inputs": { "coins": [10, 15, 20] }, "expectedOutput": ["45"], "expectedVars": { "total": 45 } },
+      { "label": "Single Bag", "inputs": { "coins": [99] }, "expectedOutput": ["99"], "expectedVars": { "total": 99 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `sum(coins)` or accumulate in a `for` loop.",
+    "explanation": "Aggregating numeric lists calculates total damage, gold, or healing.",
+    "solutionReference": "total = sum(coins)\nprint(total)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-arr-03-strongest-hit",
+    "name": "Peak Damage Hit",
+    "category": "Arrays and Lists",
+    "concept": "Arrays and Lists",
+    "difficulty": "Normal",
+    "description": "Find the highest number in a list and print it.",
+    "instructions": "Given non-empty integer list `hits`, set `best = max(hits)` and print `best`.",
+    "starterCode": "# Find the highest value in hits\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["42"],
+    "testCases": [
+      { "label": "Mixed Hits", "inputs": { "hits": [12, 42, 19, 8] }, "expectedOutput": ["42"], "expectedVars": { "best": 42 } },
+      { "label": "Single Hit", "inputs": { "hits": [7] }, "expectedOutput": ["7"], "expectedVars": { "best": 7 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Built-in `max(hits)` returns the largest element in a list.",
+    "explanation": "Tracking peak values helps compare weapon rolls and critical strikes.",
+    "solutionReference": "best = max(hits)\nprint(best)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 7 }
+  },
+  {
+    "id": "exp-arr-04-filter-high",
+    "name": "Count Strong Monsters",
+    "category": "Arrays and Lists",
+    "concept": "Arrays and Lists",
+    "difficulty": "Normal",
+    "description": "Count how many values in a list are strictly greater than `threshold`.",
+    "instructions": "Given list `hps` and integer `threshold`, count how many elements are `> threshold` into `strong` and print `strong`.",
+    "starterCode": "# Count elements in hps greater than threshold\nstrong = 0\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["2"],
+    "testCases": [
+      { "label": "Threshold 50", "inputs": { "hps": [30, 80, 45, 95], "threshold": 50 }, "expectedOutput": ["2"], "expectedVars": { "strong": 2 } },
+      { "label": "None Above", "inputs": { "hps": [10, 20, 30], "threshold": 50 }, "expectedOutput": ["0"], "expectedVars": { "strong": 0 } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Loop `for hp in hps:` and increment `strong += 1` if `hp > threshold`.",
+    "explanation": "Counting elements matching a predicate is a classic list traversal pattern.",
+    "solutionReference": "strong = 0\nfor hp in hps:\n    if hp > threshold:\n        strong += 1\nprint(strong)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 8 }
+  },
+  {
+    "id": "exp-arr-05-double-list",
+    "name": "Amplify Rune Array",
+    "category": "Arrays and Lists",
+    "concept": "Arrays and Lists",
+    "difficulty": "Hard",
+    "description": "Create a new list containing each integer in `nums` multiplied by 2.",
+    "instructions": "Given list `nums`, build a new list `doubled` where each value is `x * 2`, and print `doubled`.",
+    "starterCode": "# Build doubled list by appending x * 2\ndoubled = []\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": ["[4, 10, 16]"],
+    "testCases": [
+      { "label": "[2, 5, 8]", "inputs": { "nums": [2, 5, 8] }, "expectedVars": { "doubled": [4, 10, 16] } },
+      { "label": "[1, 0]", "inputs": { "nums": [1, 0] }, "expectedVars": { "doubled": [2, 0] } }
+    ],
+    "allowedOperations": ["print"],
+    "hint": "Use `doubled.append(x * 2)` inside `for x in nums:`.",
+    "explanation": "Mapping one list into a transformed list powers batch buff calculations.",
+    "solutionReference": "doubled = []\nfor x in nums:\n    doubled.append(x * 2)\nprint(doubled)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 10 }
+  },
+  {
+    "id": "exp-cbt-01-finish-low-enemy",
+    "name": "Finisher Execution Logic",
+    "category": "Combat Logic",
+    "concept": "Combat Logic",
+    "difficulty": "Easy",
+    "description": "Attack hard if enemy HP is low, otherwise defend.",
+    "instructions": "If `get_enemy_hp() <= 30`, call `attack(25)`. Otherwise, call `defend()`.",
+    "starterCode": "# Check get_enemy_hp() <= 30\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": [],
+    "testCases": [
+      { "label": "Low Enemy HP", "inputs": {}, "context": { "playerHp": 80, "enemyHp": 20 }, "expectedActions": [{ "type": "attack", "power": 25 }] },
+      { "label": "High Enemy HP", "inputs": {}, "context": { "playerHp": 80, "enemyHp": 60 }, "expectedActions": [{ "type": "defend" }] }
+    ],
+    "allowedOperations": ["get_enemy_hp", "attack", "defend", "print"],
+    "hint": "Compare `get_enemy_hp() <= 30` inside an `if / else` block.",
+    "explanation": "Inspecting live enemy health lets you commit to finishers safely.",
+    "solutionReference": "if get_enemy_hp() <= 30:\n    attack(25)\nelse:\n    defend()",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 6 }
+  },
+  {
+    "id": "exp-cbt-02-survival-triage",
+    "name": "Three-Way Combat Triage",
+    "category": "Combat Logic",
+    "concept": "Combat Logic",
+    "difficulty": "Normal",
+    "description": "Choose Heal, Defend, or Attack based on your live HP.",
+    "instructions": "If `get_player_hp() < 30`, call `heal(30)`. Elif `get_player_hp() < 60`, call `defend()`. Else call `attack(20)`.",
+    "starterCode": "# Triage based on get_player_hp()\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": [],
+    "testCases": [
+      { "label": "Critical HP", "inputs": {}, "context": { "playerHp": 20, "enemyHp": 50 }, "expectedActions": [{ "type": "heal", "amount": 30 }] },
+      { "label": "Wounded HP", "inputs": {}, "context": { "playerHp": 45, "enemyHp": 50 }, "expectedActions": [{ "type": "defend" }] },
+      { "label": "Healthy HP", "inputs": {}, "context": { "playerHp": 90, "enemyHp": 50 }, "expectedActions": [{ "type": "attack", "power": 20 }] }
+    ],
+    "allowedOperations": ["get_player_hp", "heal", "defend", "attack", "print"],
+    "hint": "Store `hp = get_player_hp()` first, then use `if hp < 30`, `elif hp < 60`, `else`.",
+    "explanation": "Multi-branch combat logic adapts dynamically to your survival state.",
+    "solutionReference": "hp = get_player_hp()\nif hp < 30:\n    heal(30)\nelif hp < 60:\n    defend()\nelse:\n    attack(20)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 8 }
+  },
+  {
+    "id": "exp-cbt-03-double-burst",
+    "name": "Scaled Burst Volley",
+    "category": "Combat Logic",
+    "concept": "Combat Logic",
+    "difficulty": "Normal",
+    "description": "Attack twice if enemy HP exceeds 50, otherwise attack once.",
+    "instructions": "If `get_enemy_hp() > 50`, call `attack(15)` twice. Otherwise, call `attack(15)` once.",
+    "starterCode": "# Double attack bulky enemies\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": [],
+    "testCases": [
+      { "label": "Bulky Enemy", "inputs": {}, "context": { "playerHp": 100, "enemyHp": 75 }, "expectedActions": [{ "type": "attack", "power": 15 }, { "type": "attack", "power": 15 }] },
+      { "label": "Weak Enemy", "inputs": {}, "context": { "playerHp": 100, "enemyHp": 30 }, "expectedActions": [{ "type": "attack", "power": 15 }] }
+    ],
+    "allowedOperations": ["get_enemy_hp", "attack", "print"],
+    "hint": "Use `if get_enemy_hp() > 50:` with two `attack(15)` calls (or a loop).",
+    "explanation": "Conditional multi-strikes scale aggression against high-HP elites and bosses.",
+    "solutionReference": "if get_enemy_hp() > 50:\n    for i in range(2):\n        attack(15)\nelse:\n    attack(15)",
+    "requiredGameActions": ["attack"],
+    "rewardConfig": { "goldBonus": 8 }
+  },
+  {
+    "id": "exp-cbt-04-advantage-strike",
+    "name": "HP Advantage Check",
+    "category": "Combat Logic",
+    "concept": "Combat Logic",
+    "difficulty": "Normal",
+    "description": "Compare your HP directly against the monster's HP.",
+    "instructions": "If `get_player_hp() >= get_enemy_hp()`, call `attack(22)`. Otherwise, call `defend()`.",
+    "starterCode": "# Compare player HP vs enemy HP\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": [],
+    "testCases": [
+      { "label": "Player Ahead", "inputs": {}, "context": { "playerHp": 70, "enemyHp": 50 }, "expectedActions": [{ "type": "attack", "power": 22 }] },
+      { "label": "Enemy Ahead", "inputs": {}, "context": { "playerHp": 40, "enemyHp": 80 }, "expectedActions": [{ "type": "defend" }] }
+    ],
+    "allowedOperations": ["get_player_hp", "get_enemy_hp", "attack", "defend", "print"],
+    "hint": "Compare `get_player_hp() >= get_enemy_hp()`.",
+    "explanation": "Comparing two live state queries drives tactical RPG decision making.",
+    "solutionReference": "if get_player_hp() >= get_enemy_hp():\n    attack(22)\nelse:\n    defend()",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 8 }
+  },
+  {
+    "id": "exp-cbt-05-crisis-counter",
+    "name": "Last-Stand Counter Combo",
+    "category": "Combat Logic",
+    "concept": "Combat Logic",
+    "difficulty": "Hard",
+    "description": "When both you and the enemy are wounded, heal and strike back!",
+    "instructions": "If `get_player_hp() <= 40` and `get_enemy_hp() <= 40`, call `heal(20)` then `attack(20)`. Otherwise call `attack(14)`.",
+    "starterCode": "# Handle mutual low-HP showdown\n",
+    "starterBlocks": [{ "type": "event_start" }],
+    "expectedOutput": [],
+    "testCases": [
+      { "label": "Both Low", "inputs": {}, "context": { "playerHp": 35, "enemyHp": 30 }, "expectedActions": [{ "type": "heal", "amount": 20 }, { "type": "attack", "power": 20 }] },
+      { "label": "Healthy Fight", "inputs": {}, "context": { "playerHp": 85, "enemyHp": 60 }, "expectedActions": [{ "type": "attack", "power": 14 }] }
+    ],
+    "allowedOperations": ["get_player_hp", "get_enemy_hp", "heal", "attack", "print"],
+    "hint": "Combine both queries using `and`.",
+    "explanation": "Compound live combat checks let your program react to clutch endgame states.",
+    "solutionReference": "if get_player_hp() <= 40 and get_enemy_hp() <= 40:\n    heal(20)\n    attack(20)\nelse:\n    attack(14)",
+    "requiredGameActions": [],
+    "rewardConfig": { "goldBonus": 12 }
+  }
+]

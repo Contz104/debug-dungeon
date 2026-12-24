@@ -96,5 +96,135 @@
     "effect": { "type": "special" },
     "stackLimit": 5,
     "icon": "KEY"
+  },
+  {
+    "id": "cons-minor-herb-tea",
+    "name": "Dungeon Herb Tea",
+    "description": "A warm soothing brew restoring 20 HP immediately.",
+    "category": "consumables",
+    "rarity": "common",
+    "effect": { "type": "heal", "value": 20 },
+    "stackLimit": 6,
+    "icon": "TEA"
+  },
+  {
+    "id": "cons-crimson-vial",
+    "name": "Crimson Restoration Vial",
+    "description": "A potent ruby draught restoring 45 HP immediately.",
+    "category": "consumables",
+    "rarity": "uncommon",
+    "effect": { "type": "heal", "value": 45 },
+    "stackLimit": 4,
+    "icon": "CVIAL"
+  },
+  {
+    "id": "cons-starlight-nectar",
+    "name": "Starlight Nectar",
+    "description": "A radiant legendary elixir restoring 90 HP immediately.",
+    "category": "consumables",
+    "rarity": "legendary",
+    "effect": { "type": "heal", "value": 90 },
+    "stackLimit": 2,
+    "icon": "NECTAR"
+  },
+  {
+    "id": "cons-purify-tonic",
+    "name": "Purifying Patch Tonic",
+    "description": "Restores 35 HP and clears all weakening combat debuffs.",
+    "category": "consumables",
+    "rarity": "rare",
+    "effect": { "type": "emergency_heal", "value": 35, "clearDebuffs": true },
+    "stackLimit": 3,
+    "icon": "PURIFY"
+  },
+  {
+    "id": "cons-obsidian-tonic",
+    "name": "Obsidian Skin Tonic",
+    "description": "Grants +9 Defense for the next 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "rare",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_obsidian_skin",
+      "stat": "defense",
+      "value": 9,
+      "durationBattles": 2
+    },
+    "stackLimit": 3,
+    "icon": "OTONIC"
+  },
+  {
+    "id": "cons-berserk-serum",
+    "name": "Overdrive Attack Serum",
+    "description": "Surges offense by +10 Attack for the next 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "epic",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_berserk_serum",
+      "stat": "attack",
+      "value": 10,
+      "durationBattles": 2
+    },
+    "stackLimit": 2,
+    "icon": "SERUM"
+  },
+  {
+    "id": "cons-precision-oil",
+    "name": "Sharpshooter Oil",
+    "description": "Coats weapons for +12% Crit Chance over the next 3 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "uncommon",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_precision_oil",
+      "stat": "critChance",
+      "value": 0.12,
+      "durationBattles": 3
+    },
+    "stackLimit": 3,
+    "icon": "OIL"
+  },
+  {
+    "id": "cons-titan-brew",
+    "name": "Titan Fortitude Brew",
+    "description": "Temporarily boosts Maximum HP by +25 for the next 2 battles (non-stacking).",
+    "category": "consumables",
+    "rarity": "rare",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_titan_brew",
+      "stat": "maxHp",
+      "value": 25,
+      "durationBattles": 2
+    },
+    "stackLimit": 2,
+    "icon": "BREW"
+  },
+  {
+    "id": "cons-arcane-focus-brew",
+    "name": "Arcane Execution Brew",
+    "description": "Grants +25% Critical Chance for the next battle (non-stacking).",
+    "category": "consumables",
+    "rarity": "epic",
+    "effect": {
+      "type": "temp_buff",
+      "buffKey": "consumable_arcane_crit",
+      "stat": "critChance",
+      "value": 0.25,
+      "durationBattles": 1
+    },
+    "stackLimit": 2,
+    "icon": "ABREW"
+  },
+  {
+    "id": "cons-mythic-panacea",
+    "name": "Starless Panacea",
+    "description": "Mythic restoration restoring 150 HP and purging every debuff.",
+    "category": "consumables",
+    "rarity": "mythic",
+    "effect": { "type": "emergency_heal", "value": 150, "clearDebuffs": true },
+    "stackLimit": 1,
+    "icon": "PANAC"
   }
 ]

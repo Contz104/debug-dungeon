@@ -127,7 +127,7 @@ test('DifficultyScaler scales gradually across Floor 1 to Floor 1000 without ove
 
 test('EnvironmentManager loads 6 environments and shifts zones without consecutive visual duplicates', async () => {
   const envs = readJsonLocal('dungeon/environments.json');
-  assert.equal(envs.length, 6);
+  assert.ok(envs.length >= 6);
 
   const envMgr = new EnvironmentManager(envs, 5);
   const rng = new SeededRandom('ENV-CHECK');

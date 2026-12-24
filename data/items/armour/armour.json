@@ -159,5 +159,31 @@
     "specialEffect": { "type": "defend_bonus_flat", "value": 3, "label": "+3 Extra Defend Stance DEF" },
     "stackLimit": 1,
     "icon": "SABATON"
+  },
+  {
+    "id": "arm-vault-visor",
+    "name": "Data Vault Visor",
+    "description": "A gilded faceplate excavated from the Forgotten Data Vault.",
+    "category": "armour",
+    "slot": "helmet",
+    "armourType": "helmet",
+    "rarity": "epic",
+    "stats": { "defense": 6, "maxHp": 24, "critChance": 0.05 },
+    "specialEffect": { "type": "gold_percent", "value": 0.15, "label": "+15% Gold Rewards" },
+    "stackLimit": 1,
+    "icon": "VISOR"
+  },
+  {
+    "id": "arm-circuit-greaves",
+    "name": "Hollow Circuit Greaves",
+    "description": "Insulated iron-and-copper boots built to withstand deep server heat.",
+    "category": "armour",
+    "slot": "boots",
+    "armourType": "boots",
+    "rarity": "rare",
+    "stats": { "defense": 5, "maxHp": 18 },
+    "specialEffect": null,
+    "stackLimit": 1,
+    "icon": "GREAVE"
   }
 ]

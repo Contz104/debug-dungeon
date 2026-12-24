@@ -65,9 +65,11 @@ export class RunManager {
         return res.json();
       });
 
-    const [envs, cfg] = await Promise.all([
+    const [envs, cfg, events, specialEncounters] = await Promise.all([
       fetcher('dungeon/environments.json'),
       fetcher('dungeon/dungeon-config.json'),
+      fetcher('dungeon/events.json').catch(() => []),
+      fetcher('dungeon/special-encounters.json').catch(() => []),
     ]);
 
     if (Array.isArray(envs)) this.environmentManager.setEnvironments(envs);
@@ -75,6 +77,8 @@ export class RunManager {
     if (cfg?.bossSchedule) this.bossScheduler.setConfig(cfg.bossSchedule);
     if (cfg?.scaling) this.difficultyScaler.setConfig(cfg.scaling);
     if (cfg?.encounterTables) this.encounterGenerator.setEncounterTables(cfg.encounterTables);
+    if (Array.isArray(events)) this.specialEncounterManager.setEvents(events);
+    if (Array.isArray(specialEncounters)) this.specialEncounterManager.setSpecialEncounters(specialEncounters);
 
     this.loaded = true;
     return true;

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "spec-treasure-guardian",
+    "type": "spec-treasure-guardian",
+    "name": "Treasure Guardian",
+    "category": "Special Encounter",
+    "description": "A gilded sentinel blocks an overflowing vault. Negotiate a toll or claim a safe share.",
+    "icon": "TGUARD",
+    "appearance": { "minFloor": 3, "weight": 14 },
+    "choices": [
+      {
+        "id": "sg-vault-toll",
+        "label": "Pay 25 Gold Key Toll",
+        "requirements": { "gold": 25 },
+        "effectText": "Spend 25 Gold to receive a random Equipment item and +15 Max HP.",
+        "consequences": { "goldCost": 25 },
+        "rewards": { "randomEquipment": true, "runUpgrade": { "name": "Vault Blessing", "stat": "maxHp", "value": 15 } }
+      },
+      {
+        "id": "sg-vault-skim",
+        "label": "Claim Guard's Tribute (Free)",
+        "requirements": null,
+        "effectText": "Gain +40 Gold safely.",
+        "consequences": {},
+        "rewards": { "gold": 40 }
+      }
+    ]
+  },
+  {
+    "id": "spec-wandering-elite",
+    "type": "spec-wandering-elite",
+    "name": "Wandering Elite",
+    "category": "Special Encounter",
+    "description": "A battle-scarred Deadlock Knight patrols the corridor, dropping rare spoils if tested.",
+    "icon": "WELITE",
+    "appearance": { "minFloor": 5, "weight": 12 },
+    "choices": [
+      {
+        "id": "sg-elite-duel",
+        "label": "Clash Blades (-15% HP)",
+        "requirements": null,
+        "effectText": "Endure 15% current HP damage (non-lethal) to seize a Relic and +50 Gold.",
+        "consequences": { "hpPercentCost": 0.15 },
+        "rewards": { "gold": 50, "randomRelic": true }
+      },
+      {
+        "id": "sg-elite-stealth",
+        "label": "Slip Past Unseen",
+        "requirements": null,
+        "effectText": "Avoid damage and gain +8% Crit Chance for 2 battles.",
+        "consequences": {},
+        "rewards": { "tempBuff": { "name": "Shadow Step", "stat": "critChance", "value": 0.08, "durationBattles": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "spec-corrupted-merchant",
+    "type": "spec-corrupted-merchant",
+    "name": "Corrupted Merchant",
+    "category": "Special Encounter",
+    "description": "A flickering vendor lays out glowing weapons and emergency kits on a velvet cloth.",
+    "icon": "MERCH",
+    "appearance": { "minFloor": 2, "weight": 16 },
+    "choices": [
+      {
+        "id": "sg-merch-gear",
+        "label": "Buy Mystery Gear (30 Gold)",
+        "requirements": { "gold": 30 },
+        "effectText": "Spend 30 Gold to receive a random Weapon, Armour, or Accessory.",
+        "consequences": { "goldCost": 30 },
+        "rewards": { "randomEquipment": true }
+      },
+      {
+        "id": "sg-merch-med",
+        "label": "Buy Recovery Bundle (20 Gold)",
+        "requirements": { "gold": 20 },
+        "effectText": "Spend 20 Gold for 1 Emergency Recovery Kit and 1 Small Healing Potion.",
+        "consequences": { "goldCost": 20 },
+        "rewards": { "items": [{ "id": "cons-emergency-recovery", "quantity": 1 }, { "id": "cons-small-healing-potion", "quantity": 1 }] }
+      },
+      {
+        "id": "sg-merch-leave",
+        "label": "Browse & Depart (+10 Gold sample)",
+        "requirements": null,
+        "effectText": "No cost. Pocket +10 Gold found near the stall.",
+        "consequences": {},
+        "rewards": { "gold": 10 }
+      }
+    ]
+  },
+  {
+    "id": "spec-ancient-data-guardian",
+    "type": "spec-ancient-data-guardian",
+    "name": "Ancient Data Guardian",
+    "category": "Special Encounter",
+    "description": "A towering stone construct evaluates your discipline and rewards clarity.",
+    "icon": "DGUARD",
+    "appearance": { "minFloor": 6, "weight": 12 },
+    "choices": [
+      {
+        "id": "sg-data-offense",
+        "label": "Attune Offensive Matrix",
+        "requirements": null,
+        "effectText": "Gain +3 permanent Attack for this run.",
+        "consequences": {},
+        "rewards": { "runUpgrade": { "name": "Guardian Offense Matrix", "stat": "attack", "value": 3 } }
+      },
+      {
+        "id": "sg-data-defense",
+        "label": "Attune Defense Matrix",
+        "requirements": null,
+        "effectText": "Gain +3 permanent Defense and restore 25 HP.",
+        "consequences": {},
+        "rewards": { "healFlat": 25, "runUpgrade": { "name": "Guardian Defense Matrix", "stat": "defense", "value": 3 } }
+      }
+    ]
+  },
+  {
+    "id": "spec-mimic-encounter",
+    "type": "spec-mimic-encounter",
+    "name": "Mimic Encounter",
+    "category": "Special Encounter",
+    "description": "An ornate chest breathes faintly — its gold lock gleams with suspicious teeth.",
+    "icon": "MIMIC",
+    "appearance": { "minFloor": 3, "weight": 14 },
+    "choices": [
+      {
+        "id": "sg-mimic-pry",
+        "label": "Pry Open Fast (-12 HP)",
+        "requirements": { "minHp": 15 },
+        "effectText": "Take 12 HP bite damage (never lethal) to seize +65 Gold and a random Equipment item.",
+        "consequences": { "hpCost": 12 },
+        "rewards": { "gold": 65, "randomEquipment": true }
+      },
+      {
+        "id": "sg-mimic-disarm",
+        "label": "Disarm Latch Carefully",
+        "requirements": null,
+        "effectText": "Avoid the bite and claim +25 Gold and 1 Iron Cache.",
+        "consequences": {},
+        "rewards": { "gold": 25, "items": [{ "id": "item-iron-cache", "quantity": 1 }] }
+      }
+    ]
+  },
+  {
+    "id": "spec-rare-monster-ambush",
+    "type": "spec-rare-monster-ambush",
+    "name": "Rare Monster Ambush",
+    "category": "Special Encounter",
+    "description": "A shimmering Prismatic Byte Slime darts across your path carrying glowing loot!",
+    "icon": "AMBUSH",
+    "appearance": { "minFloor": 4, "weight": 10 },
+    "choices": [
+      {
+        "id": "sg-ambush-intercept",
+        "label": "Intercept & Claim Spoils (-10 HP)",
+        "requirements": { "minHp": 12 },
+        "effectText": "Take 10 HP graze to capture +70 Gold and 1 Starless Shard.",
+        "consequences": { "hpCost": 10 },
+        "rewards": { "gold": 70, "items": [{ "id": "item-starless-shard", "quantity": 1 }] }
+      },
+      {
+        "id": "sg-ambush-guard",
+        "label": "Hold Guard & Collect Trail",
+        "requirements": null,
+        "effectText": "No damage taken. Collect +30 Gold and restore 15 HP.",
+        "consequences": {},
+        "rewards": { "gold": 30, "healFlat": 15 }
+      }
+    ]
+  },
+  {
+    "id": "spec-forgotten-challenge-room",
+    "type": "spec-forgotten-challenge-room",
+    "name": "Forgotten Challenge Room",
+    "category": "Special Encounter",
+    "description": "Runic consoles line a circular trial arena promising upgrades to sharp coders.",
+    "icon": "TRIAL",
+    "appearance": { "minFloor": 2, "weight": 14 },
+    "choices": [
+      {
+        "id": "sg-trial-speed",
+        "label": "Run Speed Benchmark",
+        "requirements": null,
+        "effectText": "Gain +5% permanent Crit Chance for this run and +20 Gold.",
+        "consequences": {},
+        "rewards": { "gold": 20, "runUpgrade": { "name": "Benchmark Reflex", "stat": "critChance", "value": 0.05 } }
+      },
+      {
+        "id": "sg-trial-memory",
+        "label": "Optimize Heap Allocation",
+        "requirements": null,
+        "effectText": "Gain +18 permanent Max HP and restore 18 HP.",
+        "consequences": {},
+        "rewards": { "healFlat": 18, "runUpgrade": { "name": "Optimized Heap", "stat": "maxHp", "value": 18 } }
+      }
+    ]
+  },
+  {
+    "id": "spec-relic-guardian",
+    "type": "spec-relic-guardian",
+    "name": "Relic Guardian",
+    "category": "Special Encounter",
+    "description": "A spectral archivist hovers above an obsidian pedestal bearing an unowned Relic.",
+    "icon": "RGUARD",
+    "appearance": { "minFloor": 5, "weight": 12 },
+    "choices": [
+      {
+        "id": "sg-relic-claim",
+        "label": "Offer 25 Gold to Archivist",
+        "requirements": { "gold": 25 },
+        "effectText": "Spend 25 Gold to acquire a guaranteed unowned Relic.",
+        "consequences": { "goldCost": 25 },
+        "rewards": { "randomRelic": true }
+      },
+      {
+        "id": "sg-relic-blessing",
+        "label": "Accept Archivist's Ward (Free)",
+        "requirements": null,
+        "effectText": "Restore 35% Max HP and gain +3 Defense for 2 battles.",
+        "consequences": {},
+        "rewards": { "healPercent": 0.35, "tempBuff": { "name": "Archivist Ward", "stat": "defense", "value": 3, "durationBattles": 2 } }
+      }
+    ]
+  }
+]

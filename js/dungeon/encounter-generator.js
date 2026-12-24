@@ -26,6 +26,7 @@ export class EncounterGenerator {
     this.specialEncounterManager = specialEncounterManager;
     this.encounterCatalog = encounterCatalog;
     this.encounterTables = encounterTables || DEFAULT_ENCOUNTER_TABLES;
+    this.lastEnemyId = null;
   }
 
   setEncounterTables(tables) {
@@ -107,7 +108,11 @@ export class EncounterGenerator {
     const rolledType = floorRng.weightedPick(entries);
 
     if (rolledType === 'special') {
-      const special = this.specialEncounterManager.createEncounter(null, { floor: f, rng: floorRng });
+      const special = this.specialEncounterManager.createEncounter(null, {
+        floor: f,
+        rng: floorRng,
+        environment,
+      });
       return {
         encounterId: `enc-f${f}-special-${special.type}`,
         floor: f,
@@ -120,12 +125,18 @@ export class EncounterGenerator {
     }
 
     if (rolledType === 'elite') {
-      const elites = this.encounterCatalog.eliteManager.getAllElites();
-      if (elites.length > 0) {
-        // Prefer elites associated with the current environment when available
-        const envMatches = elites.filter((e) => environment.encounterPool?.includes(e.id));
-        const chosenDef = floorRng.pick(envMatches.length > 0 ? envMatches : elites);
-        const rawElite = this.encounterCatalog.eliteManager.createCombatant(chosenDef.id);
+      const baseElites = this.encounterCatalog.eliteManager.getAllElites();
+      const expandedElites = this.encounterCatalog.getExpandedMonstersForFloor
+        ? this.encounterCatalog.getExpandedMonstersForFloor(f, { eliteOnly: true })
+        : [];
+      const allElites = [...baseElites, ...expandedElites];
+      if (allElites.length > 0) {
+        const envMatches = allElites.filter((e) => environment.encounterPool?.includes(e.id));
+        const pool = envMatches.length > 0 ? envMatches : allElites;
+        const freshPool = pool.filter((e) => e.id !== this.lastEnemyId);
+        const chosenDef = floorRng.pick(freshPool.length > 0 ? freshPool : pool);
+        this.lastEnemyId = chosenDef.id;
+        const rawElite = this.encounterCatalog.createEnemyCombatant(chosenDef.id);
         const scaledElite = this.difficultyScaler.scaleEnemy(rawElite, f);
         return {
           encounterId: `enc-f${f}-elite-${scaledElite.id}`,
@@ -139,10 +150,20 @@ export class EncounterGenerator {
       }
     }
 
-    // Default: Normal Monster (validating against TEST_MONSTERS pool)
-    const envNormalMatches = TEST_MONSTERS.filter((m) => environment.encounterPool?.includes(m.id));
-    const chosenNormal = floorRng.pick(envNormalMatches.length > 0 ? envNormalMatches : TEST_MONSTERS);
-    const rawNormal = createMonsterCombatant(chosenNormal);
+    // Default: Normal Monster (floor-aware pool combining original TEST_MONSTERS + Phase 13 expanded monsters)
+    const expandedNormal = this.encounterCatalog.getExpandedMonstersForFloor
+      ? this.encounterCatalog.getExpandedMonstersForFloor(f, { normalOnly: true })
+      : [];
+    const combinedNormal = [...TEST_MONSTERS, ...expandedNormal];
+    const envNormalMatches = combinedNormal.filter((m) => environment.encounterPool?.includes(m.id));
+    const pool = envNormalMatches.length > 0 ? envNormalMatches : combinedNormal;
+    const freshPool = pool.filter((m) => m.id !== this.lastEnemyId);
+    const chosenNormal = floorRng.pick(freshPool.length > 0 ? freshPool : pool);
+    this.lastEnemyId = chosenNormal.id;
+
+    const rawNormal = this.encounterCatalog.getExpandedMonsterById?.(chosenNormal.id)
+      ? this.encounterCatalog.createEnemyCombatant(chosenNormal.id)
+      : createMonsterCombatant(chosenNormal);
     rawNormal.tier = 'normal';
     const scaledNormal = this.difficultyScaler.scaleEnemy(rawNormal, f);
 

@@ -56,7 +56,67 @@
     "theme": "ruins",
     "accentColor": "#4aa8d8",
     "bgGradient": "linear-gradient(135deg, rgba(74, 168, 216, 0.16) 0%, rgba(11, 13, 20, 0.96) 58%, rgba(124, 78, 227, 0.16) 100%)",
-    "encounterPool": ["syntax-slime", "logic-goblin", "loop-spider", "elite-cycle-weaver"],
+    "encounterPool": ["syntax-slime", "logic-goblin", "loop-spider", "elite-cycle-weaver", "mon-bit-rat", "mon-rune-acolyte"],
     "modifier": { "label": "Prime Relic Aura (+10% Gold)", "goldBonusPercent": 0.1 }
+  },
+  {
+    "id": "env-forgotten-data-vault",
+    "name": "Forgotten Data Vault",
+    "description": "Sealed gilded storage chambers humming with dormant registers and lurking mimics.",
+    "theme": "data-vault",
+    "accentColor": "#e6b84c",
+    "ambientEffect": "gold-dust",
+    "bgGradient": "linear-gradient(135deg, rgba(230, 184, 76, 0.2) 0%, rgba(12, 11, 18, 0.97) 58%, rgba(44, 34, 20, 0.94) 100%)",
+    "encounterPool": ["mon-token-beetle", "mon-clockwork-parser", "mon-rare-gilded-mimic", "mon-elite-deadlock-knight"],
+    "specialEncounterPool": ["spec-treasure-guardian", "spec-mimic-encounter", "spec-relic-guardian"],
+    "modifier": { "label": "Vault Surplus (+15% Gold)", "goldBonusPercent": 0.15 }
+  },
+  {
+    "id": "env-corrupted-archives",
+    "name": "Corrupted Archives",
+    "description": "Fractured violet halls where cursed pointers and corrupted overflows rewrite reality.",
+    "theme": "corrupted-archives",
+    "accentColor": "#a855f7",
+    "ambientEffect": "void-sparks",
+    "bgGradient": "linear-gradient(135deg, rgba(168, 85, 247, 0.24) 0%, rgba(13, 9, 22, 0.97) 56%, rgba(88, 28, 135, 0.22) 100%)",
+    "encounterPool": ["mon-cursed-pointer", "mon-corrupted-slime", "mon-glitch-hound", "mon-null-stalker", "mon-elite-void-indexer"],
+    "specialEncounterPool": ["spec-corrupted-merchant", "spec-forgotten-challenge-room", "spec-wandering-elite"],
+    "modifier": { "label": "Glitched Echo (+2 Bonus ATK)", "attackBonus": 2 }
+  },
+  {
+    "id": "env-hollow-circuit",
+    "name": "Hollow Circuit",
+    "description": "Subterranean copper-and-obsidian conduits patrolled by relentless mechanical constructs.",
+    "theme": "hollow-circuit",
+    "accentColor": "#38bdf8",
+    "ambientEffect": "circuit-pulse",
+    "bgGradient": "linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(10, 14, 24, 0.97) 58%, rgba(24, 34, 48, 0.95) 100%)",
+    "encounterPool": ["mon-clockwork-parser", "mon-circuit-sentinel", "mon-iron-iterator", "mon-elite-deadlock-knight"],
+    "specialEncounterPool": ["spec-ancient-data-guardian", "spec-wandering-elite"],
+    "modifier": { "label": "Grounded Plating (+2 Bonus DEF)", "defenseBonus": 2 }
+  },
+  {
+    "id": "env-abyssal-server-core",
+    "name": "Abyssal Server Core",
+    "description": "The deep black heart of the dungeon radiating intense crimson heat and ancient starlight.",
+    "theme": "abyssal-core",
+    "accentColor": "#f43f5e",
+    "ambientEffect": "ember-storm",
+    "bgGradient": "linear-gradient(135deg, rgba(244, 63, 94, 0.22) 0%, rgba(9, 7, 14, 0.98) 54%, rgba(124, 78, 227, 0.22) 100%)",
+    "encounterPool": ["mon-null-stalker", "mon-astral-compiler", "mon-starless-weaver", "mon-elite-kernel-reaver", "mon-rare-chronicle-drake"],
+    "specialEncounterPool": ["spec-rare-monster-ambush", "spec-relic-guardian", "spec-ancient-data-guardian"],
+    "modifier": { "label": "Core Overdrive (+3 Bonus ATK)", "attackBonus": 3 }
+  },
+  {
+    "id": "env-ruined-memory-chamber",
+    "name": "Ruined Memory Chamber",
+    "description": "Shattered crystalline pillars reflecting memories of lost coders and forgotten logic.",
+    "theme": "memory-chamber",
+    "accentColor": "#34d399",
+    "ambientEffect": "crystal-mist",
+    "bgGradient": "linear-gradient(135deg, rgba(52, 211, 153, 0.16) 0%, rgba(10, 15, 18, 0.97) 58%, rgba(124, 78, 227, 0.16) 100%)",
+    "encounterPool": ["mon-comment-bat", "mon-string-moth", "mon-hex-wisp", "mon-phantom-branch", "mon-rare-prism-slime"],
+    "specialEncounterPool": ["spec-forgotten-challenge-room", "spec-treasure-guardian"],
+    "modifier": { "label": "Memory Spring (+10% Heal)", "healBonusPercent": 0.1 }
   }
 ]

@@ -159,5 +159,36 @@
     "specialEffect": { "type": "attack_action_percent", "value": 0.2, "label": "+20% Attack Action Damage" },
     "stackLimit": 1,
     "icon": "SOURCE"
+  },
+  {
+    "id": "wpn-circuit-lance",
+    "name": "Hollow Circuit Lance",
+    "description": "A copper-rimmed pike crackling with mechanical precision strikes.",
+    "category": "weapons",
+    "slot": "weapon",
+    "weaponType": "spear",
+    "rarity": "rare",
+    "stats": { "attack": 11, "critChance": 0.08, "critDamage": 0.15 },
+    "specialEffect": { "type": "attack_action_percent", "value": 0.1, "label": "+10% Attack Action Damage" },
+    "stackLimit": 1,
+    "icon": "LANCE"
+  },
+  {
+    "id": "wpn-archive-scythe",
+    "name": "Corrupted Archive Scythe",
+    "description": "A violet-edged war scythe forged in the Corrupted Archives.",
+    "category": "weapons",
+    "slot": "weapon",
+    "weaponType": "scythe",
+    "rarity": "epic",
+    "stats": { "attack": 15, "critChance": 0.14, "critDamage": 0.25 },
+    "specialEffect": {
+      "type": "attack_flat",
+      "value": 5,
+      "condition": "hp_lte_50",
+      "label": "+5 Bonus ATK while HP <= 50%"
+    },
+    "stackLimit": 1,
+    "icon": "SCYTHE"
   }
 ]
