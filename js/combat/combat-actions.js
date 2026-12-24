@@ -17,6 +17,11 @@ import {
   clearMonsterDefend,
 } from './monster-combat.js';
 import { calculateAttackDamage, calculateHealAmount } from './damage-calculator.js';
+import {
+  executeEnemyAbility,
+  getEnemyEffectiveAttack,
+  getEnemyEffectiveDefense,
+} from '../monsters/boss-abilities.js';
 
 const VALID_INTENDED = new Set(['attack', 'defend', 'heal']);
 
@@ -68,7 +73,7 @@ export function resolvePlayerCombatAction({
 
   if (action.type === 'attack') {
     const effPlayer = getEffectivePlayerStats(player);
-    const monsterEffDef = monster.defense + (monster.defending ? monster.defenseBonus : 0);
+    const monsterEffDef = getEnemyEffectiveDefense(monster);
     const calc = calculateAttackDamage({
       attackerAttack: effPlayer.attack,
       defenderDefense: monsterEffDef,
@@ -136,6 +141,16 @@ export function resolveMonsterCombatAction({
   // Monster's previous turn defend expires when its new turn starts
   clearMonsterDefend(monster);
 
+  if (aiAction.type === 'ability' && aiAction.ability) {
+    monster.defendedLastTurn = aiAction.ability.effectType === 'defensive_shield';
+    return executeEnemyAbility({
+      ability: aiAction.ability,
+      enemy: monster,
+      player,
+      rng,
+    });
+  }
+
   if (aiAction.type === 'defend') {
     const res = applyMonsterDefend(monster);
     return {
@@ -150,7 +165,7 @@ export function resolveMonsterCombatAction({
   monster.defendedLastTurn = false;
   const effPlayer = getEffectivePlayerStats(player);
   const calc = calculateAttackDamage({
-    attackerAttack: monster.attack,
+    attackerAttack: getEnemyEffectiveAttack(monster),
     defenderDefense: effPlayer.defense,
     defenderDefending: player.defending,
     actionMultiplier: aiAction.multiplier || 1,

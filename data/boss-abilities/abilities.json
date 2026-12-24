@@ -1,0 +1,91 @@
+[
+  {
+    "id": "ab-heavy-syntax-crush",
+    "name": "Syntax Crush",
+    "description": "A crushing blow that deals 1.5x attack damage.",
+    "category": "Heavy Attack",
+    "effectType": "heavy_attack",
+    "value": 1.5,
+    "cooldown": 2,
+    "activationCondition": "always"
+  },
+  {
+    "id": "ab-multi-loop-flurry",
+    "name": "Infinite Flurry",
+    "description": "Strikes 3 rapid times for 0.55x damage per hit.",
+    "category": "Multi-Hit Attack",
+    "effectType": "multi_hit",
+    "value": 0.55,
+    "hits": 3,
+    "cooldown": 3,
+    "activationCondition": "always"
+  },
+  {
+    "id": "ab-shield-null-barrier",
+    "name": "Null Barrier",
+    "description": "Projects a runic shield granting temporary Defense and damage reduction.",
+    "category": "Defensive Shield",
+    "effectType": "defensive_shield",
+    "value": 6,
+    "cooldown": 3,
+    "activationCondition": "hp_lte_75"
+  },
+  {
+    "id": "ab-buff-overclock-surge",
+    "name": "Overclock Surge",
+    "description": "Boosts enemy Attack by +4 for the next 2 turns.",
+    "category": "Temporary Buff",
+    "effectType": "temporary_buff",
+    "stat": "attack",
+    "value": 4,
+    "durationTurns": 2,
+    "cooldown": 4,
+    "activationCondition": "phase_gte_2"
+  },
+  {
+    "id": "ab-weaken-stack-corrupt",
+    "name": "Stack Corruption",
+    "description": "Weakens the player's Attack by -3 for 1 turn.",
+    "category": "Weakening Effect",
+    "effectType": "weakening_effect",
+    "stat": "attack",
+    "value": 3,
+    "durationTurns": 1,
+    "cooldown": 3,
+    "activationCondition": "always"
+  },
+  {
+    "id": "ab-weaken-armor-leak",
+    "name": "Memory Leak",
+    "description": "Corrodes player Defense by -3 for 1 turn and deals light 0.7x damage.",
+    "category": "Weakening Effect",
+    "effectType": "weakening_effect",
+    "stat": "defense",
+    "value": 3,
+    "bonusDamageMultiplier": 0.7,
+    "durationTurns": 1,
+    "cooldown": 3,
+    "activationCondition": "always"
+  },
+  {
+    "id": "ab-special-fatal-exception",
+    "name": "Fatal Exception",
+    "description": "Unleashes an arcane burst dealing 1.75x damage.",
+    "category": "Special Attack",
+    "effectType": "special_attack",
+    "value": 1.75,
+    "cooldown": 3,
+    "activationCondition": "phase_gte_2"
+  },
+  {
+    "id": "ab-special-complexity-collapse",
+    "name": "O(n²) Collapse",
+    "description": "Final-phase cataclysm striking twice for 1.05x damage each.",
+    "category": "Special Attack",
+    "effectType": "multi_hit",
+    "value": 1.05,
+    "hits": 2,
+    "cooldown": 3,
+    "activationCondition": "phase_gte_3"
+  }
+]

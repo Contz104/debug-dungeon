@@ -1,0 +1,140 @@
+[
+  {
+    "id": "boss-syntax-overlord",
+    "name": "Syntax Overlord",
+    "title": "Sovereign of Broken Grammar",
+    "lore": "Born from a million missing colons and shattered indent blocks, the Syntax Overlord rules Floor 10 with unforgiving precision.",
+    "threatLevel": "EXTREME",
+    "tier": "boss",
+    "rarity": "legendary",
+    "type": "Syntax",
+    "maxHp": 150,
+    "attack": 16,
+    "defense": 5,
+    "abilityIds": [
+      "ab-heavy-syntax-crush",
+      "ab-shield-null-barrier",
+      "ab-weaken-stack-corrupt",
+      "ab-buff-overclock-surge",
+      "ab-special-fatal-exception"
+    ],
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Lexical Dominion",
+        "hpThreshold": 1.0,
+        "attackBonus": 0,
+        "defenseBonus": 0,
+        "abilityIds": ["ab-heavy-syntax-crush", "ab-shield-null-barrier"],
+        "transitionLog": "The Syntax Overlord raises its iron scepter of grammar!"
+      },
+      {
+        "phase": 2,
+        "name": "Parse Storm",
+        "hpThreshold": 0.6,
+        "attackBonus": 3,
+        "defenseBonus": 1,
+        "abilityIds": ["ab-buff-overclock-surge", "ab-special-fatal-exception", "ab-weaken-stack-corrupt"],
+        "transitionLog": "PHASE 2 — PARSE STORM! The Syntax Overlord shatters the arena with Fatal Exceptions!"
+      }
+    ],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "exclusiveRelicId": "relic-overlord-crown",
+    "rewardConfig": { "monsterRarity": "boss", "goldBonus": 50 }
+  },
+  {
+    "id": "boss-loop-devourer",
+    "name": "Loop Devourer",
+    "title": "Wyrm of Endless Cycles",
+    "lore": "An ancient serpent coiled around an infinite while-True vortex, feeding on programs that never terminate.",
+    "threatLevel": "EXTREME",
+    "tier": "boss",
+    "rarity": "legendary",
+    "type": "Loops",
+    "maxHp": 170,
+    "attack": 17,
+    "defense": 5,
+    "abilityIds": [
+      "ab-multi-loop-flurry",
+      "ab-weaken-armor-leak",
+      "ab-buff-overclock-surge",
+      "ab-special-fatal-exception"
+    ],
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Endless Coil",
+        "hpThreshold": 1.0,
+        "attackBonus": 0,
+        "defenseBonus": 0,
+        "abilityIds": ["ab-multi-loop-flurry", "ab-weaken-armor-leak"],
+        "transitionLog": "The Loop Devourer coils around the chamber!"
+      },
+      {
+        "phase": 2,
+        "name": "Vortex Acceleration",
+        "hpThreshold": 0.55,
+        "attackBonus": 4,
+        "defenseBonus": 1,
+        "abilityIds": ["ab-buff-overclock-surge", "ab-multi-loop-flurry", "ab-special-fatal-exception"],
+        "transitionLog": "PHASE 2 — VORTEX ACCELERATION! The Loop Devourer doubles its strike tempo!"
+      }
+    ],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "exclusiveRelicId": "relic-devourer-coil",
+    "rewardConfig": { "monsterRarity": "boss", "goldBonus": 65 }
+  },
+  {
+    "id": "boss-algorithm-king",
+    "name": "Algorithm King",
+    "title": "Archon of the Starless Source",
+    "lore": "Crowned in obsidian gold and mystic logic, the Algorithm King tests every adventurer across three escalating phases of computational fury.",
+    "threatLevel": "CATACLYSMIC",
+    "tier": "boss",
+    "rarity": "mythic",
+    "type": "Basic Algorithms",
+    "maxHp": 200,
+    "attack": 18,
+    "defense": 6,
+    "abilityIds": [
+      "ab-heavy-syntax-crush",
+      "ab-shield-null-barrier",
+      "ab-buff-overclock-surge",
+      "ab-weaken-stack-corrupt",
+      "ab-special-fatal-exception",
+      "ab-special-complexity-collapse"
+    ],
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Linear Decree",
+        "hpThreshold": 1.0,
+        "attackBonus": 0,
+        "defenseBonus": 0,
+        "abilityIds": ["ab-heavy-syntax-crush", "ab-shield-null-barrier"],
+        "transitionLog": "The Algorithm King ascends the obsidian throne."
+      },
+      {
+        "phase": 2,
+        "name": "Logarithmic Siege",
+        "hpThreshold": 0.65,
+        "attackBonus": 3,
+        "defenseBonus": 1,
+        "abilityIds": ["ab-buff-overclock-surge", "ab-weaken-stack-corrupt", "ab-special-fatal-exception"],
+        "transitionLog": "PHASE 2 — LOGARITHMIC SIEGE! Mystic purple runes ignite around the Algorithm King!"
+      },
+      {
+        "phase": 3,
+        "name": "Exponential Cataclysm",
+        "hpThreshold": 0.3,
+        "attackBonus": 6,
+        "defenseBonus": 2,
+        "abilityIds": ["ab-special-complexity-collapse", "ab-special-fatal-exception", "ab-heavy-syntax-crush"],
+        "transitionLog": "PHASE 3 — EXPONENTIAL CATACLYSM! The Algorithm King unleashes O(n²) Collapse!"
+      }
+    ],
+    "challengeDifficulties": ["Hard", "Expert"],
+    "exclusiveRelicId": "relic-algorithm-scepter",
+    "rewardConfig": { "monsterRarity": "boss", "goldBonus": 90 }
+  }
+]

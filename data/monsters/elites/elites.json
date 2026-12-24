@@ -1,0 +1,72 @@
+[
+  {
+    "id": "elite-dread-slime",
+    "name": "Dread Syntax Slime",
+    "description": "An oversized, corrupted ooze armored in broken semicolons.",
+    "tier": "elite",
+    "rarity": "rare",
+    "type": "Syntax",
+    "maxHp": 72,
+    "attack": 13,
+    "defense": 4,
+    "abilityIds": ["ab-heavy-syntax-crush", "ab-shield-null-barrier"],
+    "challengeDifficulties": ["Easy", "Normal"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 10 }
+  },
+  {
+    "id": "elite-branch-stalker",
+    "name": "Branch Stalker",
+    "description": "A cunning goblin assassin that exploits unguarded conditions.",
+    "tier": "elite",
+    "rarity": "rare",
+    "type": "Conditions",
+    "maxHp": 78,
+    "attack": 14,
+    "defense": 4,
+    "abilityIds": ["ab-weaken-stack-corrupt", "ab-heavy-syntax-crush"],
+    "challengeDifficulties": ["Normal"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 12 }
+  },
+  {
+    "id": "elite-cycle-weaver",
+    "name": "Cycle Weaver",
+    "description": "An arcane arachnid spinning relentless multi-strike webs.",
+    "tier": "elite",
+    "rarity": "epic",
+    "type": "Loops",
+    "maxHp": 82,
+    "attack": 13,
+    "defense": 5,
+    "abilityIds": ["ab-multi-loop-flurry", "ab-shield-null-barrier"],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 15 }
+  },
+  {
+    "id": "elite-heap-mimic",
+    "name": "Heap Mimic",
+    "description": "A gilded chest beast that drains armor and hoards dungeon gold.",
+    "tier": "elite",
+    "rarity": "epic",
+    "type": "Arrays",
+    "maxHp": 88,
+    "attack": 14,
+    "defense": 5,
+    "abilityIds": ["ab-weaken-armor-leak", "ab-shield-null-barrier"],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 22 }
+  },
+  {
+    "id": "elite-lambda-wraith",
+    "name": "Lambda Wraith",
+    "description": "A spectral execution shade flickering between call frames.",
+    "tier": "elite",
+    "rarity": "epic",
+    "type": "Functions",
+    "maxHp": 80,
+    "attack": 15,
+    "defense": 4,
+    "abilityIds": ["ab-heavy-syntax-crush", "ab-weaken-stack-corrupt"],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 18 }
+  }
+]

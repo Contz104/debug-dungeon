@@ -10,14 +10,27 @@ import { attachCodeEditor, formatInlineCodeHtml } from '../ui/codeEditor.js';
 import { CombatManager } from './combat-manager.js';
 import { TEST_MONSTERS, renderMonsterSprite } from './monster-combat.js';
 import { COMBAT_PHASES } from './combat-state.js';
+import {
+  EncounterCatalog,
+  BossIntroductionController,
+  renderAdvancedEnemySprite,
+  playCombatAudioCue,
+  getEnemyEffectiveAttack,
+  getEnemyEffectiveDefense,
+} from '../monsters/index.js';
 
 export class CombatController {
-  constructor({ eventBus, gameState, screenManager, rewardManager = null }) {
+  constructor({ eventBus, gameState, screenManager, rewardManager = null, settingsManager = null }) {
     this.eventBus = eventBus;
     this.gameState = gameState;
     this.screenManager = screenManager;
     this.rewardManager = rewardManager;
+    this.settingsManager = settingsManager;
     this.combatManager = new CombatManager({ eventBus });
+    this.encounterCatalog = new EncounterCatalog();
+    this.bossIntro = new BossIntroductionController({
+      onStartBossBattle: (bossDef) => this._launchBattleForEnemy(bossDef.id),
+    });
 
     this.challenges = [];
     this.loaded = false;
@@ -27,7 +40,13 @@ export class CombatController {
   }
 
   async init() {
+    try {
+      await this.encounterCatalog.loadData({ baseUrl: './data' });
+    } catch {
+      // Fallback safely to base test monsters if fetch unavailable
+    }
     this.populateMonsterSelect();
+    this.bossIntro.bindEvents();
     this.codeEditor = attachCodeEditor({
       textarea: document.getElementById('dd-combat-code'),
       gutterEl: document.getElementById('dd-combat-code-gutter'),
@@ -44,21 +63,27 @@ export class CombatController {
 
     this.eventBus.on('combat:started', (snap) => this.render(snap));
     this.eventBus.on('combat:updated', (snap) => this.render(snap));
+    this.eventBus.on('combat:phase-changed', (snap) => {
+      playCombatAudioCue('phase', this.settingsManager);
+      this.render(snap);
+      if (snap.lastPhaseTransition?.logMessage) {
+        showToast(snap.lastPhaseTransition.logMessage);
+      }
+    });
     this.eventBus.on('combat:ended', (snap) => {
       if (this.rewardManager) {
         this.rewardManager.tickTemporaryBuffs();
-        if (snap.result?.victory) {
-          const gs = this.gameState.getState();
-          this.rewardManager.createOfferFromCombatResult(snap.result, {
-            floor: gs.currentFloor || 1,
-            monsterRarity: 'normal',
-          });
-        } else {
-          this.rewardManager.createOfferFromCombatResult(snap.result);
-        }
+        const gs = this.gameState.getState();
+        this.encounterCatalog.createRewardOffer({
+          rewardManager: this.rewardManager,
+          combatResult: snap.result,
+          enemy: snap.monster,
+          floor: gs.currentFloor || 1,
+        });
       }
       this.render(snap);
       if (snap.result?.victory) {
+        playCombatAudioCue('victory', this.settingsManager);
         showToast(`Victory! Defeated ${snap.monster.name} — choose a reward!`);
       } else if (snap.result) {
         showToast(`Defeat! ${snap.player.name} fell on Turn ${snap.result.turnsTaken}.`);
@@ -69,9 +94,26 @@ export class CombatController {
   populateMonsterSelect() {
     const select = document.getElementById('dd-combat-monster-select');
     if (!select) return;
-    select.innerHTML = TEST_MONSTERS.map(
-      (m) => `<option value="${m.id}">${m.name} (${m.maxHp} HP · ${m.type})</option>`
+
+    const normalOpts = TEST_MONSTERS.map(
+      (m) => `<option value="${m.id}">${m.name} (${m.maxHp} HP)</option>`
     ).join('');
+    const eliteOpts = this.encounterCatalog.eliteManager.getAllElites().map(
+      (e) => `<option value="${e.id}">[ELITE] ${e.name} (${e.maxHp} HP)</option>`
+    ).join('');
+    const miniOpts = this.encounterCatalog.eliteManager.getAllMiniBosses().map(
+      (m) => `<option value="${m.id}">[MINI BOSS] ${m.name} (${m.maxHp} HP)</option>`
+    ).join('');
+    const bossOpts = this.encounterCatalog.bossManager.getAllBosses().map(
+      (b) => `<option value="${b.id}">[BOSS] ${b.name} (${b.maxHp} HP)</option>`
+    ).join('');
+
+    select.innerHTML = `
+      <optgroup label="Normal Monsters">${normalOpts}</optgroup>
+      ${eliteOpts ? `<optgroup label="Elite Monsters">${eliteOpts}</optgroup>` : ''}
+      ${miniOpts ? `<optgroup label="Mini Bosses">${miniOpts}</optgroup>` : ''}
+      ${bossOpts ? `<optgroup label="Boss Battles">${bossOpts}</optgroup>` : ''}
+    `;
   }
 
   bindEvents() {
@@ -151,8 +193,31 @@ export class CombatController {
   }
 
   async startNewBattle() {
+    const bossDef = this.encounterCatalog.bossManager.getBossById(this.selectedMonsterId);
+    if (bossDef) {
+      playCombatAudioCue('boss-intro', this.settingsManager);
+      this.bossIntro.show(bossDef);
+      return;
+    }
+    this.bossIntro.hide();
+    await this._launchBattleForEnemy(this.selectedMonsterId);
+  }
+
+  async _launchBattleForEnemy(enemyId) {
     const ok = await this.ensureChallengesLoaded();
     if (!ok) return;
+
+    const advancedEnemy = this.encounterCatalog.createEnemyCombatant(enemyId);
+    const enemy = advancedEnemy || enemyId;
+
+    // Match boss/elite challenge pool difficulty when configured, keeping Apprentice & Veteran parity
+    let pool = this.challenges;
+    if (advancedEnemy?.challengeDifficulties?.length) {
+      const filtered = this.challenges.filter((c) =>
+        advancedEnemy.challengeDifficulties.includes(c.difficulty)
+      );
+      if (filtered.length > 0) pool = filtered;
+    }
 
     const gs = this.gameState.getState();
     const baseMods = this.rewardManager ? this.rewardManager.getCombatModifiers() : null;
@@ -168,12 +233,13 @@ export class CombatController {
         critChance: gs.playerStats.critChance,
         modifiers: baseMods || undefined,
       },
-      monster: this.selectedMonsterId,
+      monster: enemy,
       codingMode: gs.selectedCodingMode,
-      challengePool: this.challenges,
+      challengePool: pool,
       modifierProvider: this.rewardManager
         ? ({ playerHp, maxHp }) => this.rewardManager.getCombatModifiers({ playerHp, maxHp })
         : null,
+      abilityRegistry: this.encounterCatalog.abilityRegistry,
     });
 
     if (snap.currentChallenge) {
@@ -253,19 +319,64 @@ export class CombatController {
       }
     }
 
-    // Monster Panel
+    // Monster / Elite / Boss Panel
+    const mCard = document.getElementById('dd-c-monster-card');
+    if (mCard) {
+      mCard.classList.toggle('dd-combatant--boss', snap.monster.tier === 'boss');
+      mCard.classList.toggle('dd-combatant--elite', snap.monster.tier === 'elite' || snap.monster.tier === 'miniboss');
+    }
+
+    const tierPrefix =
+      snap.monster.tier === 'boss'
+        ? 'BOSS · '
+        : snap.monster.tier === 'miniboss'
+          ? 'MINI BOSS · '
+          : snap.monster.tier === 'elite'
+            ? 'ELITE · '
+            : '';
+
     this._setText('dd-c-monster-name', snap.monster.name);
-    this._setText('dd-c-monster-type', snap.monster.type.toUpperCase());
+    this._setText('dd-c-monster-type', `${tierPrefix}${snap.monster.type.toUpperCase()}`);
     this._setText('dd-c-monster-hp-text', `${snap.monster.hp} / ${snap.monster.maxHp} HP`);
     this._setText(
       'dd-c-monster-stats',
-      `ATK ${snap.monster.attack} · DEF ${snap.monster.defense}${snap.monster.defending ? ` (+${snap.monster.defenseBonus})` : ''}`
+      `ATK ${getEnemyEffectiveAttack(snap.monster)} · DEF ${getEnemyEffectiveDefense(snap.monster)}`
     );
+
+    const phaseBadge = document.getElementById('dd-c-boss-phase-badge');
+    if (phaseBadge) {
+      if (snap.monster.tier === 'boss' && snap.monster.totalPhases > 1) {
+        phaseBadge.classList.remove('hidden');
+        phaseBadge.textContent = `PHASE ${snap.monster.currentPhase} / ${snap.monster.totalPhases}${snap.monster.phaseName ? ` · ${snap.monster.phaseName.toUpperCase()}` : ''}`;
+      } else {
+        phaseBadge.classList.add('hidden');
+      }
+    }
+
+    const phaseBanner = document.getElementById('dd-boss-phase-banner');
+    if (phaseBanner) {
+      if (snap.lastPhaseTransition?.transitioned) {
+        phaseBanner.textContent = snap.lastPhaseTransition.logMessage;
+        phaseBanner.classList.remove('hidden');
+      } else {
+        phaseBanner.classList.add('hidden');
+      }
+    }
+
     const mFill = document.getElementById('dd-c-monster-hp-fill');
-    if (mFill) mFill.style.width = `${Math.round((snap.monster.hp / snap.monster.maxHp) * 100)}%`;
+    if (mFill) {
+      mFill.style.width = `${Math.round((snap.monster.hp / snap.monster.maxHp) * 100)}%`;
+      mFill.classList.toggle('pixel-bar__fill--purple', snap.monster.tier === 'boss');
+    }
 
     const mCanvas = document.getElementById('dd-c-monster-canvas');
-    if (mCanvas) renderMonsterSprite(mCanvas, snap.monster.id, 4);
+    if (mCanvas) {
+      if (snap.monster.tier && snap.monster.tier !== 'normal') {
+        renderAdvancedEnemySprite(mCanvas, snap.monster.id, snap.monster.tier, 4);
+      } else {
+        renderMonsterSprite(mCanvas, snap.monster.id, 4);
+      }
+    }
 
     const mFeedback = document.getElementById('dd-c-monster-feedback');
     if (mFeedback) {

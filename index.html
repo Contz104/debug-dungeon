@@ -327,6 +327,25 @@
           </div>
         </div>
 
+        <!-- Boss Introduction Presentation Panel (Phase 07) -->
+        <article id="dd-boss-intro-panel" class="dd-boss-intro hidden" aria-label="Boss Introduction">
+          <span id="dd-boss-intro-threat" class="pixel-badge pixel-badge--crimson">THREAT: EXTREME</span>
+          <div class="dd-boss-intro__art">
+            <canvas id="dd-boss-intro-canvas" class="pixel-canvas" width="96" height="96" aria-label="Boss Artwork"></canvas>
+          </div>
+          <h3 id="dd-boss-intro-name" class="dd-hero__heading" style="font-size: var(--dd-text-xl);">Syntax Overlord</h3>
+          <p id="dd-boss-intro-title" class="font-mono text-purple" style="font-size: var(--dd-text-sm); font-weight: 700;">Sovereign of Broken Grammar</p>
+          <p id="dd-boss-intro-lore" class="text-secondary" style="max-width: 620px; font-size: var(--dd-text-sm);"></p>
+          <p id="dd-boss-intro-stats" class="font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-boss-intro-start">Start Boss Battle</button>
+            <button type="button" class="pixel-btn pixel-btn--ghost" id="dd-btn-boss-intro-cancel">Cancel</button>
+          </div>
+        </article>
+
+        <!-- Boss Phase Transition Banner -->
+        <div id="dd-boss-phase-banner" class="dd-boss-phase-banner hidden" role="status"></div>
+
         <!-- Victory / Defeat Result Banner -->
         <article id="dd-combat-result-panel" class="pixel-panel pixel-panel--gold hidden">
           <div class="dd-screen-bar">
@@ -364,7 +383,7 @@
             </div>
           </div>
 
-          <div class="dd-combatant dd-combatant--monster">
+          <div id="dd-c-monster-card" class="dd-combatant dd-combatant--monster">
             <div class="dd-combatant__head">
               <div class="dd-combatant__sprite">
                 <canvas id="dd-c-monster-canvas" class="pixel-canvas" width="64" height="64" aria-label="Monster Sprite"></canvas>
@@ -373,6 +392,7 @@
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                   <span id="dd-c-monster-name" class="dd-combatant__name">Syntax Slime</span>
                   <span id="dd-c-monster-type" class="pixel-badge pixel-badge--crimson">SYNTAX</span>
+                  <span id="dd-c-boss-phase-badge" class="pixel-badge pixel-badge--purple hidden">PHASE 1 / 2</span>
                 </div>
                 <span id="dd-c-monster-stats" class="font-mono text-muted" style="font-size: var(--dd-text-xs);">ATK 9 · DEF 2</span>
                 <span id="dd-c-monster-feedback" class="dd-combat-float">ACTIVE</span>

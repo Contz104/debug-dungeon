@@ -47,6 +47,7 @@ const combatController = new CombatController({
   gameState,
   screenManager,
   rewardManager,
+  settingsManager,
 });
 
 const rewardController = new RewardSelectionController({

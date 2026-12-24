@@ -126,7 +126,7 @@ export class RewardGenerator {
   _buildRelicChoice({ rarity, ownedSet, usedKeys, rng }) {
     const catalog = this.relicManager.getCatalog();
     const available = catalog.filter(
-      (r) => !ownedSet.has(r.id) && !usedKeys.has(`relic-${r.id}`)
+      (r) => !r.bossExclusive && !ownedSet.has(r.id) && !usedKeys.has(`relic-${r.id}`)
     );
     if (available.length === 0) return null;
 

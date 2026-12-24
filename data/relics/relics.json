@@ -188,5 +188,41 @@
     "effectValue": { "attack": 10, "critChance": 0.15 },
     "triggerCondition": "hp_lte_40",
     "icon": "CROWN"
+  },
+  {
+    "id": "relic-overlord-crown",
+    "name": "Crown of the Syntax Overlord",
+    "description": "Boss-exclusive relic granting +9 Attack and +10% Critical Hit Chance.",
+    "rarity": "legendary",
+    "effectType": "boss_overlord",
+    "effectValue": { "attack": 9, "critChance": 0.1 },
+    "triggerCondition": null,
+    "bossExclusive": true,
+    "bossId": "boss-syntax-overlord",
+    "icon": "OVRLD"
+  },
+  {
+    "id": "relic-devourer-coil",
+    "name": "Coil of the Loop Devourer",
+    "description": "Boss-exclusive mythic relic granting +25% Attack action damage and +25 Max HP.",
+    "rarity": "mythic",
+    "effectType": "boss_devourer",
+    "effectValue": { "attackDamageMultiplier": 0.25, "maxHp": 25 },
+    "triggerCondition": null,
+    "bossExclusive": true,
+    "bossId": "boss-loop-devourer",
+    "icon": "COIL"
+  },
+  {
+    "id": "relic-algorithm-scepter",
+    "name": "Scepter of the Algorithm King",
+    "description": "Boss-exclusive mythic relic granting +8 Attack, +5 Defense, and +30% Healing effectiveness.",
+    "rarity": "mythic",
+    "effectType": "boss_scepter",
+    "effectValue": { "attack": 8, "defense": 5, "healMultiplier": 0.3 },
+    "triggerCondition": null,
+    "bossExclusive": true,
+    "bossId": "boss-algorithm-king",
+    "icon": "SCEPTR"
   }
 ]

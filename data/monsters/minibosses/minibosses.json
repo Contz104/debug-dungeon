@@ -1,0 +1,47 @@
+[
+  {
+    "id": "miniboss-null-sentinel",
+    "name": "Null Sentinel",
+    "title": "Warden of Uninitialized Halls",
+    "description": "An obsidian golem guarding the transition between early dungeon vaults.",
+    "tier": "miniboss",
+    "rarity": "epic",
+    "type": "Conditions",
+    "maxHp": 105,
+    "attack": 15,
+    "defense": 6,
+    "abilityIds": ["ab-shield-null-barrier", "ab-heavy-syntax-crush", "ab-weaken-armor-leak"],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 28, "rarityShiftBonus": 1 }
+  },
+  {
+    "id": "miniboss-recursion-hydra",
+    "name": "Recursion Hydra",
+    "title": "Scourge of Deep Calls",
+    "description": "A multi-headed serpent whose strikes multiply whenever left unchecked.",
+    "tier": "miniboss",
+    "rarity": "epic",
+    "type": "Functions",
+    "maxHp": 112,
+    "attack": 16,
+    "defense": 5,
+    "abilityIds": ["ab-multi-loop-flurry", "ab-weaken-stack-corrupt", "ab-heavy-syntax-crush"],
+    "challengeDifficulties": ["Normal", "Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 32, "rarityShiftBonus": 1 }
+  },
+  {
+    "id": "miniboss-array-juggernaut",
+    "name": "Array Juggernaut",
+    "title": "Colossus of Indexed Iron",
+    "description": "An armored monolith marching in rigid zero-indexed formations.",
+    "tier": "miniboss",
+    "rarity": "legendary",
+    "type": "Arrays",
+    "maxHp": 120,
+    "attack": 16,
+    "defense": 6,
+    "abilityIds": ["ab-heavy-syntax-crush", "ab-shield-null-barrier", "ab-weaken-armor-leak"],
+    "challengeDifficulties": ["Hard"],
+    "rewardConfig": { "monsterRarity": "elite", "goldBonus": 36, "rarityShiftBonus": 1 }
+  }
+]

@@ -11,12 +11,16 @@ import {
   createPlayerCombatant,
   isPlayerAlive,
   clearPlayerDefend,
+  tickPlayerDebuffs,
 } from './player-combat.js';
 import {
   createMonsterCombatant,
   isMonsterAlive,
 } from './monster-combat.js';
 import { chooseMonsterAction } from './monster-ai.js';
+import { chooseAdvancedEnemyAction } from '../monsters/boss-ai.js';
+import { evaluateBossPhaseTransition } from '../monsters/boss-phases.js';
+import { tickEnemyCooldownsAndBuffs } from '../monsters/boss-abilities.js';
 import {
   selectPrimaryAction,
   resolvePlayerCombatAction,
@@ -40,10 +44,12 @@ export class CombatManager {
     this.challengeCursor = 0;
     this.currentChallenge = null;
     this.modifierProvider = null;
+    this.abilityRegistry = null;
 
     this.lastValidation = null;
     this.lastPlayerFeedback = null;
     this.lastMonsterFeedback = null;
+    this.lastPhaseTransition = null;
     this.result = null;
 
     this.metrics = {
@@ -62,11 +68,25 @@ export class CombatManager {
     challenge = null,
     challengePool = [],
     modifierProvider = null,
+    abilityRegistry = null,
   } = {}) {
     this.modifierProvider = typeof modifierProvider === 'function' ? modifierProvider : null;
+    this.abilityRegistry = abilityRegistry || null;
     this.player = createPlayerCombatant(player);
     this._syncDynamicModifiers();
-    this.monster = createMonsterCombatant(monster);
+
+    // Preserve pre-constructed Elite / Mini Boss / Boss combatants cleanly
+    if (monster && typeof monster === 'object' && monster.tier && monster.status) {
+      this.monster = {
+        ...monster,
+        cooldowns: monster.cooldowns ? { ...monster.cooldowns } : Object.create(null),
+        tempBuffs: Array.isArray(monster.tempBuffs) ? monster.tempBuffs.slice() : [],
+        triggeredPhases: Array.isArray(monster.triggeredPhases) ? monster.triggeredPhases.slice() : [1],
+      };
+    } else {
+      this.monster = createMonsterCombatant(monster);
+    }
+
     this.codingMode = codingMode;
     this.challengePool = Array.isArray(challengePool) ? challengePool.slice() : [];
     this.challengeCursor = 0;
@@ -75,6 +95,7 @@ export class CombatManager {
     this.lastValidation = null;
     this.lastPlayerFeedback = null;
     this.lastMonsterFeedback = null;
+    this.lastPhaseTransition = null;
     this.result = null;
     this.metrics = {
       totalDamageDealt: 0,
@@ -277,6 +298,10 @@ export class CombatManager {
       });
     }
 
+    // Clear temporary weakening debuffs on player after player's action resolves
+    tickPlayerDebuffs(this.player);
+    this.lastPhaseTransition = null;
+
     // Step 8: Check Monster Defeat (Victory)
     if (!isMonsterAlive(this.monster)) {
       clearPlayerDefend(this.player);
@@ -294,23 +319,47 @@ export class CombatManager {
         player: this.player,
         codingMode: this.codingMode,
       });
+      this.result.monster.tier = this.monster.tier || 'normal';
+      this.result.monster.exclusiveRelicId = this.monster.exclusiveRelicId || null;
+      this.result.monster.rewardConfig = this.monster.rewardConfig || null;
       this._emit('combat:ended');
       return {
         accepted: true,
         validation,
         playerOutcome,
         monsterOutcome: null,
+        phaseTransition: null,
         result: this.result,
         snapshot: this.getSnapshot(),
       };
+    }
+
+    // Step 8.5: Evaluate Boss Phase Transition (between finished player action & monster turn, preserving exact HP)
+    const phaseTransition = evaluateBossPhaseTransition(this.monster);
+    if (phaseTransition.transitioned) {
+      this.lastPhaseTransition = phaseTransition;
+      this.log.add({
+        turn,
+        type: 'phase',
+        message: phaseTransition.logMessage,
+      });
+      this._emit('combat:phase-changed');
     }
 
     // Step 9: Monster Turn (strictly once per turn)
     this.stateMachine.transition(COMBAT_PHASES.MONSTER_TURN);
     this.stateMachine.markMonsterActed();
     this._syncDynamicModifiers();
+    tickEnemyCooldownsAndBuffs(this.monster);
 
-    const aiDecision = chooseMonsterAction(this.monster, this.player, turn);
+    const usesAdvancedAi =
+      this.abilityRegistry &&
+      Array.isArray(this.monster.abilityIds) &&
+      this.monster.abilityIds.length > 0;
+    const aiDecision = usesAdvancedAi
+      ? chooseAdvancedEnemyAction(this.monster, this.player, turn, this.abilityRegistry)
+      : chooseMonsterAction(this.monster, this.player, turn);
+
     const monsterOutcome = resolveMonsterCombatAction({
       monster: this.monster,
       player: this.player,
@@ -324,6 +373,29 @@ export class CombatManager {
         turn,
         type: 'monster',
         message: `${this.monster.name} used ${monsterOutcome.name} (+${monsterOutcome.defenseBonus} DEF).`,
+      });
+    } else if (monsterOutcome.type === 'buff') {
+      this.log.add({
+        turn,
+        type: 'monster',
+        message: `${this.monster.name} activated ${monsterOutcome.name} (+${monsterOutcome.buff.value} ${monsterOutcome.buff.stat.toUpperCase()} for ${monsterOutcome.buff.remainingTurns} turns)!`,
+      });
+    } else if (monsterOutcome.type === 'weaken') {
+      this.metrics.totalDamageTaken += monsterOutcome.damage || 0;
+      const dmgNote = monsterOutcome.damage > 0 ? ` and dealt ${monsterOutcome.damage} damage` : '';
+      this.log.add({
+        turn,
+        type: 'monster',
+        message: `${this.monster.name} cast ${monsterOutcome.name} (-${monsterOutcome.debuff.value} Player ${monsterOutcome.debuff.stat.toUpperCase()})${dmgNote}!`,
+      });
+    } else if (monsterOutcome.type === 'ability') {
+      this.metrics.totalDamageTaken += monsterOutcome.damage;
+      const hitsNote = monsterOutcome.hits > 1 ? ` (${monsterOutcome.hits} hits)` : '';
+      const guardedNote = monsterOutcome.blockedByDefend ? ' (reduced by Defend!)' : '';
+      this.log.add({
+        turn,
+        type: 'monster',
+        message: `${this.monster.name} unleashed ${monsterOutcome.name}${hitsNote} for ${monsterOutcome.damage} damage${guardedNote}!`,
       });
     } else if (monsterOutcome.type === 'attack' || monsterOutcome.type === 'special') {
       this.metrics.totalDamageTaken += monsterOutcome.damage;
@@ -391,6 +463,7 @@ export class CombatManager {
       lastValidation: this.lastValidation,
       lastPlayerFeedback: this.lastPlayerFeedback,
       lastMonsterFeedback: this.lastMonsterFeedback,
+      lastPhaseTransition: this.lastPhaseTransition,
       log: this.log.getEntries(),
       result: this.result,
       metrics: { ...this.metrics },

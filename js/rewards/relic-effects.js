@@ -94,6 +94,19 @@ export function computeCombatModifiers({
         mods.attackBonus += Number(val?.attack) || 0;
         mods.critChanceBonus += Number(val?.critChance) || 0;
         break;
+      case 'boss_overlord':
+        mods.attackBonus += Number(val?.attack) || 0;
+        mods.critChanceBonus += Number(val?.critChance) || 0;
+        break;
+      case 'boss_devourer':
+        mods.attackDamageMultiplier += Number(val?.attackDamageMultiplier) || 0;
+        mods.maxHpBonus += Number(val?.maxHp) || 0;
+        break;
+      case 'boss_scepter':
+        mods.attackBonus += Number(val?.attack) || 0;
+        mods.defenseBonus += Number(val?.defense) || 0;
+        mods.healMultiplier += Number(val?.healMultiplier) || 0;
+        break;
       default:
         break;
     }
