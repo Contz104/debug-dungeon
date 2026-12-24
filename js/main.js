@@ -21,7 +21,7 @@ import {
 } from './progression/index.js';
 import { ScreenManager } from './ui/screenManager.js';
 import { GameController } from './ui/gameController.js';
-import { CombatController } from './combat/combat-controller.js';
+import { CombatController } from './combat/combat-controller.js?v=12.1';
 import { RewardManager, RewardSelectionController } from './rewards/index.js';
 import { RunManager, DungeonManagerController } from './dungeon/index.js';
 import {

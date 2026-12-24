@@ -19,7 +19,7 @@ import {
   getEnemyEffectiveDefense,
 } from '../monsters/index.js';
 import { calculatePlayerStats } from '../inventory/stat-calculator.js';
-import { VisualEditorController } from '../visual-editor/index.js';
+import { VisualEditorController } from '../visual-editor/index.js?v=12.1';
 
 export class CombatController {
   constructor({

@@ -243,8 +243,9 @@ test('HTML references, manifest JSON, and button wiring are valid and complete',
   const localRefs = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(localRefs.length >= 7);
   for (const ref of localRefs) {
+    const cleanRef = ref.split('?')[0];
     assert.equal(
-      fs.existsSync(path.join(ROOT, ref)),
+      fs.existsSync(path.join(ROOT, cleanRef)),
       true,
       `Broken local asset reference in index.html: ${ref}`
     );

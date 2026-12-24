@@ -7,7 +7,7 @@
  * - Full HTML5 drag-and-drop AND touch-friendly one-tap snapping
  */
 
-import { BLOCK_CATEGORIES, getBlocksByCategory, getBlockTemplate } from './block-definitions.js';
+import { BLOCK_CATEGORIES, getBlocksByCategory, getBlockTemplate } from './block-definitions.js?v=12.1';
 import { BlockWorkspace } from './block-workspace.js';
 import { compileWorkspaceBlocks } from './block-compiler.js';
 
