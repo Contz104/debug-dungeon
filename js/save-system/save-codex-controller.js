@@ -5,6 +5,15 @@
 
 import { showToast } from '../ui/toast.js';
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function formatDuration(seconds) {
   const s = Math.max(0, Math.floor(Number(seconds) || 0));
   const hrs = Math.floor(s / 3600);
@@ -360,9 +369,9 @@ export class SaveCodexController {
       top.className = 'dd-screen-bar';
       top.innerHTML = `
         <div>
-          <strong class="${s.isActive ? 'text-gold' : 'text-primary'}">${s.slotId.toUpperCase()} — ${s.name}</strong>
+          <strong class="${s.isActive ? 'text-gold' : 'text-primary'}">${escapeHtml(s.slotId.toUpperCase())} — ${escapeHtml(s.name)}</strong>
           <span class="text-muted" style="display:block; font-size:0.7rem;">
-            ${s.occupied ? `Lv. ${s.level} · Best Floor ${s.highestFloor} · ${s.totalRuns} Runs · Last: ${formatTimestamp(s.lastPlayedAt)}` : 'No saved profile yet.'}
+            ${s.occupied ? `Lv. ${s.level} · Best Floor ${s.highestFloor} · ${s.totalRuns} Runs · Last: ${escapeHtml(formatTimestamp(s.lastPlayedAt))}` : 'No saved profile yet.'}
           </span>
         </div>
         <div class="dd-scale-controls">
@@ -528,10 +537,10 @@ export class SaveCodexController {
       row.className = 'dd-unlock-item dd-unlock-item--unlocked';
       row.innerHTML = `
         <div class="dd-unlock-item__info">
-          <strong class="text-gold">Floor ${run.finalFloor} · ${run.outcome.toUpperCase()} (${run.codingMode.toUpperCase()})</strong>
-          <span class="text-muted">${formatTimestamp(run.endedAt)} · ${formatDuration(run.durationSec)} · ${run.monstersDefeated} Monsters · ${run.bossesDefeated} Bosses · ${run.challengesCompleted} Challenges · ${run.goldCollected} Gold</span>
+          <strong class="text-gold">Floor ${run.finalFloor} · ${escapeHtml(run.outcome.toUpperCase())} (${escapeHtml(run.codingMode.toUpperCase())})</strong>
+          <span class="text-muted">${escapeHtml(formatTimestamp(run.endedAt))} · ${escapeHtml(formatDuration(run.durationSec))} · ${run.monstersDefeated} Monsters · ${run.bossesDefeated} Bosses · ${run.challengesCompleted} Challenges · ${run.goldCollected} Gold</span>
         </div>
-        <span class="pixel-badge pixel-badge--purple">${run.seed || run.runId.slice(-6)}</span>
+        <span class="pixel-badge pixel-badge--purple">${escapeHtml(run.seed || run.runId.slice(-6))}</span>
       `;
       container.appendChild(row);
     }

@@ -195,14 +195,7 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 12 — Apprentice & Veteran Coding Interface:** Complete.
 - **Phase 13 — Game Content & Dungeon Expansion:** Complete.
 - **Phase 14 — Save System, Statistics & Codex:** Complete.
-- **Phase 15 — Audio, Visual Polish, Mobile Optimisation & New Player Onboarding:** Complete (v0.15.0 — Original Web Audio chiptune BGM across 8 contexts + 20 throttled SFX with autoplay gesture unlock & Mute toggle, VFX Manager with attack slashes, floating damage numbers, heal particles, skill runes, code success/failure flashes, enemy defeat dissolve, treasure/rare/relic/level-up/boss bursts, 9-step Interactive New Player Tutorial with spotlight + 8 one-time Contextual Hints persisted in Save System, Reduced Motion & keyboard accessibility, mobile touch & responsive optimization), awaiting developer confirmation before starting Phase 16.
-- **Phase 16 — Next Phase:** Queued.
-- **Phase 05 — Programming Engine & Veteran Mode:** Queued.
-- **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
-- **Phase 07 — Monster & Challenge Database:** Queued.
-- **Phase 08 — Roguelike Reward System:** Queued.
-- **Phase 09 — Endless Dungeon System:** Queued.
-- **Phase 10 — Save, Statistics & Polish:** Queued.
-- **Phase 11 — Testing & Website Release:** Queued.
+- **Phase 15 — Audio, Visual Polish, Mobile Optimisation & New Player Onboarding:** Complete.
+- **Phase 16 — Final Testing, Balancing & Release (`v1.0.0`):** Complete — Full 23-step gameplay loop verified across Apprentice & Veteran modes, combat/floor difficulty scaling rebalanced (Floors 1–50), XSS security hardening applied to all dynamic DOM surfaces, player-facing copy cleaned of dev placeholders, and `docs/RELEASE_CHECKLIST.md` published. Ready for developer approval and GitHub Pages release deployment.
 
-See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/SPRITE_FORGE_ARCHITECTURE.md](./docs/SPRITE_FORGE_ARCHITECTURE.md) for full technical specifications.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), [docs/SPRITE_FORGE_ARCHITECTURE.md](./docs/SPRITE_FORGE_ARCHITECTURE.md), and [docs/RELEASE_CHECKLIST.md](./docs/RELEASE_CHECKLIST.md) for full technical and release specifications.

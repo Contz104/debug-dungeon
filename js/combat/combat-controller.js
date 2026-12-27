@@ -21,6 +21,15 @@ import {
 import { calculatePlayerStats } from '../inventory/stat-calculator.js';
 import { VisualEditorController } from '../visual-editor/index.js?v=12.1';
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export class CombatController {
   constructor({
     eventBus,
@@ -676,7 +685,7 @@ export class CombatController {
         const first = this.lastBlockErrors[0];
         statusEl.className = 'pixel-badge pixel-badge--crimson';
         statusEl.textContent = 'INVALID BLOCK STRUCTURE';
-        feedbackBox.innerHTML = `<strong>[${first.category}]</strong> ${first.message}<br /><span class="text-gold">Hint: ${first.hint}</span>`;
+        feedbackBox.innerHTML = `<strong>[${escapeHtml(first.category)}]</strong> ${escapeHtml(first.message)}<br /><span class="text-gold">Hint: ${escapeHtml(first.hint)}</span>`;
         feedbackBox.classList.remove('hidden');
       } else if (!snap.lastValidation) {
         statusEl.className = 'pixel-badge';
@@ -691,7 +700,7 @@ export class CombatController {
         statusEl.textContent = `FAILED (${snap.lastValidation.passed}/${snap.lastValidation.total})`;
         const fb = snap.lastValidation.feedback;
         const loc = fb?.location ? ` (Line ${fb.location.line})` : '';
-        feedbackBox.innerHTML = `<strong>[${fb?.category || 'Error'}]${loc}</strong> ${fb?.explanation || ''}<br /><span class="text-gold">Hint: ${fb?.hint || ''}</span>`;
+        feedbackBox.innerHTML = `<strong>[${escapeHtml(fb?.category || 'Error')}]${escapeHtml(loc)}</strong> ${escapeHtml(fb?.explanation || '')}<br /><span class="text-gold">Hint: ${escapeHtml(fb?.hint || '')}</span>`;
         feedbackBox.classList.remove('hidden');
       }
     }

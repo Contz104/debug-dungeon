@@ -21,12 +21,12 @@
   />
 
   <!-- Modular Dark Fantasy Pixel Art Design System -->
-  <link rel="stylesheet" href="./css/main.css?v=15.1" />
-  <link rel="stylesheet" href="./css/menu.css?v=15.1" />
-  <link rel="stylesheet" href="./css/combat.css?v=15.1" />
-  <link rel="stylesheet" href="./css/editor.css?v=15.1" />
-  <link rel="stylesheet" href="./css/polish.css?v=15.1" />
-  <link rel="stylesheet" href="./css/responsive.css?v=15.1" />
+  <link rel="stylesheet" href="./css/main.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/menu.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/combat.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/editor.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/polish.css?v=1.0.0" />
+  <link rel="stylesheet" href="./css/responsive.css?v=1.0.0" />
 </head>
 <body>
   <a href="#dd-stage" class="dd-skip-link">Skip to main content</a>
@@ -41,7 +41,7 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.15.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v1.0.0</p>
             </div>
           </div>
           <div class="dd-scale-controls">
@@ -229,7 +229,7 @@
               </div>
               <div style="flex: 1; min-width: 180px;">
                 <p class="font-mono text-secondary" style="font-size: var(--dd-text-xs); margin-bottom: 8px;">
-                  SELECT PIXEL PORTRAIT (PLACEHOLDER ARCHETYPES)
+                  SELECT ADVENTURER PORTRAIT
                 </p>
                 <div class="dd-scale-controls">
                   <button type="button" class="pixel-btn" data-portrait-id="arcane-knight">Arcane Knight</button>
@@ -479,7 +479,7 @@
             <div class="dd-scale-controls" style="margin-top: var(--dd-space-3);">
               <button type="button" class="pixel-btn" data-navigate="inventory">Inventory</button>
               <button type="button" class="pixel-btn" data-navigate="skills">Skills &amp; Builds</button>
-              <button type="button" class="pixel-btn" data-navigate="combat">Sandbox Arena</button>
+              <button type="button" class="pixel-btn" data-navigate="combat">Practice Arena</button>
               <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="run-summary">Run Summary</button>
             </div>
           </article>
@@ -502,7 +502,7 @@
             <span id="dd-combat-turn-badge" class="pixel-badge pixel-badge--gold">TURN 1 · PLAYER TURN</span>
           </div>
           <div class="dd-scale-controls">
-            <select id="dd-combat-monster-select" class="pixel-select" style="max-width: 230px;" aria-label="Select test monster"></select>
+            <select id="dd-combat-monster-select" class="pixel-select" style="max-width: 230px;" aria-label="Select opponent"></select>
             <button type="button" class="pixel-btn pixel-btn--purple" id="dd-btn-combat-start">Start Battle</button>
             <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="dungeon">Dungeon</button>
           </div>
@@ -1011,7 +1011,7 @@
                 <label for="dd-set-screen-shake">Combat Screen Shake</label>
                 <input type="checkbox" id="dd-set-screen-shake" checked style="width: 24px; height: 24px;" />
               </div>
-              <span class="text-muted" style="font-size: var(--dd-text-xs);">Stored as live DOM attribute <code>data-screen-shake</code> for Phase 04 combat feedback.</span>
+              <span class="text-muted" style="font-size: var(--dd-text-xs);">Enables subtle impact shake on heavy attacks, critical hits, and boss entrances.</span>
             </div>
           </article>
 
@@ -1260,6 +1260,6 @@
     </button>
   </aside>
 
-  <script type="module" src="./js/main.js?v=15.1"></script>
+  <script type="module" src="./js/main.js?v=1.0.0"></script>
 </body>
 </html>

@@ -5,6 +5,15 @@
 
 import { showToast } from '../ui/toast.js';
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export class SkillsController {
   constructor({ eventBus, skillManager, profileStore, combatController, gameState }) {
     this.eventBus = eventBus;
@@ -139,7 +148,10 @@ export class SkillsController {
     if (!select) return;
     const presets = this.skillManager.buildManager.getAllPresets();
     select.innerHTML = presets
-      .map((p) => `<option value="${p.id}" ${p.isActive ? 'selected' : ''}>${p.name} (${p.activeSkillIds.length}A / ${p.passiveSkillIds.length}P)</option>`)
+      .map(
+        (p) =>
+          `<option value="${escapeHtml(p.id)}" ${p.isActive ? 'selected' : ''}>${escapeHtml(p.name)} (${p.activeSkillIds.length}A / ${p.passiveSkillIds.length}P)</option>`
+      )
       .join('');
   }
 

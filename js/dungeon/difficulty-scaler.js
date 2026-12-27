@@ -4,11 +4,11 @@
  */
 
 export const DEFAULT_SCALING_CONFIG = Object.freeze({
-  hpPerFloor: 0.14,
-  attackPerFloor: 0.08,
-  defensePerFloor: 0.06,
-  eliteExtraMultiplier: 1.12,
-  bossExtraMultiplier: 1.18,
+  hpPerFloor: 0.09,
+  attackPerFloor: 0.055,
+  defensePerFloor: 0.045,
+  eliteExtraMultiplier: 1.04,
+  bossExtraMultiplier: 1.06,
   maxSafeHp: 1000000,
   maxSafeStat: 50000,
 });
@@ -36,7 +36,7 @@ export class DifficultyScaler {
     const f = Math.max(1, Math.floor(Number(floor) || 1));
     const depth = f - 1;
     // Gradual curve: linear growth + gentle logarithmic bend, never uncontrolled exponential
-    const curve = Math.log1p(depth) * 0.18;
+    const curve = Math.log1p(depth) * 0.1;
 
     let hpMult = 1 + depth * this.config.hpPerFloor + curve;
     let atkMult = 1 + depth * this.config.attackPerFloor + curve * 0.5;

@@ -51,6 +51,8 @@ export class VfxManager {
       monsterCard?.classList.remove('dd-vfx-defeated');
       if (snap?.monster?.tier === 'boss' || snap?.monster?.tier === 'miniboss') {
         this.triggerBossEntrance();
+      } else if (snap?.monster?.tier === 'elite') {
+        this.triggerEliteEntrance();
       }
     });
 
@@ -128,6 +130,12 @@ export class VfxManager {
 
     this.eventBus.on('progression:level-up', (lvlRes) => {
       this.triggerLevelUpBurst(lvlRes?.newLevel || '');
+    });
+
+    this.eventBus.on('progression:run-processed', (summary) => {
+      if (Array.isArray(summary?.newlyCompletedMilestones) && summary.newlyCompletedMilestones.length > 0) {
+        this.triggerAchievementUnlock(summary.newlyCompletedMilestones[0].name || 'Milestone Unlocked');
+      }
     });
 
     this.eventBus.on('dungeon:special-resolved', () => {
@@ -264,6 +272,24 @@ export class VfxManager {
     this._pulseClass(stage, 'dd-vfx-boss-shockwave', 700);
     if (this.isShakeAllowed()) {
       this._pulseClass(document.querySelector('.dd-combat-arena'), 'dd-vfx-arena-shake', 420);
+    }
+  }
+
+  triggerEliteEntrance() {
+    if (typeof document === 'undefined') return;
+    const arena = document.querySelector('.dd-combat-arena');
+    this._pulseClass(arena, 'dd-vfx-rare-reveal', 620);
+    if (arena) {
+      this.spawnFloatingText(arena, 'ELITE ENCOUNTER', 'skill');
+    }
+  }
+
+  triggerAchievementUnlock(label = 'Milestone Unlocked') {
+    if (typeof document === 'undefined') return;
+    const stage = document.getElementById('screen-run-summary') || document.getElementById('dd-stage');
+    this._pulseClass(stage, 'dd-vfx-levelup-aura', 820);
+    if (stage) {
+      this.spawnFloatingText(stage, `ACHIEVEMENT: ${label}`, 'crit');
     }
   }
 
