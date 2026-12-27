@@ -21,12 +21,12 @@
   />
 
   <!-- Modular Dark Fantasy Pixel Art Design System -->
-  <link rel="stylesheet" href="./css/main.css?v=15.0" />
-  <link rel="stylesheet" href="./css/menu.css?v=15.0" />
-  <link rel="stylesheet" href="./css/combat.css?v=15.0" />
-  <link rel="stylesheet" href="./css/editor.css?v=15.0" />
-  <link rel="stylesheet" href="./css/polish.css?v=15.0" />
-  <link rel="stylesheet" href="./css/responsive.css?v=15.0" />
+  <link rel="stylesheet" href="./css/main.css?v=15.1" />
+  <link rel="stylesheet" href="./css/menu.css?v=15.1" />
+  <link rel="stylesheet" href="./css/combat.css?v=15.1" />
+  <link rel="stylesheet" href="./css/editor.css?v=15.1" />
+  <link rel="stylesheet" href="./css/polish.css?v=15.1" />
+  <link rel="stylesheet" href="./css/responsive.css?v=15.1" />
 </head>
 <body>
   <a href="#dd-stage" class="dd-skip-link">Skip to main content</a>
@@ -1226,17 +1226,22 @@
   <!-- Interactive New Player Onboarding Tutorial Modal (Phase 15) -->
   <div id="dd-tutorial-overlay" class="dd-tutorial-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dd-tut-title">
     <div class="dd-tutorial-modal">
-      <div class="dd-section-header">
-        <span id="dd-tut-badge" class="pixel-badge pixel-badge--gold">STEP 1 OF 9</span>
-        <button type="button" class="pixel-btn pixel-btn--ghost" style="min-height: 36px; padding: 4px 10px; font-size: 0.72rem;" id="dd-tut-skip">
-          Skip Tutorial
-        </button>
+      <div class="dd-tutorial-header">
+        <div class="dd-section-header">
+          <span id="dd-tut-badge" class="pixel-badge pixel-badge--gold">STEP 1 OF 9</span>
+          <button type="button" class="pixel-btn pixel-btn--ghost" style="min-height: 36px; padding: 4px 10px; font-size: 0.72rem;" id="dd-tut-skip">
+            Skip Tutorial
+          </button>
+        </div>
+        <div id="dd-tut-progress" class="dd-tutorial-progress" aria-hidden="true"></div>
       </div>
-      <div id="dd-tut-progress" class="dd-tutorial-progress" aria-hidden="true"></div>
-      <h2 id="dd-tut-title" class="dd-section-title" style="font-size: var(--dd-text-lg);">Welcome to DEBUG DUNGEON!</h2>
-      <p id="dd-tut-body" style="font-size: var(--dd-text-sm); line-height: 1.6; color: var(--dd-ink-primary);"></p>
-      <div id="dd-tut-tip" class="dd-tutorial-tip-box"></div>
-      <p id="dd-tut-action" class="font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+      <div id="dd-tut-scroll-body" class="dd-tutorial-body">
+        <h2 id="dd-tut-title" class="dd-section-title" style="font-size: var(--dd-text-lg);">Welcome to DEBUG DUNGEON!</h2>
+        <div id="dd-tut-preview" class="dd-tut-preview" aria-hidden="true"></div>
+        <p id="dd-tut-body" style="font-size: var(--dd-text-sm); line-height: 1.55; color: var(--dd-ink-primary);"></p>
+        <div id="dd-tut-tip" class="dd-tutorial-tip-box"></div>
+        <p id="dd-tut-action" class="font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+      </div>
       <div class="dd-tutorial-actions">
         <button type="button" class="pixel-btn" id="dd-tut-prev">Back</button>
         <button type="button" class="pixel-btn pixel-btn--gold" id="dd-tut-next">Next Step -&gt;</button>
@@ -1255,6 +1260,6 @@
     </button>
   </aside>
 
-  <script type="module" src="./js/main.js?v=15.0"></script>
+  <script type="module" src="./js/main.js?v=15.1"></script>
 </body>
 </html>

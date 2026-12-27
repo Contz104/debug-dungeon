@@ -40,7 +40,7 @@ import {
 } from './save-system/index.js';
 import { AudioManager, AudioController } from './audio/index.js';
 import { VfxManager } from './ui/vfx-manager.js';
-import { TutorialManager, TutorialController } from './onboarding/index.js';
+import { TutorialManager, TutorialController } from './onboarding/index.js?v=15.1';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });

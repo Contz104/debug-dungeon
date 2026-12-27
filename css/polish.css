@@ -361,13 +361,13 @@ img.pixel-art {
 .dd-tutorial-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1200;
-  background: rgba(5, 5, 10, 0.78);
+  z-index: 1300;
+  background: rgba(5, 5, 10, 0.84);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--dd-space-4);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(4px);
 }
 
 .dd-tutorial-overlay.hidden {
@@ -376,16 +376,32 @@ img.pixel-art {
 
 .dd-tutorial-modal {
   width: 100%;
-  max-width: 560px;
+  max-width: 580px;
   max-height: 90dvh;
-  overflow-y: auto;
   background: linear-gradient(180deg, #161525 0%, #0b0b12 100%);
   border: 3px solid var(--dd-gold-400);
-  box-shadow: 0 0 0 2px #07070b, 0 12px 38px rgba(0, 0, 0, 0.85), var(--dd-glow-purple);
-  padding: var(--dd-space-5);
+  box-shadow: 0 0 0 2px #07070b, 0 14px 42px rgba(0, 0, 0, 0.9), var(--dd-glow-purple);
+  padding: var(--dd-space-4);
   display: flex;
   flex-direction: column;
   gap: var(--dd-space-3);
+  overflow: hidden;
+}
+
+.dd-tutorial-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-2);
+  flex-shrink: 0;
+}
+
+.dd-tutorial-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-3);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
 }
 
 .dd-tutorial-progress {
@@ -411,6 +427,321 @@ img.pixel-art {
   border-color: var(--dd-gold-300);
 }
 
+/* Crisp In-Modal Visual Preview (Mini-Screenshot Cards) */
+.dd-tut-preview {
+  width: 100%;
+}
+
+.dd-ss-frame {
+  background: #08080e;
+  border: 2px solid var(--dd-grey-600);
+  box-shadow: inset 0 0 0 1px rgba(200, 164, 93, 0.18);
+  padding: 10px 12px;
+  font-family: var(--dd-font-mono);
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dd-ss-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--dd-ink-secondary);
+  border-bottom: 1px solid rgba(92, 92, 120, 0.45);
+  padding-bottom: 5px;
+}
+
+.dd-ss-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--dd-grey-500);
+  font-size: 0.64rem;
+}
+
+.dd-ss-tag--gold {
+  border-color: var(--dd-gold-400);
+  color: var(--dd-gold-300);
+  background: rgba(200, 164, 93, 0.14);
+}
+
+.dd-ss-tag--purple {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+  background: rgba(124, 78, 227, 0.16);
+}
+
+.dd-ss-tag--emerald {
+  border-color: var(--dd-emerald-400);
+  color: var(--dd-emerald-400);
+  background: rgba(61, 184, 122, 0.16);
+}
+
+.dd-ss-tower {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dd-ss-floor-node {
+  flex: 1 1 82px;
+  text-align: center;
+  padding: 6px;
+  background: var(--dd-obsidian-800);
+  border: 2px solid var(--dd-grey-600);
+  color: var(--dd-ink-primary);
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.dd-ss-floor-node small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.62rem;
+  color: var(--dd-ink-secondary);
+  margin-top: 2px;
+}
+
+.dd-ss-floor-node--active {
+  border-color: var(--dd-gold-400);
+  color: var(--dd-gold-300);
+}
+
+.dd-ss-floor-node--boss {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+}
+
+.dd-ss-arrow {
+  color: var(--dd-gold-400);
+  font-weight: 700;
+}
+
+.dd-ss-menu-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dd-ss-btn {
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.72rem;
+  background: var(--dd-obsidian-700);
+  border: 2px solid var(--dd-grey-600);
+  color: var(--dd-ink-primary);
+}
+
+.dd-ss-btn--sm {
+  padding: 4px 8px;
+  font-size: 0.68rem;
+}
+
+.dd-ss-btn--gold {
+  background: linear-gradient(180deg, #9d7732 0%, #6e511e 100%);
+  border-color: var(--dd-gold-300);
+  color: #fff8e6;
+}
+
+.dd-ss-btn--emerald {
+  background: linear-gradient(180deg, #2d8a5a 0%, #1d5d3b 100%);
+  border-color: var(--dd-emerald-400);
+  color: #ecfff4;
+}
+
+.dd-ss-btn--focus {
+  box-shadow: 0 0 0 2px var(--dd-gold-300), 0 0 12px rgba(223, 192, 123, 0.55);
+}
+
+.dd-ss-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dd-ss-card {
+  background: #10101a;
+  border: 2px solid var(--dd-grey-600);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dd-ss-card--gold {
+  border-color: var(--dd-gold-500);
+}
+
+.dd-ss-card--purple {
+  border-color: var(--dd-purple-500);
+}
+
+.dd-ss-card--emerald {
+  border-left: 4px solid var(--dd-emerald-500);
+}
+
+.dd-ss-card--crimson {
+  border-left: 4px solid var(--dd-crimson-500);
+}
+
+.dd-ss-card-head {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--dd-gold-300);
+}
+
+.dd-ss-block {
+  padding: 4px 7px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #ffffff;
+  border-radius: 3px;
+}
+
+.dd-ss-block--loop {
+  background: #c9861d;
+  border: 1px solid #f7c768;
+}
+
+.dd-ss-block--combat {
+  background: #c0384b;
+  border: 1px solid #ff7b8a;
+}
+
+.dd-ss-block--indent {
+  margin-left: 12px;
+}
+
+.dd-ss-code {
+  background: #06060b;
+  padding: 6px;
+  border: 1px solid var(--dd-grey-700);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--dd-ink-primary);
+}
+
+.dd-ss-kw {
+  color: #c586c0;
+}
+
+.dd-ss-fn {
+  color: #dcdcaa;
+}
+
+.dd-ss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dd-ss-bar {
+  height: 10px;
+  background: #1a1a28;
+  border: 1px solid var(--dd-grey-600);
+  overflow: hidden;
+}
+
+.dd-ss-bar-fill {
+  display: block;
+  height: 100%;
+}
+
+.dd-ss-bar-fill--emerald {
+  background: var(--dd-emerald-500);
+}
+
+.dd-ss-bar-fill--crimson {
+  background: var(--dd-crimson-500);
+}
+
+.dd-ss-warn {
+  padding: 5px 8px;
+  background: rgba(217, 72, 84, 0.16);
+  border: 1px solid var(--dd-crimson-500);
+  color: #ff8e99;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dd-ss-objective {
+  padding: 6px 8px;
+  background: rgba(124, 78, 227, 0.14);
+  border-left: 3px solid var(--dd-purple-400);
+  color: var(--dd-ink-primary);
+}
+
+.dd-ss-chip {
+  padding: 4px 8px;
+  border: 1px solid var(--dd-grey-500);
+  background: var(--dd-obsidian-800);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.dd-ss-chip--crimson {
+  border-color: var(--dd-crimson-500);
+  color: var(--dd-crimson-400);
+}
+
+.dd-ss-chip--purple {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+}
+
+.dd-ss-chip--emerald {
+  border-color: var(--dd-emerald-500);
+  color: var(--dd-emerald-400);
+}
+
+.dd-ss-chip--gold {
+  border-color: var(--dd-gold-400);
+  color: var(--dd-gold-300);
+}
+
+.dd-ss-rewards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dd-ss-rcard {
+  padding: 7px 6px;
+  text-align: center;
+  background: #10101a;
+  border: 2px solid var(--dd-grey-600);
+  font-size: 0.68rem;
+}
+
+.dd-ss-rcard small {
+  display: block;
+  margin-top: 2px;
+  color: var(--dd-ink-secondary);
+  font-size: 0.6rem;
+}
+
+.dd-ss-rcard--rare {
+  border-color: #4f9ef8;
+  color: #7cc0ff;
+}
+
+.dd-ss-rcard--epic {
+  border-color: var(--dd-purple-400);
+  color: var(--dd-purple-400);
+}
+
 .dd-tutorial-tip-box {
   padding: var(--dd-space-3);
   background: rgba(124, 78, 227, 0.14);
@@ -418,7 +749,7 @@ img.pixel-art {
   font-family: var(--dd-font-mono);
   font-size: var(--dd-text-xs);
   color: var(--dd-ink-primary);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .dd-tutorial-actions {
@@ -426,13 +757,9 @@ img.pixel-art {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--dd-space-2);
-  margin-top: var(--dd-space-2);
-}
-
-.dd-tutorial-spotlight {
-  position: relative;
-  z-index: 1210;
-  box-shadow: 0 0 0 3px var(--dd-gold-300), 0 0 22px rgba(223, 192, 123, 0.7) !important;
+  padding-top: var(--dd-space-2);
+  border-top: 1px solid rgba(92, 92, 120, 0.35);
+  flex-shrink: 0;
 }
 
 /* Contextual Non-Intrusive First-Time Mechanic Hint Bar */
@@ -549,15 +876,24 @@ img.pixel-art {
   }
 
   .dd-tutorial-modal {
-    padding: var(--dd-space-4);
+    padding: var(--dd-space-3);
+    max-height: 92dvh;
+  }
+
+  .dd-ss-split {
+    grid-template-columns: 1fr;
+  }
+
+  .dd-ss-rewards {
+    grid-template-columns: 1fr;
   }
 
   .dd-tutorial-actions {
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .dd-tutorial-actions .pixel-btn {
-    width: 100%;
+    flex: 1 1 0;
   }
 }
 

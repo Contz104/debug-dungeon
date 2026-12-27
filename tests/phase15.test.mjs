@@ -233,8 +233,11 @@ test('Phase 15.4: VfxManager respects reducedMotion & screenShake settings and c
   assert.equal(vfx.isShakeAllowed(), false);
 });
 
-test('Phase 15.5: Interactive New Player Tutorial covers all core topics, auto-launches once, persists via Save System & fires contextual hints', () => {
+test('Phase 15.5: Interactive New Player Tutorial covers all core topics, has in-modal visual previews, auto-launches once & persists via Save System', () => {
   assert.equal(TUTORIAL_STEPS.length, 9);
+  for (const step of TUTORIAL_STEPS) {
+    assert.ok(typeof step.previewHtml === 'string' && step.previewHtml.includes('dd-ss-frame'), `Step "${step.id}" missing in-modal visual preview`);
+  }
   const fullText = TUTORIAL_STEPS.map((s) => `${s.title} ${s.body} ${s.tip}`).join(' ').toLowerCase();
   for (const topic of ['apprentice', 'veteran', 'floor', 'monster', 'challenge', 'reward', 'save']) {
     assert.ok(fullText.includes(topic), `Tutorial missing explanation for "${topic}"`);
@@ -308,6 +311,7 @@ test('Phase 15.5: Interactive New Player Tutorial covers all core topics, auto-l
 test('Phase 15.6: Mobile optimisation, accessibility, CSS hover-guard, security & Sprite Forge separation invariants', () => {
   const polishCss = fs.readFileSync(path.join(ROOT, 'css', 'polish.css'), 'utf8');
   assert.equal(/:hover/.test(polishCss), false, 'polish.css must not contain unguarded :hover selectors');
+  assert.equal(/dd-tutorial-spotlight/.test(polishCss), false, 'Tutorial must not use z-index spotlight that can overlay modal buttons');
   assert.match(polishCss, /touch-action:\s*manipulation/);
   assert.match(polishCss, /prefers-reduced-motion:\s*reduce/);
   assert.match(polishCss, /:focus-visible/);

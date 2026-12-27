@@ -1,10 +1,10 @@
 /**
  * DEBUG DUNGEON — Interactive Onboarding Tutorial & Contextual Hint UI Controller (Phase 15)
- * Renders the guided spotlight modal, keyboard shortcuts (ArrowLeft/ArrowRight/Escape),
- * contextual first-time hint banner, and Main Menu / Settings Replay hooks.
+ * Renders an unobstructed modal with in-card visual previews (no background z-index overlap
+ * or unintended screen navigation), keyboard shortcuts, contextual hints, and Replay hooks.
  */
 
-import { TUTORIAL_STEPS } from './tutorial-steps.js';
+import { TUTORIAL_STEPS } from './tutorial-steps.js?v=15.1';
 import { showToast } from '../ui/toast.js';
 
 export class TutorialController {
@@ -25,8 +25,6 @@ export class TutorialController {
     this.gameState = gameState;
     this.eventBus = eventBus;
 
-    this._highlightedEl = null;
-    this._returnScreen = 'main-menu';
     this._hintTimer = null;
   }
 
@@ -56,7 +54,7 @@ export class TutorialController {
       const prevActive = this.tutorialManager.isActive();
       const res = this.tutorialManager.nextStep();
       if (prevActive && !this.tutorialManager.isActive()) {
-        this._finishAndRestore(true);
+        this._finishTutorial(true);
       } else if (res) {
         this.renderStep();
       }
@@ -69,7 +67,15 @@ export class TutorialController {
 
     document.getElementById('dd-tut-skip')?.addEventListener('click', () => {
       this.tutorialManager.skip();
-      this._finishAndRestore(false);
+      this._finishTutorial(false);
+    });
+
+    // Clicking outside the modal card cleanly closes/skips
+    document.getElementById('dd-tutorial-overlay')?.addEventListener('click', (e) => {
+      if (e.target?.id === 'dd-tutorial-overlay' && this.tutorialManager.isActive()) {
+        this.tutorialManager.skip();
+        this._finishTutorial(false);
+      }
     });
 
     document.getElementById('dd-hint-dismiss')?.addEventListener('click', () => {
@@ -82,7 +88,7 @@ export class TutorialController {
       if (e.key === 'Escape') {
         e.preventDefault();
         this.tutorialManager.skip();
-        this._finishAndRestore(false);
+        this._finishTutorial(false);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         document.getElementById('dd-tut-next')?.click();
@@ -141,7 +147,6 @@ export class TutorialController {
 
   openTutorial({ replay = false } = {}) {
     this.hideHintBanner();
-    this._returnScreen = this.screenManager?.getActiveScreen?.() || 'main-menu';
     this.tutorialManager.start({ replay });
     this.renderStep();
   }
@@ -152,34 +157,31 @@ export class TutorialController {
     const step = this.tutorialManager.getCurrentStep();
     const state = this.tutorialManager.getState();
 
-    this._clearSpotlight();
-
     if (!overlay || !step) {
       overlay?.classList.add('hidden');
       return;
-    }
-
-    // Preview the relevant screen gently behind the modal
-    if (step.screen && this.screenManager && this.screenManager.getActiveScreen() !== step.screen) {
-      this.screenManager.navigate(step.screen, { updateHash: false });
     }
 
     overlay.classList.remove('hidden');
 
     const badgeEl = document.getElementById('dd-tut-badge');
     const titleEl = document.getElementById('dd-tut-title');
+    const previewEl = document.getElementById('dd-tut-preview');
     const bodyEl = document.getElementById('dd-tut-body');
     const tipEl = document.getElementById('dd-tut-tip');
     const actionEl = document.getElementById('dd-tut-action');
     const progressEl = document.getElementById('dd-tut-progress');
+    const scrollBody = document.getElementById('dd-tut-scroll-body');
     const prevBtn = document.getElementById('dd-tut-prev');
     const nextBtn = document.getElementById('dd-tut-next');
 
     if (badgeEl) badgeEl.textContent = step.badge;
     if (titleEl) titleEl.textContent = step.title;
+    if (previewEl) previewEl.innerHTML = step.previewHtml || '';
     if (bodyEl) bodyEl.textContent = step.body;
     if (tipEl) tipEl.textContent = `TIP: ${step.tip}`;
     if (actionEl) actionEl.textContent = step.actionHint;
+    if (scrollBody) scrollBody.scrollTop = 0;
 
     if (progressEl) {
       progressEl.innerHTML = TUTORIAL_STEPS.map((_, idx) => {
@@ -199,31 +201,11 @@ export class TutorialController {
       nextBtn.textContent = isLast ? 'Finish Tutorial' : 'Next Step ->';
     }
 
-    // Apply visual spotlight to target element if visible
-    if (step.spotlightSelector) {
-      const target = document.querySelector(step.spotlightSelector);
-      if (target) {
-        target.classList.add('dd-tutorial-spotlight');
-        this._highlightedEl = target;
-      }
-    }
-
     nextBtn?.focus?.();
   }
 
-  _clearSpotlight() {
-    if (this._highlightedEl) {
-      this._highlightedEl.classList.remove('dd-tutorial-spotlight');
-      this._highlightedEl = null;
-    }
-  }
-
-  _finishAndRestore(completed) {
-    this._clearSpotlight();
+  _finishTutorial(completed) {
     document.getElementById('dd-tutorial-overlay')?.classList.add('hidden');
-    if (this.screenManager) {
-      this.screenManager.navigate(this._returnScreen || 'main-menu', { updateHash: false });
-    }
     this.saveManager?.saveCurrentSlot?.({ includeActiveRun: false });
     showToast(
       completed
