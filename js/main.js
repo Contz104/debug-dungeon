@@ -38,6 +38,9 @@ import {
   SaveManager,
   SaveCodexController,
 } from './save-system/index.js';
+import { AudioManager, AudioController } from './audio/index.js';
+import { VfxManager } from './ui/vfx-manager.js';
+import { TutorialManager, TutorialController } from './onboarding/index.js';
 
 const eventBus = new EventBus(50);
 const settingsManager = new SettingsManager({ eventBus });
@@ -156,6 +159,15 @@ const dungeonController = new DungeonManagerController({
 const statisticsManager = new StatisticsManager({ eventBus });
 const runHistoryManager = new RunHistoryManager({ eventBus });
 const codexManager = new CodexManager({ eventBus });
+const tutorialManager = new TutorialManager({ eventBus, settingsManager });
+const audioManager = new AudioManager({ settingsManager, eventBus });
+const audioController = new AudioController({
+  audioManager,
+  eventBus,
+  settingsManager,
+  combatController,
+});
+const vfxManager = new VfxManager({ eventBus, settingsManager });
 
 const saveManager = new SaveManager({
   eventBus,
@@ -165,6 +177,7 @@ const saveManager = new SaveManager({
   statisticsManager,
   runHistoryManager,
   codexManager,
+  tutorialManager,
   runManager,
   rewardManager,
   inventoryManager,
@@ -188,11 +201,21 @@ const saveCodexController = new SaveCodexController({
   screenManager,
 });
 
+const tutorialController = new TutorialController({
+  tutorialManager,
+  screenManager,
+  profileStore,
+  saveManager,
+  settingsManager,
+  gameState,
+  eventBus,
+});
+
 eventBus.on('dungeon:request-new-run', () => {
   dungeonController.startNewEndlessRun();
 });
 
-function bootstrap() {
+async function bootstrap() {
   const headerCanvas = document.getElementById('dd-header-emblem');
   if (headerCanvas) {
     renderPixelMatrix(headerCanvas, DEBUG_DUNGEON_CREST_16X16, EMBLEM_PALETTE, 2);
@@ -210,7 +233,10 @@ function bootstrap() {
   dungeonController.init();
   postRunController.init();
   controller.init();
-  saveCodexController.init();
+  audioController.init();
+  vfxManager.init();
+  await saveCodexController.init();
+  tutorialController.init();
   eventBus.emit('app:bootstrapped', { version: APP_META.version, phase: APP_META.phase });
 }
 
@@ -247,5 +273,10 @@ export {
   codexManager,
   saveManager,
   saveCodexController,
+  audioManager,
+  audioController,
+  vfxManager,
+  tutorialManager,
+  tutorialController,
   bootstrap,
 };

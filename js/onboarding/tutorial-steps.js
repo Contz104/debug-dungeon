@@ -1,0 +1,140 @@
+/**
+ * DEBUG DUNGEON — Interactive Onboarding Tutorial Steps & Contextual Hints (Phase 15)
+ * Designed from a first-time player perspective: short, visual, practical, and zero jargon overload.
+ */
+
+export const TUTORIAL_STEPS = Object.freeze([
+  {
+    id: 'welcome',
+    badge: 'STEP 1 OF 9 · OBJECTIVE',
+    title: 'Welcome to DEBUG DUNGEON!',
+    screen: 'main-menu',
+    spotlightSelector: '.dd-menu-logo',
+    body: 'DEBUG DUNGEON is an Endless Coding Roguelike RPG. Your goal is to descend as many dungeon floors as possible by solving short coding puzzles to attack monsters, block hits, and heal.',
+    tip: 'There is no final floor — every run is a fresh roguelike climb to beat your personal best!',
+    actionHint: 'Click NEXT to see how to start your first dungeon run.',
+  },
+  {
+    id: 'start-run',
+    badge: 'STEP 2 OF 9 · STARTING A RUN',
+    title: 'How to Start a Dungeon Run',
+    screen: 'main-menu',
+    spotlightSelector: '[data-navigate="mode-selection"]',
+    body: 'Press "Start Run" on the Main Menu whenever you are ready to enter the dungeon. If you have an active run saved, a green "Continue Saved Run" button will also appear here.',
+    tip: 'You can replay this guide anytime from the Main Menu ("How to Play") or inside Settings.',
+    actionHint: 'Click NEXT to preview the two coding modes.',
+  },
+  {
+    id: 'coding-modes',
+    badge: 'STEP 3 OF 9 · APPRENTICE VS VETERAN',
+    title: 'Choose Apprentice or Veteran Mode',
+    screen: 'mode-selection',
+    spotlightSelector: '.dd-mode-grid',
+    body: 'Pick the coding style that feels comfortable for you. APPRENTICE MODE uses colorful Scratch-style drag-and-drop visual blocks (no syntax typos!). VETERAN MODE gives you a real Python-style code editor with syntax highlighting.',
+    tip: '100% FAIR: Both modes face the exact same monsters, challenges, damage math, and rewards.',
+    actionHint: 'New to coding? Start with Apprentice Mode! Click NEXT to see how dungeon floors work.',
+  },
+  {
+    id: 'dungeon-floors',
+    badge: 'STEP 4 OF 9 · DUNGEON FLOORS',
+    title: 'How Endless Dungeon Floors Work',
+    screen: 'dungeon',
+    spotlightSelector: '#screen-dungeon',
+    body: 'Each floor presents an encounter: a Normal Monster, an Elite Enemy, a Special Dungeon Event (like a Treasure Chamber or Shrine), a Mini Boss, or a Floor Boss.',
+    tip: 'Click the floor\'s main action button to enter combat or explore an event. Clearing a floor unlocks the stairs to the next deeper floor.',
+    actionHint: 'Click NEXT to learn how combat works.',
+  },
+  {
+    id: 'combat-basics',
+    badge: 'STEP 5 OF 9 · FIGHTING MONSTERS',
+    title: 'Turn-Based Coding Combat',
+    screen: 'combat',
+    spotlightSelector: '.dd-combat-arena',
+    body: 'In battle, you and the monster take turns. Watch your HP bar (left) and the Monster\'s HP bar & Next Intent (right). Solving the coding challenge executes your combat move!',
+    tip: 'NO-MERCY RULE: If your code has an error or fails the challenge, the monster immediately counter-attacks you!',
+    actionHint: 'Click NEXT to see how to solve a coding challenge.',
+  },
+  {
+    id: 'coding-challenges',
+    badge: 'STEP 6 OF 9 · SOLVING CHALLENGES',
+    title: 'How Coding Challenges Work',
+    screen: 'combat',
+    spotlightSelector: '#dd-combat-ch-instructions',
+    body: 'Read the Challenge Instruction carefully — it tells you exactly what your program needs to do (for example: call attack() 3 times with a loop, or heal if HP is low).',
+    tip: 'Apprentice Mode: pick a color category, tap/drag blocks to snap them together, then press RUN CODE. Veteran Mode: type Python-style code and press RUN CODE. Stuck? Press HINT!',
+    actionHint: 'Click NEXT to learn about combat actions and skills.',
+  },
+  {
+    id: 'actions-skills',
+    badge: 'STEP 7 OF 9 · ACTIONS & SKILLS',
+    title: 'Combat Actions & Active Skills',
+    screen: 'combat',
+    spotlightSelector: '#dd-combat-stance',
+    body: 'When your solution passes all checks, your character immediately performs the programmed combat action — Attacking the enemy, Raising Defense to cut damage, or Healing HP. You can also unleash Active Skills from your Skills & Builds screen!',
+    tip: 'Check "Allowed functions" above the editor to see which commands (like attack(), defend(), heal(), get_player_hp()) are unlocked for that turn.',
+    actionHint: 'Click NEXT to see what happens after you defeat a monster.',
+  },
+  {
+    id: 'rewards-loot',
+    badge: 'STEP 8 OF 9 · REWARDS & GEAR',
+    title: 'Claim Rewards & Build Your Character',
+    screen: 'reward',
+    spotlightSelector: '#screen-reward',
+    body: 'Defeating a monster opens the Reward Selection screen! Choose ONE of 3 randomized rewards: Gold, passive Relics, Weapons, Armour, Accessories, or Consumable Potions.',
+    tip: 'Open your Inventory between fights to equip stronger gear across 7 slots and drink healing potions before tough Boss battles.',
+    actionHint: 'Click NEXT for the final step: Permanent Progression & Saving.',
+  },
+  {
+    id: 'progression-save',
+    badge: 'STEP 9 OF 9 · PROGRESSION & SAVE',
+    title: 'Permanent Progression, Saves & Codex',
+    screen: 'main-menu',
+    spotlightSelector: '[data-navigate="player-profile"]',
+    body: 'Even if a run ends in defeat, you earn permanent Player XP, Level-Ups, Skill Points, and Codex Shards! Your progress auto-saves across 3 Save Slots, and every monster, item, and relic you discover fills your in-game Codex.',
+    tip: 'You are ready to descend! Click FINISH TUTORIAL, then press Start Run to enter Floor 1.',
+    actionHint: 'Good luck, Adventurer — Every Error Has a Source. Every Source Has a Solution!',
+  },
+]);
+
+export const CONTEXTUAL_HINTS = Object.freeze({
+  'first-dungeon': {
+    id: 'first-dungeon',
+    title: 'Dungeon Tip — Floor Progression',
+    text: 'Each floor holds a monster or special event. Click the Encounter button to fight or explore, and use "Save Checkpoint" anytime if you want to continue later.',
+  },
+  'first-combat-apprentice': {
+    id: 'first-combat-apprentice',
+    title: 'Apprentice Mode Tip — Visual Blocks',
+    text: '1) Read the Challenge Objective -> 2) Pick a color category & tap/drag blocks to snap them -> 3) Click RUN CODE to strike the monster!',
+  },
+  'first-combat-veteran': {
+    id: 'first-combat-veteran',
+    title: 'Veteran Mode Tip — Python Editor',
+    text: 'Read the Challenge Objective & Allowed Functions, write Python-style code in the editor, and click RUN CODE. Use +Indent / -Outdent or Tab for blocks.',
+  },
+  'first-code-fail': {
+    id: 'first-code-fail',
+    title: 'Combat Tip — Debugging Failed Code',
+    text: 'Wrong code triggers a monster counter-attack! Read the red Error Feedback below the editor or press HINT to spot what went wrong, then fix and re-run.',
+  },
+  'first-reward': {
+    id: 'first-reward',
+    title: 'Reward Tip — Pick 1 of 3',
+    text: 'Victory! Compare the 3 reward cards carefully — Relics give permanent passive buffs for this entire run, while Weapons and Armour boost your combat stats.',
+  },
+  'first-boss': {
+    id: 'first-boss',
+    title: 'Boss Warning — Multi-Phase Enemy',
+    text: 'Bosses shift phases at low HP and unleash special abilities. Watch the Enemy Intent indicator, defend heavy strikes, and use potions or skills when needed!',
+  },
+  'first-special-event': {
+    id: 'first-special-event',
+    title: 'Special Chamber Tip',
+    text: 'Special Dungeon Events offer unique choices with clear costs and rewards. Read each option carefully before deciding.',
+  },
+  'first-inventory': {
+    id: 'first-inventory',
+    title: 'Inventory & Equipment Tip',
+    text: 'Select any weapon, armour, or accessory to compare stat changes before equipping it. Consumables can restore HP or boost stats before battle.',
+  },
+});

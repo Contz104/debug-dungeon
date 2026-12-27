@@ -6,12 +6,15 @@
 export const SETTINGS_STORAGE_KEY = 'debug_dungeon_settings_v1';
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  schemaVersion: 1,
+  schemaVersion: 2,
   masterVolume: 80,
   musicVolume: 70,
   sfxVolume: 85,
+  muted: false,
   animationsEnabled: true,
   screenShakeEnabled: true,
+  reducedMotion: false,
+  contextualHintsEnabled: true,
   textSize: 'medium', // 'small' | 'medium' | 'large'
   language: 'en', // 'en' | 'ms'
 });
@@ -30,10 +33,11 @@ export function sanitizeSettings(raw) {
     return { ...DEFAULT_SETTINGS };
   }
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     masterVolume: clampPercent(raw.masterVolume, DEFAULT_SETTINGS.masterVolume),
     musicVolume: clampPercent(raw.musicVolume, DEFAULT_SETTINGS.musicVolume),
     sfxVolume: clampPercent(raw.sfxVolume, DEFAULT_SETTINGS.sfxVolume),
+    muted: typeof raw.muted === 'boolean' ? raw.muted : DEFAULT_SETTINGS.muted,
     animationsEnabled:
       typeof raw.animationsEnabled === 'boolean'
         ? raw.animationsEnabled
@@ -42,6 +46,14 @@ export function sanitizeSettings(raw) {
       typeof raw.screenShakeEnabled === 'boolean'
         ? raw.screenShakeEnabled
         : DEFAULT_SETTINGS.screenShakeEnabled,
+    reducedMotion:
+      typeof raw.reducedMotion === 'boolean'
+        ? raw.reducedMotion
+        : DEFAULT_SETTINGS.reducedMotion,
+    contextualHintsEnabled:
+      typeof raw.contextualHintsEnabled === 'boolean'
+        ? raw.contextualHintsEnabled
+        : DEFAULT_SETTINGS.contextualHintsEnabled,
     textSize: VALID_TEXT_SIZES.has(raw.textSize) ? raw.textSize : DEFAULT_SETTINGS.textSize,
     language: VALID_LANGUAGES.has(raw.language) ? raw.language : DEFAULT_SETTINGS.language,
   };
@@ -105,9 +117,13 @@ export class SettingsManager {
   applyToDocument(doc = typeof document !== 'undefined' ? document : null) {
     if (!doc || !doc.documentElement) return;
     const root = doc.documentElement;
+    const effectiveAnimOff = !this._settings.animationsEnabled || this._settings.reducedMotion;
     root.dataset.textSize = this._settings.textSize;
-    root.dataset.animations = this._settings.animationsEnabled ? 'on' : 'off';
-    root.dataset.screenShake = this._settings.screenShakeEnabled ? 'on' : 'off';
+    root.dataset.animations = effectiveAnimOff ? 'off' : 'on';
+    root.dataset.screenShake =
+      this._settings.screenShakeEnabled && !this._settings.reducedMotion ? 'on' : 'off';
+    root.dataset.reducedMotion = this._settings.reducedMotion ? 'on' : 'off';
+    root.dataset.muted = this._settings.muted ? 'on' : 'off';
     root.lang = this._settings.language;
   }
 }

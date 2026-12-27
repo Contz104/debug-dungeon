@@ -181,6 +181,16 @@ export class GameController {
       showToast(`Screen shake ${e.target.checked ? 'enabled' : 'disabled'}.`);
     });
 
+    document.getElementById('dd-set-reduced-motion')?.addEventListener('change', (e) => {
+      this.settingsManager.update({ reducedMotion: e.target.checked });
+      showToast(`Reduced motion ${e.target.checked ? 'enabled' : 'disabled'}.`);
+    });
+
+    document.getElementById('dd-set-contextual-hints')?.addEventListener('change', (e) => {
+      this.settingsManager.update({ contextualHintsEnabled: e.target.checked });
+      showToast(`Contextual hints ${e.target.checked ? 'enabled' : 'disabled'}.`);
+    });
+
     document.getElementById('dd-set-text-size')?.addEventListener('change', (e) => {
       this.settingsManager.update({ textSize: e.target.value });
       showToast(`Text size set to ${e.target.value.toUpperCase()}.`);
@@ -310,6 +320,9 @@ export class GameController {
 
     setChecked('dd-set-animations', settings.animationsEnabled);
     setChecked('dd-set-screen-shake', settings.screenShakeEnabled);
+    setChecked('dd-set-reduced-motion', settings.reducedMotion);
+    setChecked('dd-set-contextual-hints', settings.contextualHintsEnabled);
+    setChecked('dd-set-muted', settings.muted);
     setVal('dd-set-text-size', settings.textSize);
     setVal('dd-set-language', settings.language);
   }

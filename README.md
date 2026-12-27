@@ -194,8 +194,9 @@ node --test tests/phase01.test.mjs tests/phase02.test.mjs tests/phase03.test.mjs
 - **Phase 11 — Skills, Abilities & Build System:** Complete.
 - **Phase 12 — Apprentice & Veteran Coding Interface:** Complete.
 - **Phase 13 — Game Content & Dungeon Expansion:** Complete.
-- **Phase 14 — Save System, Statistics & Codex:** Complete (v0.14.0 — Versioned local save system with 3 isolated Save Slots, Active Run Checkpoint Save & Continue across refresh restoring Floor/HP/Inventory/Equipment/Relics/Skills, validated JSON Export/Import & v1→v2 migration, 4-category Statistics Tracker, Run History browser, full Discovery Codex for Monsters/Items/Relics/Coding Records/Achievements with strict undiscovered masking), awaiting developer confirmation before starting Phase 15.
-- **Phase 15 — Next Phase:** Queued.
+- **Phase 14 — Save System, Statistics & Codex:** Complete.
+- **Phase 15 — Audio, Visual Polish, Mobile Optimisation & New Player Onboarding:** Complete (v0.15.0 — Original Web Audio chiptune BGM across 8 contexts + 20 throttled SFX with autoplay gesture unlock & Mute toggle, VFX Manager with attack slashes, floating damage numbers, heal particles, skill runes, code success/failure flashes, enemy defeat dissolve, treasure/rare/relic/level-up/boss bursts, 9-step Interactive New Player Tutorial with spotlight + 8 one-time Contextual Hints persisted in Save System, Reduced Motion & keyboard accessibility, mobile touch & responsive optimization), awaiting developer confirmation before starting Phase 16.
+- **Phase 16 — Next Phase:** Queued.
 - **Phase 05 — Programming Engine & Veteran Mode:** Queued.
 - **Phase 06 — Apprentice Mode & Visual Coding:** Queued.
 - **Phase 07 — Monster & Challenge Database:** Queued.

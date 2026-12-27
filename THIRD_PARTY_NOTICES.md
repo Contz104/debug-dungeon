@@ -10,6 +10,11 @@ No external JavaScript frameworks, game engines, sprite repositories, AI generat
 - All placeholder test sprites (Dungeon Adventurer, Syntax Slime, and Debug Dungeon Crest pixel matrices) are original Starless Studio artwork.
 - External community workflows (such as `comfy-sprite-lab`) were referenced solely for high-level pipeline concepts; zero source code, artwork, UI templates, prompts, or proprietary workflows were copied.
 
+## Original Procedural Audio Engine Notice (Phase 15)
+
+- All background music compositions (`js/audio/bgm-tracks.js`) and sound effects (`js/audio/sfx-library.js`) are 100% original Starless Studio (CONTZ104) procedural Web Audio API synthesizer creations.
+- No third-party MP3/WAV/OGG sound libraries or copyrighted audio recordings are bundled in this repository.
+
 ## Optional Typography (External Stylesheet with Offline Fallbacks)
 
 `index.html` and `tools/sprite-forge/index.html` optionally reference two open-source fonts hosted via Google Fonts, paired with local monospace/system fallbacks so all pages remain fully functional offline:

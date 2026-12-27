@@ -113,6 +113,7 @@ export function migrateSavePayload(raw) {
     statistics: slotData.statistics && typeof slotData.statistics === 'object' ? slotData.statistics : null,
     runHistory: Array.isArray(slotData.runHistory) ? slotData.runHistory.slice(0, 50) : [],
     codex: slotData.codex && typeof slotData.codex === 'object' ? slotData.codex : null,
+    tutorial: slotData.tutorial && typeof slotData.tutorial === 'object' ? slotData.tutorial : null,
     activeRun: activeRunCheck.valid ? slotData.activeRun : null,
   };
 

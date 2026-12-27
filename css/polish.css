@@ -1,0 +1,587 @@
+/* ==========================================================================
+   DEBUG DUNGEON — PHASE 15 VISUAL POLISH, VFX, ONBOARDING, ACCESSIBILITY & MOBILE
+   Obsidian Black + Muted Gold + Mystic Purple Dark Fantasy Pixel Art Identity
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ACCESSIBILITY: KEYBOARD FOCUS RINGS, SKIP LINK & TOUCH OPTIMISATION
+   -------------------------------------------------------------------------- */
+
+.dd-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 9999;
+  padding: 10px 14px;
+  background: var(--dd-gold-400);
+  color: #07070b;
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  font-weight: 700;
+  border: 2px solid #07070b;
+}
+
+.dd-skip-link:focus {
+  left: 8px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--dd-gold-300);
+  outline-offset: 2px;
+}
+
+/* Prevent accidental double-tap browser zoom on interactive mobile controls */
+button,
+.pixel-btn,
+.pixel-select,
+.pixel-input,
+.dd-ve-cat-btn,
+.dd-ve-palette-btn,
+.dd-ve-block {
+  touch-action: manipulation;
+}
+
+/* Smooth inertial scrolling on scrollable lists & panels */
+.dd-combat-log,
+.dd-unlock-list,
+.dd-ve-canvas,
+.dd-ve-palette {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Crisp pixel-art invariant across every sprite canvas & image */
+canvas.pixel-canvas,
+img.pixel-art {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* --------------------------------------------------------------------------
+   2. SCREEN TRANSITIONS & POLISHED UI ANIMATIONS
+   -------------------------------------------------------------------------- */
+
+@keyframes ddScreenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dd-screen--active {
+  animation: ddScreenFadeIn 190ms ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   3. COMBAT & GAMEPLAY VISUAL EFFECTS (VFX)
+   -------------------------------------------------------------------------- */
+
+@keyframes ddVfxFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.96);
+  }
+}
+
+.dd-vfx-float {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  z-index: 40;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 3px 8px;
+  font-family: var(--dd-font-pixel);
+  font-size: 0.66rem;
+  text-shadow: 2px 2px 0 #040407;
+  border: 2px solid currentColor;
+  background: rgba(7, 7, 11, 0.92);
+  animation: ddVfxFloatUp 860ms steps(12) forwards;
+}
+
+.dd-vfx-float--dmg {
+  color: #ff6b78;
+}
+
+.dd-vfx-float--crit {
+  color: var(--dd-gold-300);
+  box-shadow: 0 0 12px rgba(223, 192, 123, 0.55);
+}
+
+.dd-vfx-float--heal {
+  color: var(--dd-emerald-400);
+}
+
+.dd-vfx-float--def {
+  color: var(--dd-cyan-400);
+}
+
+.dd-vfx-float--skill {
+  color: var(--dd-purple-400);
+}
+
+@keyframes ddVfxSlash {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(0.1);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.35);
+  }
+}
+
+.dd-vfx-slash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 35;
+  background: linear-gradient(90deg, transparent, #fff2c6 30%, #ff5a6b 70%, transparent);
+  box-shadow: 0 0 10px rgba(255, 90, 107, 0.8);
+  animation: ddVfxSlash 360ms steps(6) forwards;
+}
+
+.dd-vfx-slash--crit {
+  height: 9px;
+  background: linear-gradient(90deg, transparent, #ffffff 25%, #f5c969 65%, #a27bf7 90%, transparent);
+  box-shadow: 0 0 16px rgba(245, 201, 105, 0.95);
+}
+
+@keyframes ddVfxHitFlash {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: translateX(0);
+  }
+  25% {
+    filter: brightness(1.75) saturate(1.4);
+    transform: translateX(-5px);
+  }
+  60% {
+    filter: brightness(1.25);
+    transform: translateX(4px);
+  }
+}
+
+.dd-vfx-hit-flash {
+  animation: ddVfxHitFlash 320ms steps(4);
+}
+
+@keyframes ddVfxArenaShake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 2px);
+  }
+  45% {
+    transform: translate(5px, -3px);
+  }
+  70% {
+    transform: translate(-3px, 2px);
+  }
+}
+
+.dd-vfx-arena-shake {
+  animation: ddVfxArenaShake 340ms steps(4);
+}
+
+@keyframes ddVfxHealRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.1);
+  }
+}
+
+.dd-vfx-particle {
+  position: absolute;
+  bottom: 12%;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.dd-vfx-particle--heal {
+  background: var(--dd-emerald-400);
+  box-shadow: 0 0 8px rgba(61, 184, 122, 0.85);
+  animation: ddVfxHealRise 720ms steps(8) forwards;
+}
+
+@keyframes ddVfxShieldPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 78, 227, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(124, 78, 227, 0);
+  }
+}
+
+.dd-vfx-shield-pulse {
+  animation: ddVfxShieldPulse 500ms ease-out;
+}
+
+@keyframes ddVfxSkillRing {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+.dd-vfx-skill-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  border: 3px solid var(--dd-purple-400);
+  box-shadow: 0 0 14px rgba(162, 123, 247, 0.8);
+  pointer-events: none;
+  z-index: 34;
+  animation: ddVfxSkillRing 520ms steps(8) forwards;
+}
+
+@keyframes ddVfxCodeOk {
+  0% {
+    box-shadow: 0 0 0 2px var(--dd-emerald-400), 0 0 18px rgba(61, 184, 122, 0.55);
+  }
+  100% {
+    box-shadow: var(--dd-shadow-pixel);
+  }
+}
+
+@keyframes ddVfxCodeErr {
+  0%,
+  100% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 2px var(--dd-crimson-500);
+  }
+  25% {
+    transform: translateX(-4px);
+    box-shadow: 0 0 16px rgba(217, 72, 84, 0.65);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.dd-vfx-code-ok {
+  animation: ddVfxCodeOk 460ms ease-out;
+}
+
+.dd-vfx-code-err {
+  animation: ddVfxCodeErr 420ms steps(4);
+}
+
+.dd-vfx-defeated {
+  opacity: 0.35;
+  filter: grayscale(0.85) contrast(1.2);
+  transition: opacity 420ms ease, filter 420ms ease;
+}
+
+@keyframes ddVfxGoldBurst {
+  0% {
+    box-shadow: inset 0 0 0 2px var(--dd-gold-400), 0 0 28px rgba(223, 192, 123, 0.5);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+.dd-vfx-treasure-open,
+.dd-vfx-relic-pulse,
+.dd-vfx-levelup-aura {
+  animation: ddVfxGoldBurst 750ms ease-out;
+}
+
+@keyframes ddVfxRareBurst {
+  0% {
+    box-shadow: inset 0 0 0 3px var(--dd-purple-400), 0 0 34px rgba(162, 123, 247, 0.68);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+.dd-vfx-rare-reveal,
+.dd-vfx-boss-shockwave {
+  animation: ddVfxRareBurst 680ms ease-out;
+}
+
+.dd-vfx-victory-glow {
+  box-shadow: inset 0 0 0 2px var(--dd-emerald-400);
+}
+
+.dd-vfx-defeat-fade {
+  box-shadow: inset 0 0 0 2px var(--dd-crimson-500);
+}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTIVE ONBOARDING TUTORIAL & CONTEXTUAL HINT BANNER
+   -------------------------------------------------------------------------- */
+
+.dd-tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(5, 5, 10, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dd-space-4);
+  backdrop-filter: blur(3px);
+}
+
+.dd-tutorial-overlay.hidden {
+  display: none;
+}
+
+.dd-tutorial-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #161525 0%, #0b0b12 100%);
+  border: 3px solid var(--dd-gold-400);
+  box-shadow: 0 0 0 2px #07070b, 0 12px 38px rgba(0, 0, 0, 0.85), var(--dd-glow-purple);
+  padding: var(--dd-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dd-space-3);
+}
+
+.dd-tutorial-progress {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dd-tutorial-dot {
+  flex: 1;
+  height: 6px;
+  background: var(--dd-obsidian-700);
+  border: 1px solid var(--dd-grey-600);
+}
+
+.dd-tutorial-dot--done {
+  background: var(--dd-gold-500);
+  border-color: var(--dd-gold-300);
+}
+
+.dd-tutorial-dot--active {
+  background: var(--dd-purple-400);
+  border-color: var(--dd-gold-300);
+}
+
+.dd-tutorial-tip-box {
+  padding: var(--dd-space-3);
+  background: rgba(124, 78, 227, 0.14);
+  border-left: 4px solid var(--dd-gold-400);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-primary);
+  line-height: 1.55;
+}
+
+.dd-tutorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--dd-space-2);
+  margin-top: var(--dd-space-2);
+}
+
+.dd-tutorial-spotlight {
+  position: relative;
+  z-index: 1210;
+  box-shadow: 0 0 0 3px var(--dd-gold-300), 0 0 22px rgba(223, 192, 123, 0.7) !important;
+}
+
+/* Contextual Non-Intrusive First-Time Mechanic Hint Bar */
+.dd-hint-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(640px, calc(100vw - 24px));
+  background: linear-gradient(180deg, #1b1830 0%, #0d0d16 100%);
+  border: 2px solid var(--dd-gold-400);
+  box-shadow: var(--dd-shadow-pixel), var(--dd-glow-purple);
+  padding: var(--dd-space-3) var(--dd-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dd-space-3);
+}
+
+.dd-hint-banner.hidden {
+  display: none;
+}
+
+.dd-hint-banner__body {
+  flex: 1 1 260px;
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-primary);
+  line-height: 1.5;
+}
+
+.dd-hint-banner__title {
+  color: var(--dd-gold-300);
+  font-weight: 700;
+  margin-bottom: 2px;
+  display: block;
+}
+
+/* Compact "What To Do" Beginner Helper Strip */
+.dd-beginner-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dd-space-2);
+  padding: 8px 12px;
+  background: rgba(200, 164, 93, 0.08);
+  border: 1px solid rgba(200, 164, 93, 0.35);
+  font-family: var(--dd-font-mono);
+  font-size: var(--dd-text-xs);
+  color: var(--dd-ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE & TABLET RESPONSIVE OPTIMISATION (360px - 768px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .dd-header {
+    padding: var(--dd-space-2) var(--dd-space-3);
+  }
+
+  .dd-brand__title {
+    font-size: 0.78rem;
+  }
+
+  .dd-brand__subtitle {
+    font-size: 0.68rem;
+  }
+
+  .dd-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .dd-nav .pixel-btn {
+    padding: 8px 6px;
+    font-size: 0.68rem;
+    min-height: 44px;
+  }
+
+  .dd-stage {
+    padding: var(--dd-space-3);
+  }
+
+  .dd-screen-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--dd-space-2);
+  }
+
+  .dd-scale-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* Prevent iOS Safari / Android Chrome zoom on focusing form fields */
+  input[type="text"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .dd-combatant__head {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .dd-combatant__sprite {
+    width: 64px;
+    height: 64px;
+  }
+
+  .dd-tutorial-modal {
+    padding: var(--dd-space-4);
+  }
+
+  .dd-tutorial-actions {
+    flex-direction: column;
+  }
+
+  .dd-tutorial-actions .pixel-btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION ACCESSIBILITY SUPPORT
+   -------------------------------------------------------------------------- */
+
+html[data-reduced-motion="on"] *,
+html[data-animations="off"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-screen--active,
+  .dd-vfx-float,
+  .dd-vfx-slash,
+  .dd-vfx-hit-flash,
+  .dd-vfx-arena-shake,
+  .dd-vfx-particle,
+  .dd-vfx-skill-ring {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

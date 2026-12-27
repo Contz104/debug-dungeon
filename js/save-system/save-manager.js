@@ -25,6 +25,7 @@ export class SaveManager {
     statisticsManager,
     runHistoryManager,
     codexManager,
+    tutorialManager = null,
     runManager = null,
     rewardManager = null,
     inventoryManager = null,
@@ -40,6 +41,7 @@ export class SaveManager {
     this.statisticsManager = statisticsManager;
     this.runHistoryManager = runHistoryManager;
     this.codexManager = codexManager;
+    this.tutorialManager = tutorialManager;
 
     this.runManager = runManager;
     this.rewardManager = rewardManager;
@@ -184,6 +186,7 @@ export class SaveManager {
       statistics: null,
       runHistory: [],
       codex: null,
+      tutorial: this.tutorialManager ? this.tutorialManager.serialize() : null,
       activeRun: null,
     };
     this._store.activeSlotId = slotId;
@@ -229,6 +232,7 @@ export class SaveManager {
       statistics: this.statisticsManager ? this.statisticsManager.serialize() : null,
       runHistory: this.runHistoryManager ? this.runHistoryManager.serialize() : [],
       codex: this.codexManager ? this.codexManager.serialize() : null,
+      tutorial: this.tutorialManager ? this.tutorialManager.serialize() : null,
       activeRun: activeRunSnap,
     };
 
@@ -287,10 +291,11 @@ export class SaveManager {
       this.skillManager.persist();
     }
 
-    // 4. Hydrate Statistics, Run History & Codex
+    // 4. Hydrate Statistics, Run History, Codex & Tutorial state
     this.statisticsManager?.hydrate(slot.statistics);
     this.runHistoryManager?.hydrate(slot.runHistory);
     this.codexManager?.hydrate(slot.codex);
+    this.tutorialManager?.hydrate(slot.tutorial);
 
     this._persistStore();
     this._emit('save:loaded', {
@@ -367,6 +372,7 @@ export class SaveManager {
         this.statisticsManager?.reset();
         this.runHistoryManager?.reset();
         this.codexManager?.reset();
+        this.tutorialManager?.reset();
         this.skillManager?.resetAllSkills({ inCombat: false });
         this._store.activeSlotId = slotId;
       }

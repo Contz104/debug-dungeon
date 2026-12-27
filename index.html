@@ -21,13 +21,15 @@
   />
 
   <!-- Modular Dark Fantasy Pixel Art Design System -->
-  <link rel="stylesheet" href="./css/main.css?v=14.0" />
-  <link rel="stylesheet" href="./css/menu.css" />
-  <link rel="stylesheet" href="./css/combat.css" />
-  <link rel="stylesheet" href="./css/editor.css?v=12.1" />
-  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/main.css?v=15.0" />
+  <link rel="stylesheet" href="./css/menu.css?v=15.0" />
+  <link rel="stylesheet" href="./css/combat.css?v=15.0" />
+  <link rel="stylesheet" href="./css/editor.css?v=15.0" />
+  <link rel="stylesheet" href="./css/polish.css?v=15.0" />
+  <link rel="stylesheet" href="./css/responsive.css?v=15.0" />
 </head>
 <body>
+  <a href="#dd-stage" class="dd-skip-link">Skip to main content</a>
   <div class="dd-app">
     <!-- Persistent Top Bar -->
     <header class="dd-header" role="banner">
@@ -39,10 +41,13 @@
             </div>
             <div>
               <h1 class="dd-brand__title">DEBUG DUNGEON</h1>
-              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.14.0</p>
+              <p class="dd-brand__subtitle">STARLESS STUDIO · CONTZ104 · v0.15.0</p>
             </div>
           </div>
-          <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
+          <div class="dd-scale-controls">
+            <button type="button" class="pixel-btn" style="min-height: 36px; padding: 4px 10px; font-size: 0.7rem;" id="dd-btn-header-mute" aria-label="Toggle Game Audio" aria-pressed="false">AUDIO: ON</button>
+            <span id="dd-header-screen-badge" class="pixel-badge pixel-badge--gold">MAIN MENU</span>
+          </div>
         </div>
 
         <nav class="dd-nav" aria-label="Game Quick Navigation">
@@ -101,6 +106,9 @@
             </button>
             <button type="button" class="pixel-btn" data-navigate="settings" data-i18n="menuSettings">
               Settings
+            </button>
+            <button type="button" class="pixel-btn" id="dd-btn-open-tutorial">
+              How to Play (Tutorial)
             </button>
             <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="credits" data-i18n="menuCredits">
               Credits
@@ -397,6 +405,10 @@
         </div>
 
         <!-- Environment Theme Banner -->
+        <div class="dd-beginner-guide" role="note">
+          <span class="pixel-badge pixel-badge--gold">NEXT STEP</span>
+          <span>Inspect the current floor encounter below and press <strong>Enter Combat / Explore</strong> to clear this floor and climb deeper!</span>
+        </div>
         <article id="dd-dungeon-env-banner" class="dd-env-banner">
           <div class="dd-screen-bar">
             <h3 id="dd-dungeon-env-name" class="dd-section-title">Forgotten Crypt</h3>
@@ -531,6 +543,10 @@
         </article>
 
         <!-- Combat Arena: Player vs Monster -->
+        <div class="dd-beginner-guide" role="note">
+          <span class="pixel-badge pixel-badge--gold">HOW TO FIGHT</span>
+          <span>1. Read the Challenge below -> 2. Build blocks or write Python code -> 3. Press <strong>Run Code</strong> to attack, defend, or heal!</span>
+        </div>
         <div class="dd-combat-arena">
           <div class="dd-combatant dd-combatant--player">
             <div class="dd-combatant__head">
@@ -715,6 +731,10 @@
           <button type="button" class="pixel-btn pixel-btn--ghost" data-navigate="dungeon">Back to Dungeon</button>
         </div>
 
+        <div class="dd-beginner-guide" role="note">
+          <span class="pixel-badge pixel-badge--gold">REWARD RULE</span>
+          <span>Pick <strong>ONE</strong> reward card below to strengthen your run, then press <strong>Advance to Next Floor</strong>!</span>
+        </div>
         <div id="dd-reward-status-banner" class="dd-terminal-bar" role="status">
           Defeat a monster in the Combat Arena to unlock reward selection.
         </div>
@@ -962,6 +982,15 @@
               </div>
               <input type="range" id="dd-set-sfx-vol" min="0" max="100" value="85" />
             </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-muted">Mute All Audio</label>
+                <input type="checkbox" id="dd-set-muted" style="width: 24px; height: 24px;" />
+              </div>
+              <div class="dd-scale-controls" style="margin-top: 4px;">
+                <button type="button" class="pixel-btn" id="dd-btn-test-audio">Test Sound</button>
+              </div>
+            </div>
           </article>
 
           <!-- Display -->
@@ -1001,6 +1030,18 @@
                 <option value="ms">Bahasa Melayu</option>
               </select>
             </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-contextual-hints">Contextual Gameplay Hints</label>
+                <input type="checkbox" id="dd-set-contextual-hints" checked style="width: 24px; height: 24px;" />
+              </div>
+              <span class="text-muted" style="font-size: var(--dd-text-xs);">Shows helpful one-time tips when you encounter a new mechanic.</span>
+            </div>
+            <div class="dd-setting-row">
+              <button type="button" class="pixel-btn pixel-btn--gold" id="dd-btn-replay-tutorial">
+                Replay Interactive Tutorial
+              </button>
+            </div>
           </article>
 
           <!-- Accessibility -->
@@ -1018,6 +1059,13 @@
                 <option value="medium" selected>Medium (16px base)</option>
                 <option value="large">Large (18px base)</option>
               </select>
+            </div>
+            <div class="dd-setting-row">
+              <div class="dd-setting-row__head">
+                <label for="dd-set-reduced-motion">Reduced Motion</label>
+                <input type="checkbox" id="dd-set-reduced-motion" style="width: 24px; height: 24px;" />
+              </div>
+              <span class="text-muted" style="font-size: var(--dd-text-xs);">Disables combat screen shake, slash animations, and screen transitions for comfort.</span>
             </div>
           </article>
         </div>
@@ -1175,6 +1223,38 @@
 
   <div id="dd-toast-stack" class="dd-toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/main.js?v=14.0"></script>
+  <!-- Interactive New Player Onboarding Tutorial Modal (Phase 15) -->
+  <div id="dd-tutorial-overlay" class="dd-tutorial-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dd-tut-title">
+    <div class="dd-tutorial-modal">
+      <div class="dd-section-header">
+        <span id="dd-tut-badge" class="pixel-badge pixel-badge--gold">STEP 1 OF 9</span>
+        <button type="button" class="pixel-btn pixel-btn--ghost" style="min-height: 36px; padding: 4px 10px; font-size: 0.72rem;" id="dd-tut-skip">
+          Skip Tutorial
+        </button>
+      </div>
+      <div id="dd-tut-progress" class="dd-tutorial-progress" aria-hidden="true"></div>
+      <h2 id="dd-tut-title" class="dd-section-title" style="font-size: var(--dd-text-lg);">Welcome to DEBUG DUNGEON!</h2>
+      <p id="dd-tut-body" style="font-size: var(--dd-text-sm); line-height: 1.6; color: var(--dd-ink-primary);"></p>
+      <div id="dd-tut-tip" class="dd-tutorial-tip-box"></div>
+      <p id="dd-tut-action" class="font-mono text-gold" style="font-size: var(--dd-text-xs);"></p>
+      <div class="dd-tutorial-actions">
+        <button type="button" class="pixel-btn" id="dd-tut-prev">Back</button>
+        <button type="button" class="pixel-btn pixel-btn--gold" id="dd-tut-next">Next Step -&gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contextual First-Time Mechanic Hint Banner (Phase 15) -->
+  <aside id="dd-contextual-hint-bar" class="dd-hint-banner hidden" role="status" aria-live="polite">
+    <div class="dd-hint-banner__body">
+      <span id="dd-hint-title" class="dd-hint-banner__title">Gameplay Tip</span>
+      <span id="dd-hint-text"></span>
+    </div>
+    <button type="button" class="pixel-btn pixel-btn--gold" style="min-height: 38px; padding: 6px 12px;" id="dd-hint-dismiss">
+      Got It
+    </button>
+  </aside>
+
+  <script type="module" src="./js/main.js?v=15.0"></script>
 </body>
 </html>
